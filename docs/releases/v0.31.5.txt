@@ -1,0 +1,8 @@
+v0.31.5 - BirdSuite: the web Terminal and Files log in again
+
+Everything since v0.31.3 (soft release v0.31.4 included). Hard release: no test campaign.
+
+Fixes
+- System > Terminal and Files stopped before the login with "BirdSuite.conf: line 85: common_name: unbound variable"
+  (since v0.25.0): their login script runs in strict mode and read the settings, whose notification title templates
+  name values filled in later. The settings are now read in the normal mode and the caller's mode is put back (#127).

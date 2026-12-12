@@ -1,0 +1,10 @@
+[Unit]
+Description=BirdSuite clock saved every 5 minutes (a power loss loses at most that)
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Unit=@BS_UNIT_CLOCK_SAVE@.service
+
+[Install]
+WantedBy=timers.target

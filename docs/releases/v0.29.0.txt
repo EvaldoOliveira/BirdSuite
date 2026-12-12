@@ -1,0 +1,86 @@
+v0.29.0 - BirdSuite: the deep reviews (58 defects fixed), the sources by subject, a solid engine
+
+Everything since v0.24.1 (soft releases v0.25.0 to v0.28.4 included). Full release: the gate, the regression
+campaign run 6 on the test station and the acceptance install.
+
+New
+- Every source file opens with the same header (what it is for, what it needs, how it is used) and the code is split
+  by subject: one file per settings page (Model, What and when, Sharing, Microphone, Access, Data, Backup/Import),
+  the shared library in scripts/lib/ by theme, the detection page apart from the detection endpoints, the scripts of
+  the big pages in static/. The code map (every file with its function) ships as BirdSuite-source-files.xlsx.
+- Locations: the detections that belong to no location are listed on their own line with "Assign to" one of the
+  locations; a repeated location name is refused everywhere (Add, rename, Adjust, the microphone question).
+- Review: a Yes answered again as a cause or "Review later" takes the species off the Confirmed list when no other
+  Yes of it remains, as the Undo does.
+- Themes: the editor warns about a custom theme whose text and background are hard to read (contrast under 4.5:1)
+  in the theme's own colours; the theme cards say which one is chosen.
+- Hearing aid: the factory band maps 500 - 12,000 Hz into sounds heard up to 5,000 Hz (older listeners); the
+  hearing window explains each band (green: the highest sound that matters and the cut below; orange: where the
+  sound is heard).
+- Sonogram: Defaults button for the picture (palette, floor, range, contrast), the status text readable on the light
+  theme, the picture mode keeps the Height and RTSP controls, a browser without Web Audio gets the picture mode.
+- Latest: the live picture is asked with a conditional request (nothing downloaded while it did not change), the
+  Spectrogram view shows small copies of the clip pictures (about 8 MB a minute less), the Low Prob. filter is
+  computed by the station for every period, the Essential level opens in Simple.
+- Status: the commands of the station (Reboot, Shutdown, the RAM drive, the Doctor fixes, the Field page buttons)
+  go by POST only; the update check fetches at most once a minute; the Doctor finds the PHP service of the OS.
+- Microphone: the audio loss log is pruned; the RTSP list is normalised and the stream heard stays in range; a save
+  with nothing changed restarts nothing; a refused value shows its reason in a notice.
+- Model: Apply with nothing changed writes and restarts nothing ("Nothing to save"); a refused value shows its
+  notice; one short model name in the picklists; the Species List Tester output as text.
+- Network: the hotspot section names the station by its real mDNS name; WiFi networks whose names differ only in
+  special characters get profiles of their own; the network helper's errors reach the page as text.
+- Sharing: a BirdWeather upload on a stuck network no longer holds the analysis back (5 s connect, a 5 min pause
+  after a network failure); the single token is checked in the browser; an invalid per-location token is said.
+- Access: renaming the web login keeps the admin in; the help names the real boxes; the new-user field has a name.
+- Data / Backup/Import: the import peek needs the login; the Remove by period preview says when the engine timed
+  out or failed; the settings backup download is logged as complete; an import into a new location gets its biome
+  and land cover.
+- Translations: every text in English, Portuguese (Brazil), German, Spanish, French, Italian, Japanese, Dutch,
+  Polish, Russian and Chinese (Simplified).
+
+Changed
+- Review player: the answers in a new order - Clear review, Change species, Yes, Review later; the parameter cells
+  in three groups (microphone, recording, model); on a desktop the answers,
+  Previous / Next / Skip and No / Ignore at the bottom of the side panel; on a phone the palette's Floor / Range /
+  Contrast as sliders side by side; Human and Noise are causes inside Change species.
+- The station's public names (station WiFi, Bluetooth, mDNS) carry the last 4 digits of the MAC, not the whole one.
+- The factory web password is never a login: it only opens Station > Access to set the station's own password.
+- The field, Bluetooth, password reset, web terminal and files services run sandboxed by systemd (and are restarted
+  by the update when their sandbox changes).
+
+Fixes
+- Analysis engine: a recording the engine cannot read goes to the quarantine (it failed again at every start); the
+  service restarts itself only when recordings arrived without an event, not while the recorder is quiet; an unknown
+  MODEL stops the service with the reason; a database held by another writer longer than the report waits keeps the
+  recording for a later analysis instead of losing its detections; recordings that failed for want of space are
+  analysed again once there is room; the spectrogram never holds the analysis up.
+- Sonogram: the picture engine no longer crashes on recordings below 24 kHz; the band shown no longer depends on the
+  canvas height; a failed start no longer reloads for ever; the sox fallback writes the picture atomically.
+- Review: the player saves only what the user meant (double taps, held keys, a swipe outside the picture); a batch
+  cause marks at most 500 detections and its Undo clears them all; Skip reviewed wraps to the first unanswered one;
+  a save the station did not answer restores the previous answer; Change species keeps the database row and the clip
+  in step; a busy database says so instead of "detection not found"; a Changed answer has no Undo and its origin is
+  kept.
+- Now: species pictures are kept on the station; a species without a picture is looked up once; an outage is said
+  instead of "no bird heard"; notes, dialog and names readable with a wallpaper and in Dark.
+- Latest: a ceiling on the page size; the reviews read only for the rows shown; "database busy" detected by status;
+  kiosk cards stay plain; the Param. values readable in Dark; column sort by keyboard; the refresh keeps the focus.
+- Locations: a fresh station no longer ends with two "Home" locations and detections without a location.
+- Themes: a custom dark theme no longer makes the Themes page unreadable.
+- Protection list: unlocking with an empty value no longer empties it; Purge Files honours the locks.
+- Delete / remove species / wipe move the files after the database lines, never before.
+- Found by the release campaign and fixed before the release: the location probability (Prob. column, Low Prob.)
+  was read from the wrong folder after the source split; Locations could not be saved on a station whose own
+  location carried the stored name of the built-in Home; First Run named the station WiFi with the whole MAC; sshd
+  accepted passwords although the station user had a key (now key only once a key is there; a station without a
+  key keeps the password login); the notification files were readable by every user of the device; the "More
+  options" fold title was hard to read on the Ocean and Dark themes.
+
+Notes
+- Tests: the gate (import / export in 18 situations, cross-page checks) passed; the regression campaign run 6 on the
+  test station: 1,016 lines - 854 OK, 0 FAIL (the 12 failures of the first pass fixed and verified again), 95
+  BLOCKED (the destructive phase, credentials, hardware), 67 N/A. The destructive phase and the acceptance install
+  were not run for this release (owner's decision); a reboot and a service restart were, both clean.
+- A rollback goes to a soft release of this line with `git revert`, never a reset; across the rename of 2026-11-02
+  only to v0.21.9 or later.

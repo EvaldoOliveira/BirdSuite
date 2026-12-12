@@ -1,0 +1,10 @@
+v0.31.2 - BirdSuite: the review answer No is Ignore only; README, user guide and screenshots for v0.31.0
+
+Everything since v0.31.0 (soft release v0.31.1 included). Hard release: no test campaign; the import/export test
+suite passes.
+
+Changes
+- Review: an answer No has one cause, Ignore; Human and Noise are gone from the review player, Curation and the texts.
+- README and user guide: Backup/Import with a folder per section and compressed backups, the guided Data flows
+  (Move, Delete to the trash, Restore, Empty the trash), Locations with Edit, Clone and New location.
+- Screenshots retaken, with three new ones: Data, Backup/Import and Locations.

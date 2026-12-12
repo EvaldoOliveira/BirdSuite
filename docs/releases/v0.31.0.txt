@@ -1,0 +1,32 @@
+v0.31.0 - BirdSuite: compressed backups with a folder per section, guided Data flows, locations edited in one place
+
+Everything since v0.30.0 (soft release v0.30.1 included). Hard release: no gate run on the station and no test campaign;
+the import/export test suite passes and every change was opened in a browser on the station, at phone and desktop width.
+
+Backup / Import
+- Each section has a folder of its own, kept: Export / Backup and Import ~/BirdSuite-Backup/BirdSongs, Settings
+  ~/BirdSuite-Backup/config by default; the path can be typed or pasted (a Windows network path \\server\share becomes
+  the station's mount of it, a missing folder is made), Choose opens the folder tree, Default puts it back.
+- Backups are always compressed: Export / Backup writes one .tar.zst file (fast, low priority; the clips are FLAC and
+  JPG already), the settings backup one .tar.xz at the best compression, written straight into its folder (no browser
+  download to lose; Download is still there). Import, the incremental backup and Move to another station read the
+  archives; folders of earlier versions are still taken.
+- The settings archives of the folder are listed to restore or download; a restore runs on a screen with its output.
+- First Run asks first whether a settings backup exists: restored, the station is set up at once.
+
+Data
+- The locations table only shows the data: Detections, Confirmed, To review, Ignored, In the trash.
+- Guided flows under it, each choosing the locations and showing a preview: Move (to another location: everything,
+  the confirmed ones or those to review; or to another station), Delete (to the trash: every detection, the ignored
+  records, or a period and / or one species - Remove by period moved here), Restore, Empty the trash (for good).
+- Moved detections take the destination's GPS, biome, land cover, built-up area, setting and time zone.
+- Clear ALL data offers a backup first and clears only once it is done; the page reloads when a job ends.
+
+Locations
+- Edit opens everything of a location in a modal (name, coordinates with the map and GPS, radius, time zone, species
+  list, theme); the Adjust section is gone. New location and Clone (a copy with another name) open their questions too.
+
+Fixes
+- The biome triggers are made again on every update: a move never copied the 500 m built-up area on older stations.
+- Review causes that the app no longer has are counted with Ignore.
+- Translations: every new text in all eleven languages.

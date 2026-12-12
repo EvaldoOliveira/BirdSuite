@@ -1,0 +1,32 @@
+v0.30.0 - BirdSuite: the review player opens again, one answer order, fixed colours; the station WiFi steps
+
+Everything since v0.29.0 (soft releases v0.29.1 and v0.29.2 included). Hard release: no gate and no test campaign;
+every change was checked in a browser on the test station, at phone and desktop width.
+
+Fixes
+- Review player: it opens again everywhere (v0.29.0 left a comma out of the answers list, so the player never built).
+- Species page: when xeno-canto does not answer, the station asks again after 10 minutes, no longer keeping it a
+  whole day as "no recording", so the best recording appears soon after the site is back.
+
+New
+- Review player, the same order on every page, top to bottom: Previous / Next species (in a Curation review), the
+  answers, No / Ignore, Previous / Next.
+  The answers on a desktop: Clear the review, Change species, Review later, Yes.
+  On a phone, in one row: Clear the review, Change species, Yes, Review later.
+- Review player: Skip reviewed above the detection list (desktop) or on the row of the lock (phone); a Mute button
+  left of the lock on a phone; the audio settings button drawn as three sliders; the phone's bar buttons all one
+  height, as Close.
+- Review player: its colours never change with the theme (dark, custom or any other).
+- Species page: the best xeno-canto recording is also looked up by the English name when the scientific name finds
+  nothing.
+- Now: the name on the cards follows the picture size (16 px down to 12 px at the smallest, on two lines when needed).
+- Network: the status lines in the order Connected to, MAC, Addresses, URL; the station WiFi's "How to use it" in
+  three short steps (unplug the network cable; join BirdSuite-<MAC>; open http://10.42.N.1 or
+  http://birdsuite-<mac>.local), with "More details" for the timings, the Cycle and Off modes, Android and the names;
+  item 6 reads "Create an answer file for new stations".
+- Translations: every new text in all eleven languages.
+
+Notes
+- Android often does not find .local names, above all with Private DNS set to a provider; the IP address always
+  works. On the station WiFi, when Android says the network has no internet, choose to stay connected.
+- With the network cable connected the station WiFi stays off.

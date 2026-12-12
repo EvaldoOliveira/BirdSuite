@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BirdSuite Field</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f4e79">
+<!-- BirdSuite field companion (US-120, owner 2026-10-20): finds a station over Bluetooth with or without any network,
+     shows its name, location, MAC and address, opens it, turns its WiFi on, sets its clock and position from the phone,
+     blinks its LED. Installed once (it works offline afterwards). Web Bluetooth and GPS need the page on https:
+     Chrome on Android; on an iPhone the Bluefy browser. Talks to scripts/field_ble.py (service f00d0001-…). -->
+<style>
+:root { --bg: #f4f6f8; --card: #fff; --fg: #1d2330; --muted: #667085; --accent: #1f4e79; --ok: #2e7d32; --bad: #c62828; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f1218; --card: #181c24; --fg: #e6e9ef; --muted: #98a2b3; --accent: #58a6ff; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.4 system-ui, sans-serif; }
+main { max-width: 520px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 20px; margin: 4px 0 12px; }
+.card { background: var(--card); border-radius: 12px; padding: 14px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+button { display: block; width: 100%; padding: 12px; margin: 8px 0; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 600; }
+button.light { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+button:disabled { opacity: .5; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; }
+.kv b { color: var(--muted); font-weight: 500; }
+.msg { font-weight: 600; margin: 8px 0; }
+/* one sentence per line (US-19): a message of several sentences carries a line break after each (2026-11-17 review 4) */
+.msg, #support, .lines { white-space: pre-line; }
+.ok { color: var(--ok); } .bad { color: var(--bad); }
+.small { font-size: 12px; color: var(--muted); }
+code { font-size: 13px; }
+dialog { border: 0; border-radius: 12px; padding: 14px; width: min(420px, calc(100% - 32px)); background: var(--card); color: var(--fg); }
+dialog::backdrop { background: rgba(0,0,0,.45); }
+dialog input { width: 100%; padding: 10px; margin: 8px 0; font-size: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>BirdSuite Field</h1>
+  <div class="card" id="intro">
+    <button id="find" data-t="str_companion_find"></button>
+    <div class="small" id="support"></div>
+  </div>
+  <div class="card" id="station" hidden>
+    <div class="kv" id="info"></div>
+    <div class="msg" id="msg"></div>
+    <div class="small lines" id="readonly" hidden></div>
+    <button id="open" data-t="str_companion_open"></button>
+    <button id="wifi" class="light" data-t="str_companion_wifi_on"></button>
+    <button id="time" class="light" data-t="str_companion_set_clock"></button>
+    <button id="gps" class="light" data-t="str_companion_use_gps"></button>
+    <button id="blink" class="light" data-t="str_companion_identify"></button>
+    <button id="disconnect" class="light" data-t="str_companion_disconnect"></button>
+  </div>
+  <div class="card small lines" id="nonet"></div>
+  <!-- pairing (2026-11-17 review 4, T1-05): the station takes commands only over an encrypted link, so the phone pairs with it once;
+       the factory password is never a login over Bluetooth (T1-S02, as on the web) -->
+  <div class="card small lines" id="pairing"></div>
+  <dialog id="ask"><form method="dialog"><div id="asktext"></div><input id="askinput" autocomplete="off">
+    <button value="ok" data-t="str_companion_ok"></button><button value="" class="light" formnovalidate data-t="str_companion_cancel"></button></form></dialog>
+</main>
+<script src="i18n.js"></script>
+<script>
+var SERVICE = 'f00d0001-b5d1-4e7a-9a2b-3c4d5e6f7a80', INFO = 'f00d0002-b5d1-4e7a-9a2b-3c4d5e6f7a80', CMD = 'f00d0003-b5d1-4e7a-9a2b-3c4d5e6f7a80';
+var dev = null, infoCh = null, cmdCh = null, last = {}, pwd = '', sentVerb = '';
+// the texts (bug #170): the phone's language when the companion has it, else English; they travel with the page
+// (i18n.js, made by lang/companion_i18n.py), so they work offline too
+var CAT = (function () {
+  var all = window.BS_COMPANION_I18N || {}, langs = (navigator.languages || [navigator.language || 'en']);
+  for (var i = 0; i < langs.length; i++) {
+    var l = String(langs[i] || '').replace('-', '_'), base = l.split('_')[0];
+    if (all[l]) return all[l];
+    if (base === 'pt' && all.pt_BR) return all.pt_BR;
+    if (base === 'zh' && all.zh_CN) return all.zh_CN;
+    if (all[base]) return all[base];
+  }
+  return all.en || {};
+})();
+var EN = (window.BS_COMPANION_I18N || {}).en || {};
+function t(key, vars) {
+  var s = CAT[key] || EN[key] || key;
+  return s.replace(/\{([a-z_0-9]+)\}/g, function (m, k) { return vars && k in vars ? vars[k] : m; });
+}
+document.documentElement.lang = (CAT === EN ? 'en' : (Object.keys(window.BS_COMPANION_I18N || {}).filter(function (c) { return window.BS_COMPANION_I18N[c] === CAT; })[0] || 'en').replace('_', '-'));
+var NAME = 'BirdSuite-XXXX', ACCESS = t('str_station_menu') + ' › ' + t('str_access'), NETWORK = t('str_station_menu') + ' › ' + t('str_network');
+// the factory password (BS_WEB_PASSWORD_DEFAULT of scripts/core.env, public in the program): never a login over Bluetooth,
+// the station refuses it too (2026-11-17 review 4, T1-S02, bug #60 as on the web)
+var OWN_MSG = t('str_companion_no_own_pwd', {path: ACCESS});
+var FACTORY_PWD = 'birdsuite', FACTORY_MSG = t('str_companion_factory_pwd', {path: ACCESS});
+// an empty list on Android is the phone's permissions far more often than the station (2026-11-17, #167: the station
+// advertised all along while the owner's phone listed nothing)
+var LIST_HELP = '\n' + t('str_companion_list_help');
+var PAIR_HELP = '\n' + t('str_companion_pair_help', {name: NAME});
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+// a question with a text box (the page's own dialog): resolves with the text, or null when cancelled
+function ask(text, value, secret) {
+  return new Promise(function (resolve) {
+    var d = $('ask'), inp = $('askinput');
+    $('asktext').textContent = text;
+    inp.type = secret ? 'password' : 'text';
+    inp.value = value || '';
+    d.returnValue = '';
+    d.onclose = function () { resolve(d.returnValue === 'ok' ? inp.value : null); };
+    d.showModal();
+    inp.focus();
+  });
+}
+function say(text, ok) { $('msg').innerHTML = '<span class="' + (ok === false ? 'bad' : ok ? 'ok' : '') + '">' + esc(text) + '</span>'; }
+document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t(e.getAttribute('data-t')); });
+$('readonly').textContent = OWN_MSG;
+$('nonet').innerHTML = esc(t('str_companion_no_network_help', {addr: '\u0000a', name: '\u0000n'})).replace('\u0000a', '<code>http://10.42.x.1</code>').replace('\u0000n', '<code>' + NAME + '</code>');
+$('pairing').innerHTML = esc(t('str_companion_pairing_help', {name: '\u0000n', path: ACCESS, netpath: NETWORK})).replace('\u0000n', '<code>' + NAME + '</code>');
+
+if (!navigator.bluetooth) {
+  $('find').disabled = true;
+  $('support').textContent = t('str_companion_no_bt') + (location.protocol !== 'https:' ? '\n' + t('str_companion_need_https') : '');
+} else {
+  $('support').textContent = t('str_companion_pick', {name: NAME}) + LIST_HELP;
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+
+function show(j) {
+  last = j;
+  var ip = (j.ip || []).join(', ') || '-';
+  $('info').innerHTML = '<b>' + esc(t('str_companion_station')) + '</b><span>' + esc(j.s) + '</span><b>' + esc(t('str_companion_location')) + '</b><span>' + esc(j.l || '-') + '</span>'
+    + '<b>MAC</b><span><code>…' + esc(j.mac) + '</code></span><b>' + esc(t('str_companion_address')) + '</b><span>' + esc(ip) + '</span>'
+    + '<b>' + esc(t('str_companion_network')) + '</b><span>' + esc((j.net || []).join(', ') || t('str_companion_none')) + '</span>'
+    + '<b>' + esc(t('str_companion_station_wifi')) + '</b><span>' + (j.ap ? '<span class="ok">' + esc(t('str_companion_on')) + '</span> (' + esc(j.ssid) + ', ' + esc(t('str_companion_phones', {n: j.apc})) + ')' : esc(t('str_companion_off')) + ' (' + esc(j.ssid) + ')') + '</span>'
+    + '<b>' + esc(t('str_companion_clock')) + '</b><span>' + esc(j.now) + ' ' + (j.t ? '<span class="ok">' + esc(t('str_companion_confirmed')) + '</span>' : '<span class="bad">' + esc(t('str_companion_not_confirmed')) + '</span>') + '</span>'
+    + '<b>' + esc(t('str_companion_recording')) + '</b><span>' + (j.rec ? esc(t('str_companion_yes')) : '<span class="bad">' + esc(t('str_companion_no')) + '</span>') + '</span>';
+  // a station with no password of its own (an open one included) takes no command over Bluetooth, it shows its state
+  // only (owner 2026-11-17, US-57): the command buttons go, the way to set one stays (an older station sends no "own")
+  var readOnly = j.own === false;
+  ['wifi', 'time', 'gps', 'blink'].forEach(function (id) { $(id).hidden = readOnly; });
+  $('readonly').hidden = !readOnly;
+  if (j.res && j.res.cmd) say((j.res.ok ? '✓ ' : '✗ ') + j.res.cmd + (j.res.msg ? ': ' + j.res.msg : ''), j.res.ok);
+  // the command just sent was refused: the password typed is asked again at the next one (2026-11-14 review: a wrong
+  // password was kept until the page was closed, so no command could work any more)
+  if (sentVerb && j.res && j.res.cmd === sentVerb) { if (!j.res.ok) pwd = ''; sentVerb = ''; }
+}
+function decode(dv) { try { return JSON.parse(new TextDecoder().decode(dv)); } catch (e) { return null; } }
+async function read() { var j = decode(await infoCh.readValue()); if (j) show(j); return j; }
+// true when the command went to the station (false: no password given, or the station out of reach)
+async function send(cmd) {
+  if (last.own === false) { say(OWN_MSG, false); return false; }
+  if (last.pw && !pwd) { pwd = (await ask(t('str_companion_password'), '', true)) || ''; if (!pwd) return false; }
+  if (last.pw && pwd === FACTORY_PWD) { pwd = ''; say(FACTORY_MSG, false); return false; }
+  say(t('str_companion_sending'));
+  try {
+    sentVerb = cmd.split(':')[0];
+    await cmdCh.writeValue(new TextEncoder().encode((last.pw ? 'pw:' + pwd + ';' : '') + cmd));
+  } catch (e) { sentVerb = ''; say(t('str_companion_not_sent', {error: e.message}), false); return false; }
+  setTimeout(function () { read().catch(function () {}); }, 2500);
+  return true;
+}
+
+$('find').onclick = async function () {
+  try {
+    var picked = await navigator.bluetooth.requestDevice({filters: [{services: [SERVICE]}, {namePrefix: 'BirdSuite-'}], optionalServices: [SERVICE]});
+    // another station: its own password is asked (2026-11-16 review: the one typed for the station before was sent to it)
+    if (!dev || dev.id !== picked.id) { pwd = ''; last = {}; }
+    dev = picked;
+    dev.addEventListener('gattserverdisconnected', function () { $('station').hidden = true; $('intro').hidden = false; });
+    var server = await dev.gatt.connect();
+    var svc = await server.getPrimaryService(SERVICE);
+    infoCh = await svc.getCharacteristic(INFO);
+    cmdCh = await svc.getCharacteristic(CMD);
+    // the first read pairs the phone (the station's values need an encrypted link), so it comes before the notifications;
+    // the station card shows only once it was read (2026-11-17 review 4: a refused pairing left an empty card, its
+    // message written on the hidden first card)
+    await read();
+    try { await infoCh.startNotifications(); infoCh.addEventListener('characteristicvaluechanged', function (e) { var j = decode(e.target.value); if (j) show(j); }); } catch (e) {}
+    $('intro').hidden = true; $('station').hidden = false;
+  } catch (e) {
+    var linked = !!(dev && dev.gatt.connected);
+    if (linked) dev.gatt.disconnect();
+    $('support').textContent = t('str_companion_not_connected', {error: e.message}) + (linked ? PAIR_HELP : e.name === 'NotFoundError' ? LIST_HELP : '');
+  }
+};
+// same network: its address; otherwise its fixed name (.local) or the station WiFi
+$('open').onclick = function () {
+  // the station WiFi's own address is 10.42.N.1, N from the station's MAC (since 2026-10-25; 10.42.0.1 answers nothing):
+  // it is in the addresses the station sends
+  var ap = (last.ip || []).filter(function (a) { return a.indexOf('10.42.') === 0; })[0];
+  var ip = (last.ip || []).filter(function (a) { return a.indexOf('10.42.') !== 0; })[0];
+  var target = last.ap ? (ap || last.mdns) : (ip || last.mdns);
+  if (!target) { say(t('str_companion_no_network_station'), false); return; }
+  window.open('http://' + target + '/', '_blank');
+};
+$('wifi').onclick = function () { send('ap:on').then(function (sent) { if (sent) say(t('str_companion_wifi_done', {ssid: last.ssid || NAME}), true); }); };
+$('time').onclick = function () { send('time:' + Math.floor(Date.now() / 1000)); };
+$('gps').onclick = function () {
+  if (!navigator.geolocation) { say(t('str_companion_no_gps'), false); return; }
+  say(t('str_companion_reading_gps'));
+  navigator.geolocation.getCurrentPosition(async function (p) {
+    var name = (await ask(t('str_companion_location_name'), '')) || '';
+    send('gps:' + p.coords.latitude.toFixed(5) + ',' + p.coords.longitude.toFixed(5) + (name ? ',' + name.replace(/[,;]/g, ' ') : ''));
+  }, function (e) { say(t('str_companion_gps_error', {error: e.message}), false); }, {enableHighAccuracy: true, timeout: 30000});
+};
+$('blink').onclick = function () { send('identify'); };
+$('disconnect').onclick = function () { if (dev && dev.gatt.connected) dev.gatt.disconnect(); };
+</script>
+</body>
+</html>

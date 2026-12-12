@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea to talk over
+    url: https://github.com/EvaldoOliveira/BirdSuite/discussions
+    about: How to use the station, setups, ideas; issues are for bugs and concrete feature requests
+  - name: Security problem
+    url: https://github.com/EvaldoOliveira/BirdSuite/security/policy
+    about: Report a vulnerability privately, never in a public issue
+  - name: BirdNET models
+    url: https://github.com/birdnet-team
+    about: Questions about the BirdNET models themselves belong to the BirdNET team

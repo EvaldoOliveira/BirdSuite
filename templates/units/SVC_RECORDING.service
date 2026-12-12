@@ -1,0 +1,16 @@
+[Unit]
+Description=BirdSuite Recording
+[Service]
+# hardening exception (release run 6, HRD-01): the recorder opens the microphone (ALSA devices) and the shared memory of the shared device: device isolation would cut it off
+Restart=always
+Type=simple
+RestartSec=3
+User=@USER@
+# StreamData on the RAM drive or the card (2026-11-17 review 4, T1-01); a clock that is only the estimate of the last
+# stop (no real-time clock): up to 2 minutes for the network time first (owner 2026-11-17, T4-01)
+ExecStartPre=@BS_SCRIPTS@/streamdata_link.sh
+ExecStartPre=-@BS_SCRIPTS@/clock_wait.sh 120
+TimeoutStartSec=240
+ExecStart=@BS_BIN@/birdnet_recording.sh
+[Install]
+WantedBy=multi-user.target

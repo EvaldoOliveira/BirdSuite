@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+################################################################################
+# scripts/gotty - WEB TERMINAL LAUNCHER
+#
+# PURPOSE:
+#   Runs the gotty binary of this machine's architecture (gotty-aarch64 or gotty-x86_64) with the arguments given.
+#
+# DEPENDENCIES:
+#   - scripts/gotty-aarch64
+#   - scripts/gotty-x86_64
+#
+# USAGE:
+#   gotty <arguments>
+################################################################################
+
+ARCH=$(uname -m)
+case "${ARCH}" in
+	aarch64)
+		gotty-aarch64 "$@"
+		;;
+	x86_64)
+		gotty-x86_64 "$@"
+		;;
+	*)
+		echo "No gotty version found for ${ARCH}"
+		exit 1
+		;;
+esac

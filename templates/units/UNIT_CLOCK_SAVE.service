@@ -1,0 +1,6 @@
+[Unit]
+Description=BirdSuite clock saved (scripts/clock_keep.sh save)
+[Service]
+# root (owner 2026-11-17, T4-01): only root's own copy of clock_keep.sh
+Type=oneshot
+ExecStart=@BS_CLOCK_KEEP@ save

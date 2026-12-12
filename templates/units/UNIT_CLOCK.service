@@ -1,0 +1,14 @@
+[Unit]
+Description=BirdSuite clock of a station without a real-time clock (the saved time at start, saved again at stop)
+DefaultDependencies=no
+After=local-fs.target
+Before=sysinit.target time-sync.target chrony.service systemd-timesyncd.service shutdown.target
+Conflicts=shutdown.target
+[Service]
+# root (owner 2026-11-17, T4-01): only root's own copy of clock_keep.sh, the one exception to User= of the station user
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=@BS_CLOCK_KEEP@ load
+ExecStop=@BS_CLOCK_KEEP@ save
+[Install]
+WantedBy=sysinit.target
