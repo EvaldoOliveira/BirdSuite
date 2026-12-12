@@ -92,4 +92,9 @@ CURRENT_TIMEZONE=$(timedatectl show --value --property=Timezone)
 # what each species is and where it lives: only the labels missing from model/species_info.csv (background, GBIF)
 ./update_species_info.sh || true
 
+# the drawings of the species, the factory picture of the Now page (NOW_DRAWINGS=1, owner 2026-11-18): fetched with the
+# program (about 670 MB from birdsuite-assets); the 2026-12-12 clean install showed the Wikipedia photos because only
+# a hand run installed them. A failure (no internet, no room) leaves the photos and says how to try again
+./drawings_install.sh || echo "The drawings could not be installed (above): the Now page shows the Wikipedia photos until 'bash ${BS_PROG}/scripts/drawings_install.sh' runs"
+
 exit 0
