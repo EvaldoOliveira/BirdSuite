@@ -105,6 +105,18 @@ remove_edition_files() {
 	# the station WiFi and the fleet network (scripts/field_net.py AP, FLEET); the WiFi networks the owner added stay,
 	# so the station keeps its way onto the network
 	sudo nmcli connection delete birdsuite-ap birdsuite-fleet > /dev/null 2>&1
+	# the web server's configuration goes back to the package's own (the 2026-12-12 clean card kept the station's
+	# Caddyfile after an uninstall and answered 404 to every address): the copy the station wrote and its .original
+	# (the station's previous one) go, the package puts its conffile back; without the package archive (no network) the
+	# web server is stopped rather than left serving the station's rules
+	if head -1 "$BS_CADDYFILE" 2> /dev/null | grep -q '^http'; then
+		sudo rm -f "$BS_CADDYFILE" "$BS_CADDYFILE.original"
+		if sudo apt-get install -y --reinstall -o Dpkg::Options::=--force-confmiss caddy > /dev/null 2>&1 && [ -f "$BS_CADDYFILE" ]; then
+			sudo systemctl restart caddy 2> /dev/null
+		else
+			sudo systemctl disable --now caddy 2> /dev/null
+		fi
+	fi
 	sudo systemctl daemon-reload
 	# the saved clock (clock_keep.sh, 2026-11-17) and the list above; its units went with the others, its script with
 	# BS_LIB below
