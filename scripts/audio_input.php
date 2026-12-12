@@ -79,7 +79,8 @@ function mic_gain($id, $pct = null) {
 }
 
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
-	ensure_authenticated();
+	// open to the First Run as the wizard itself: its step 4 sets the microphone (bug of the 2026-12-12 clean install)
+	ensure_authenticated_or_firstrun();
 	header('Content-Type: application/json');
 	$answer = function ($a) { echo json_encode($a); exit; };
 	if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); $answer(array('ok' => false)); }

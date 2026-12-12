@@ -17,7 +17,8 @@
 ################################################################################
 
 require_once __DIR__ . '/common.php';
-ensure_authenticated();
+// open to the First Run as the wizard itself (a new station's location, bug of the 2026-12-12 clean install)
+ensure_authenticated_or_firstrun();
 session_write_close();  // the network position may take seconds: the other pages of this browser do not wait for it
 header('Content-Type: application/json');
 $out = shell_exec(station_prefix() . 'python3 ' . escapeshellarg(BS_SCRIPTS . '/location_check.py')

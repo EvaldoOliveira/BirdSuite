@@ -27,7 +27,8 @@
 require_once __DIR__ . '/common.php';
 header('Content-Type: application/json');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { echo json_encode(array('ok' => false)); die(); }
-ensure_authenticated(t('str_you_must_change_the_settings_help'));
+// open to the First Run as the wizard itself: its map's GPS needs https (bug of the 2026-12-12 clean install)
+ensure_authenticated_or_firstrun('str_you_must_change_the_settings_help');
 session_write_close();  // the window's other requests are not held while the web server restarts
 $flag = BS_HTTPS_TEMP;
 $always = station_scheme() === 'https';
