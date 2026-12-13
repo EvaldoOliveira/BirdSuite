@@ -58,8 +58,12 @@ purge_added() {
 		had "$p" && continue
 		grep -qxF -- "$p" "$lib/packages-added" 2> /dev/null || continue
 		echo "Removing the package $p"
+		# its service stopped first: a purge left unattended-upgrades running without its unit (2026-12-13 clean card)
+		systemctl disable --now "$p.service" > /dev/null 2>&1
 		DEBIAN_FRONTEND=noninteractive apt-get purge -y -qq "$p" > /dev/null && sed -i "\\|^${p}\$|d" "$lib/packages-added"
 	done
+	systemctl daemon-reload
+	systemctl reset-failed > /dev/null 2>&1
 }
 unrecord() { local f; for f in "$@"; do sed -i "\\|^${f}\$|d" "$written" 2> /dev/null; done; }
 # the packages an install added join the list uninstall.sh and a removal here take away again
