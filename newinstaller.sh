@@ -26,6 +26,10 @@ if [ "$EUID" == 0 ]; then
 	exit 1
 fi
 
+# from the home folder, whatever folder it was started in (owner 2026-12-13: started inside ~/BirdSuite right after an
+# uninstall had deleted it, the clone failed with "Unable to read current working directory")
+cd "$HOME" || exit 1
+
 # an ssh client sends its own language (e.g. pt_BR.UTF-8) that a Lite card has not generated: every perl and apt
 # call then warns "Setting locale failed". For this installation only, fall back to C.UTF-8 (always present)
 if locale 2>&1 | grep -q 'Cannot set'; then
