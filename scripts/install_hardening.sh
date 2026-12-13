@@ -31,13 +31,21 @@ hardening=${BIRDSUITE_HARDENING:-1}
 # firewalld), automatic updates of its own
 before=/var/lib/birdsuite/packages-before
 if [ "$firewall" != 0 ]; then
-	other=$(nft list tables 2> /dev/null | grep -v -e ' birdsuite$' -e ' nm-shared-')
+	# a firewall = a table with an input hook, other than the station's own, fail2ban's (started just before, by
+	# install_extra_hardening) and NetworkManager's hotspot table
+	other=
+	while read -r _ fam name; do
+		case $name in birdsuite | f2b-table | nm-shared-*) continue ;; esac
+		nft list table "$fam" "$name" 2> /dev/null | grep -q 'hook input' && other="$other $fam $name"
+	done < <(nft list tables 2> /dev/null)
 	if [ -n "$other" ] || systemctl is-active --quiet ufw firewalld 2> /dev/null; then
 		firewall=0
-		echo "hardening: this machine already has a firewall; the station's own is not installed"
+		echo "hardening: this machine already has a firewall (${other:-ufw/firewalld}); the station's own is not installed" >&2
 	fi
 fi
-if [ "$auto_updates" != 0 ] && grep -qxF unattended-upgrades "$before" 2> /dev/null; then
+# kept only when they are really on (the package alone, switched off, is no updates at all)
+if [ "$auto_updates" != 0 ] && grep -qxF unattended-upgrades "$before" 2> /dev/null \
+	&& apt-config dump 2> /dev/null | grep -q '^APT::Periodic::Unattended-Upgrade "1";'; then
 	auto_updates=0
 	echo "hardening: this machine already had unattended-upgrades; its settings are kept"
 fi

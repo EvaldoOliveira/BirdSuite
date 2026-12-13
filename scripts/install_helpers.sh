@@ -455,13 +455,16 @@ install_extra_hardening () {
 	cmp -s "$tmp" "$f" || install -o root -g root -m 0644 "$tmp" "$f"
 	bs_record_written "$f"
 	rm -f "$tmp"
-	# a fail2ban the machine already had keeps its own settings: the jail file below sets [DEFAULT] values
-	if bs_had_package fail2ban; then echo "fail2ban was already there: its settings are kept"; return 0; fi
+	# a fail2ban the machine already had keeps its own defaults: the station's jails then carry their settings
+	# themselves, with no [DEFAULT] section (its sshd jail, if it has one, is left as it is)
+	local own_f2b=1
+	bs_had_package fail2ban && own_f2b=0
 	if ! dpkg -s fail2ban > /dev/null 2>&1; then
 		DEBIAN_FRONTEND=noninteractive apt-get -y -qq install fail2ban > /dev/null 2>&1 || { echo "fail2ban could not be installed"; return 0; }
 	fi
 	f=/etc/fail2ban/jail.d/birdsuite.local
 	tmp=$(mktemp)
+	if [ "$own_f2b" = 1 ]; then
 	cat > "$tmp" << 'EOF2'
 # Managed by BirdSuite (install_helpers.sh install_extra_hardening)
 [DEFAULT]
@@ -481,6 +484,20 @@ backend = polling
 port = http,https
 logpath = /var/log/caddy/access.log
 EOF2
+	else
+	cat > "$tmp" << 'EOF2'
+# Managed by BirdSuite (install_helpers.sh install_extra_hardening): the machine's own fail2ban, only the station's jail
+[birdsuite-caddy]
+enabled = true
+banaction = nftables-multiport
+backend = polling
+port = http,https
+logpath = /var/log/caddy/access.log
+bantime = 10m
+findtime = 10m
+maxretry = 5
+EOF2
+	fi
 	# Caddy's JSON access log: the address, then the request headers (a login is logged as "REDACTED"), then the status
 	local filt=/etc/fail2ban/filter.d/birdsuite-caddy.conf ftmp changed=1
 	ftmp=$(mktemp)
