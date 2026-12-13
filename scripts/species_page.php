@@ -205,11 +205,27 @@ if ($nr !== '') {
 	// every detection of the species by 5 % confidence band and by its week's probability (owner 2026-10-27): the
 	// precision of a threshold weighs the reviews of each band by how many detections the band really has
 	if ($prec) {
+		// the bands kept per month like the hours above, today counted live; the days are the day and hour cells already
+		// counted (the same detections). 2026-12-13 clean card 10x: two passes over the 685 000 detections of a common
+		// species on every load, 1.5 s of the page's 2.3 s
 		$n_conf = array_fill(0, 21, 0);
-		foreach ($q("SELECT MIN(20, CAST(Confidence * 20 AS INTEGER)) AS b, COUNT(*) AS n FROM detections WHERE Sci_Name = :sci GROUP BY b") as $r) $n_conf[max(0, intval($r['b']))] += intval($r['n']);
-		foreach ($q("SELECT Date, COUNT(*) AS n FROM detections WHERE Sci_Name = :sci GROUP BY Date") as $r) {
-			$p = location_probability($sci, $r['Date']);
-			if ($p !== null) $n_prob[] = array($p, intval($r['n']));
+		$band_rows = function ($where, $p) use ($db, $sci) {
+			$st = $db->prepare("SELECT MIN(20, CAST(Confidence * 20 AS INTEGER)), COUNT(*) FROM detections WHERE Sci_Name = :sci AND $where GROUP BY 1");
+			$st->bindValue(':sci', $sci);
+			foreach ($p as $k => $v) $st->bindValue($k, $v);
+			$out = array();
+			$res = $st->execute();
+			while ($res && ($r = $res->fetchArray(SQLITE3_NUM))) $out[] = $r;
+			return $out;
+		};
+		$band_chunks = cached_past_months('species_bands|' . $sci, '', '', past_month_changes(), function ($lo, $hi) use ($band_rows) { return $band_rows('Date BETWEEN :lo AND :hi', array(':lo' => $lo, ':hi' => $hi)); });
+		$band_chunks[] = $band_rows('Date >= :today', array(':today' => $today));
+		foreach ($band_chunks as $chunk) foreach ($chunk as $r) $n_conf[max(0, intval($r[0]))] += intval($r[1]);
+		$n_day = array();
+		foreach ($cells as $c) $n_day[$c[0]] = ($n_day[$c[0]] ?? 0) + $c[2];
+		foreach ($n_day as $d => $n) {
+			$p = location_probability($sci, $d);
+			if ($p !== null) $n_prob[] = array($p, $n);
 		}
 	}
 	// review by band (owner 2026-10-22): 10 % confidence bands with their right / false answers, the detections still
