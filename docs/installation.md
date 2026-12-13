@@ -79,7 +79,7 @@ The log is written to `installation-<date>.txt` in the folder you ran the comman
 
 ### 4. First Run, in the browser
 
-The installer asks no questions: it fills in what the network tells (location, time zone, Brazilian state, species-name language by country), model V3, the web password `birdsuite` and a random live-stream password.
+The installer asks no questions: it fills in what the network tells (location, time zone, Brazilian state, species-name language by country), model V3, no web password (the first page, First Run, asks you to choose one) and a random live-stream password.
 The first visit to the station opens **First Run** (without login until it is saved; afterwards the button **Start the First Run** of *System › All settings* opens it again, with the login, afterwards), which first asks **whether you already have a settings backup**.
 **Yes** restores one: from a folder (the NAS, a USB disk; `~/BirdSuite-Backup/config` by default, *Choose* opens the folder tree) or from this device; the station then has the settings, species lists, notifications and locations of the backup, and First Run is done.
 **No** shows these values to check and asks the rest:
@@ -248,11 +248,11 @@ The station's update refreshes only the parts that are installed.
 ~/BirdSuite/scripts/uninstall.sh
 ```
 
-`uninstall.sh` removes everything the installation put outside its folder (services, firewall and hardening rules, the udev rule, the audio device, the root helpers and their sudo rule, the cron lines, the web server's configuration) and gives the first user back their sudo rule.
+`uninstall.sh` removes everything the installation put outside its folder (services, firewall and hardening rules, the udev rule, the audio device (the microphone line BirdSuite wrote in `~/.asoundrc`), the root helpers and their sudo rule, the cron lines, the web server's configuration) and gives the first user back their sudo rule.
 It asks three questions first:
 
 - remove the system packages the installation added (the web server, PHP, Icecast, sox and the rest; never one the machine already had or one you installed later): Yes by default;
-- delete the recordings and the backups (`~/BirdSongs`, `~/BirdSuite-Backup`): No by default;
+- delete the recordings, the backups and the exports (`~/BirdSongs`, `~/BirdSuite-Backup`, `~/BirdSuite-Export`): No by default;
 - delete the program folder `~/BirdSuite`: Yes by default.
 
 A station installed before 2026-12-12 has no list of the packages it added: they stay.

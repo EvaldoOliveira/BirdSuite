@@ -43,7 +43,7 @@ if [ ${#added_packages[@]} -gt 0 ]; then
 else
 	echo "No list of the packages the installation added (a station installed before 2026-12-12): the system packages stay."
 fi
-ask "Also delete the recordings and the backups ($BS_RECS, $BS_BACKUPS)?" N && del_data=1
+ask "Also delete the recordings, the backups and the exports ($BS_RECS, $BS_BACKUPS, $BS_EXPORT)?" N && del_data=1
 ask "Delete the program folder $BS_PROG?" Y && del_prog=1
 set -x
 # every unit the station has (install_helpers.sh: the templates/units of this version and any older one of the station's)
@@ -190,9 +190,15 @@ fi
 # last: the installer's passwordless-sudo rule for this user (nothing after this needs sudo)
 sudo rm -f /etc/sudoers.d/zz-birdsuite-${USER}-nopasswd
 cd "$HOME" || exit 1
-[ -n "$del_data" ] && rm -rf --one-file-system "$BS_RECS" "$BS_BACKUPS"
+# the microphone of the station user's ALSA file, only when it is the one install_audio.sh wrote (a file of the user's
+# own stays); the export folder when empty (owner 2026-12-13: both stayed after an uninstall)
+head -n 1 "$BS_ASOUNDRC" 2> /dev/null | grep -q '^# Managed by BirdSuite' && rm -f "$BS_ASOUNDRC"
+[ -n "$del_data" ] && rm -rf --one-file-system "$BS_RECS" "$BS_BACKUPS" "$BS_EXPORT"
+rmdir "$BS_EXPORT" 2> /dev/null
 if [ -n "$del_prog" ]; then
 	rm -rf --one-file-system "$BS_PROG"
+	# the installation's log (install_birdnet.sh writes it in the home folder)
+	rm -f "$HOME"/installation-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].txt
 	echo "Uninstall finished: the program folder is gone too."
 else
 	echo "Uninstall finished. Remove the program folder with 'rm -rf $BS_PROG' to finish."

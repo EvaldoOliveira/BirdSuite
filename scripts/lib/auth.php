@@ -119,10 +119,13 @@ function web_password_unset() {
 	return !web_login_off() && web_password_is_factory();
 }
 
-// this request logged in with the factory password
+// this request logged in with the factory password, or with no login while the station has no password of its own: the
+// factory password is public, so the web server asks none then (owner 2026-12-13: a new installation opens without a
+// password, First Run sets one) and both reach the same thing, First Run and the page that sets the password
 function factory_login() {
 	$u = login_user();
-	return $u !== null && !empty($u['factory']);
+	if ($u === null) return !isset($_SERVER['PHP_AUTH_USER']) && web_password_unset();
+	return !empty($u['factory']);
 }
 
 // the page that sets the password (Station › Access): an admin, or the factory password, which may only

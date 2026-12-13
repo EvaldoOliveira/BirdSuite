@@ -152,7 +152,7 @@ if [ -n "$FR_CADDY_PWD" ] && { ! [[ "$FR_CADDY_PWD" =~ ^[][A-Za-z0-9!@#%^\&*()_=
 fi
 [ -z "$FR_CADDY_PWD" ] && FR_CADDY_PWD=birdsuite
 if [ "$FR_CADDY_PWD" = birdsuite ]; then
-	echo -e "\033[33mWeb password: the factory one (user birdsuite, password birdsuite). Change it in Settings -> Access.\033[0m"
+	echo -e "\033[33mWeb password: none yet. The first page, First Run, asks you to choose one.\033[0m"
 fi
 
 # the phone hotspot (owner 2026-10-24, plan B): only from the seed file; the station joins the hotspot by itself

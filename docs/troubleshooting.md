@@ -14,7 +14,7 @@ The same checks are available as JSON (the **JSON** link) for monitoring.
 
 **What is the default login?**
 User `birdsuite`; the password is the one you chose in *First Run* (or typed at installation).
-A new station has no password of its own yet: log in with the factory password `birdsuite`, and every page leads to *First Run* (or *Station › Access*) until you choose yours, or choose an open station on purpose.
+A new station has no password of its own yet: it asks for no login, and every page leads to *First Run* (or *Station › Access*) until you choose yours, or choose an open station on purpose.
 
 **Which pages need the login?**
 By default every page asks for it on another device (*Station › Access*, On your network: every page asks for the login).

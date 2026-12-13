@@ -195,7 +195,6 @@ if [ $rc -eq 0 ];then
 	# one sudo call for the last root steps: once the rule is gone, a later sudo would ask for the password (2026-10-23:
 	# the restart after the installation did not happen)
 	echo "From now on sudo asks for the password of '${USER}'; the station itself only runs its two named helpers as root."
-	echo "Installation completed successfully"
 	# how to open the station (owner 2026-10-29, US-126: http by default; https only for a moment to read the GPS)
 	station_host="$(hostname).local"
 	station_ip="$(hostname -I 2>/dev/null | awk '{print $1}')"
@@ -203,6 +202,7 @@ if [ $rc -eq 0 ];then
 
 After the restart, open the station in a web browser on the same network:
   http://${station_host}   or   http://${station_ip}
+No login is asked yet: the first page is First Run, where you set up the station and choose its password.
 
 The GPS button of the map (Settings > Locations) switches https on for a moment, because
 browsers give the device's position only to https pages. The browser then warns once per
@@ -211,6 +211,11 @@ device that the station's own certificate is not trusted ("Your connection is no
 continue". https goes off again as soon as the position is read. To use https all the time,
 set HTTPS_ALWAYS to 1 in Settings > Defaults.
 EOF
+	# the result last and plain to see, right before the restart (owner 2026-12-13: a friend's install ended with it lost in
+	# the middle of the text)
+	echo
+	echo -e "\033[1;31mInstallation completed successfully. The station restarts now.\033[0m"
+	echo
 	# the station user's every-command-without-password line of sudoers.d is switched off, whatever its file is called
 	# (Raspberry Pi OS keeps the first user's rule in 010_pi-nopasswd also after the user was renamed), only that line
 	# and only after visudo accepted the changed file (owner 2026-12-12, #156); the station's own rule of the two helpers

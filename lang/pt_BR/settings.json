@@ -196,7 +196,7 @@
   "str_extractions_audio_format": "Formato de áudio das extrações",
   "str_factory_defaults": "Padrão de fábrica",
   "str_factory_password_change_it": "senha de fábrica: troque",
-  "str_factory_password_only_sets_help": "A estação ainda não tem senha própria: a senha de fábrica só abre a página onde você define a sua.",
+  "str_factory_password_only_sets_help": "A estação ainda não tem senha própria: só abre a página onde você define a sua.",
   "str_ffmpeg_frequency_in_hz_moved_help": "ffmpeg: frequência em Hz levada para baixo até FREQSHIFT_LO.",
   "str_ffmpeg_frequency_in_hz_that_help": "ffmpeg: frequência em Hz para a qual FREQSHIFT_HI é levada.",
   "str_field_access_plan_a": "Acesso em campo sem internet (WiFi da estação)",

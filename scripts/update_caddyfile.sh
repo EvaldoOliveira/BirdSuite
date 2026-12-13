@@ -158,7 +158,10 @@ fi
 #   registry); what has no page in front (the log, terminal and files services, the live audio, the database editor,
 #   the hardware page) still asks there; every other device asks for everything
 # no password set yet (bug #60): the factory password is never a login, so what has no page in front (terminal, files,
-# the database editor, the hardware page) sends to Station › Access, where the station's own password is set
+# the database editor, the hardware page, the live stream, the clips) sends to Station › Access, where the station's own
+# password is set; and no login is asked at all (owner 2026-12-13: a new installation opens without a password, First
+# Run sets one): the factory password is public, so asking for it protected nothing, and PHP gives a request without a
+# login exactly what it gave the factory one (First Run, Station › Access; lib/auth.php factory_login)
 NOPWD=
 # the factory one stored as its hash counts as none (a new install writes it so); checked by PHP's bcrypt, the values
 # passed in the environment, never on a command line
@@ -169,7 +172,7 @@ pwd_is_factory() {
 if [ "${WEB_LOGIN:-on}" != off ] && pwd_is_factory; then
 	NOPWD="  @nopwd {
     not remote_ip 127.0.0.1 ::1
-    path /terminal* /files* /scripts/adminer.php* /phpsysinfo/* /log /log/*
+    path /terminal* /files* /scripts/adminer.php* /phpsysinfo/* /log /log/* /stream /stream/* /By_Date/*
   }
   redir @nopwd /views.php?view=Access
 "
@@ -216,6 +219,8 @@ ${ADMINONLY}"
 		fi
 		;;
 esac
+# no password of the station's own: nothing asks for the factory one (see NOPWD above)
+[ -n "$NOPWD" ] && AUTH=
 set -x
 # the access log (owner 2026-10-31): the origin of each settings change in state/settings_history.log
 # (scripts/settings_history.py); readable by the web server's group, which the station user is in; rolled by Caddy

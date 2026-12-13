@@ -196,7 +196,7 @@
   "str_extractions_audio_format": "Extractions Audio Format",
   "str_factory_defaults": "Factory defaults",
   "str_factory_password_change_it": "factory password: change it",
-  "str_factory_password_only_sets_help": "The station has no password of its own yet: the factory password only opens the page where you set yours.",
+  "str_factory_password_only_sets_help": "The station has no password of its own yet: only the page where you set yours opens.",
   "str_ffmpeg_frequency_in_hz_moved_help": "ffmpeg: frequency in Hz moved down to FREQSHIFT_LO.",
   "str_ffmpeg_frequency_in_hz_that_help": "ffmpeg: frequency in Hz that FREQSHIFT_HI is moved to.",
   "str_field_access_plan_a": "Field access without internet (station WiFi)",
