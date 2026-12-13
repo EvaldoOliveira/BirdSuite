@@ -83,6 +83,8 @@ function view_registry() {
 		'First Run' => $v(null, 'str_first_run', 'essential'),
 		'Kiosk' => $v('str_system_menu', 'str_kiosk', 'essential', 'viewer', array('when' => 'kiosk_active')),
 		'Terminal' => $v('str_system_menu', 'str_terminal_menu', 'expert', 'admin', array('alias' => array('Console Login'))),
+		// the optional hardening, installed and removed part by part (owner 2026-12-13)
+		'Hardening' => $v('str_system_menu', 'str_hardening_menu', 'expert', 'admin'),
 		// Advanced Settings was split among the pages that use each option (2026-10-25): every one of them is listed here
 		'All settings' => $v('str_system_menu', 'str_all_settings_menu', 'expert', 'admin', array('alias' => array('Defaults', 'Advanced Settings'))),
 		// pages outside the menu

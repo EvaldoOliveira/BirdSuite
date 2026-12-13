@@ -40,6 +40,10 @@
 #                        names) and root's record, never on paths read from the station user's files
 #     webpassword-reset  a new web password typed twice on the console (no echo; US-53, a forgotten password): stored only
 #                        as its hash, the web login switched on, the web server configuration written again
+#     harden status | log | PART on|off   the optional hardening (owner 2026-12-13; System › Hardening, scripts/harden.sh):
+#                        PART firewall, updates or ssh installed or removed by root's copy of scripts/harden_engine.sh
+#                        (/usr/local/lib/birdsuite/harden), one at a time, its output in /var/log/birdsuite-harden.log;
+#                        status prints firewall= updates= ssh= other_firewall= running= (0|1); log the last 40 lines
 #     pwreset-boot       at start-up (BS_SVC_PWRESET): when the card's boot partition holds the file reset-web-password,
 #                        the web password goes back to the factory one, the file is removed, the web server written again
 #
@@ -60,7 +64,7 @@ set -u
 # user's files are linked
 PATH=/usr/sbin:/usr/bin:/sbin:/bin
 export PATH
-usage() { echo "usage: birdsuite-root webpassword-reset | pwreset-boot | timezone ZONE | ntp on|off | settime EPOCH | reboot | shutdown | throttled | identify [SECONDS] | caddyfile | numeric LANG | captive ADDR | logs DAYS | logs-clean DAYS | logs-export DAYS | logs-sizes | mic-gain [ID] [PERCENT] | migration-remove | migration-back" >&2; exit 2; }
+usage() { echo "usage: birdsuite-root webpassword-reset | pwreset-boot | timezone ZONE | ntp on|off | settime EPOCH | reboot | shutdown | throttled | identify [SECONDS] | caddyfile | numeric LANG | captive ADDR | logs DAYS | logs-clean DAYS | logs-export DAYS | logs-sizes | mic-gain [ID] [PERCENT] | migration-remove | migration-back | harden status|log | harden firewall|updates|ssh on|off" >&2; exit 2; }
 log_days() { case "${1:-}" in 0|7|30|90|365) return 0 ;; *) echo "birdsuite-root: DAYS must be 7, 30, 90, 365 or 0 (manual)" >&2; exit 2 ;; esac; }
 [ $# -ge 1 ] || usage
 task=$1; shift
@@ -434,5 +438,32 @@ case "$task" in
 		# seconds later, in its own session, so the page that asked still gets its answer
 		setsid -f sh -c 'sleep 5; exec /usr/bin/systemctl reboot' > /dev/null 2>&1 < /dev/null
 		exit 0 ;;
+	harden)
+		# the optional hardening (owner 2026-12-13, System › Hardening and scripts/harden.sh): root's own copy of the
+		# engine, never the station user's files; one change at a time, its output kept in a root-owned log
+		eng=/usr/local/lib/birdsuite/harden/harden_engine.sh
+		hlog=/var/log/birdsuite-harden.log
+		hlock=/run/birdsuite-harden.lock
+		[ -x "$eng" ] || { echo "birdsuite-root: the hardening is not installed with the helpers (update the station)" >&2; exit 1; }
+		case "${1:-} ${2:-}" in
+			"status ")
+				r=0
+				[ -e "$hlock" ] && ! flock -n "$hlock" true && r=1
+				echo "$(BS_HOME=$BS_HOME "$eng" status) running=$r"
+				exit 0 ;;
+			"log ") [ -f "$hlog" ] && tail -n 40 "$hlog"; exit 0 ;;
+			"firewall on" | "firewall off" | "updates on" | "updates off" | "ssh on" | "ssh off")
+				[ $# -eq 2 ] || usage
+				exec 9> "$hlock"
+				flock -n 9 || { echo "birdsuite-root: a hardening change is running" >&2; exit 1; }
+				record_written "$hlog"
+				echo "== $(date '+%F %T') $1 $2" >> "$hlog"
+				BS_HOME=$BS_HOME "$eng" "$1" "$2" > >(tee -a "$hlog") 2>&1
+				rc=$?
+				sleep 1
+				echo "== end, status $rc" >> "$hlog"
+				exit "$rc" ;;
+			*) usage ;;
+		esac ;;
 	*) usage ;;
 esac

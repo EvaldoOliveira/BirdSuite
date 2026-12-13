@@ -225,7 +225,7 @@ Set `UPDATE_BRANCH` back to `main` to follow the development line again.
 
 ## Hardening (optional)
 
-The installation hardens nothing. When you want it, run as the station user:
+The installation hardens nothing. When you want it, open **System › Hardening** (expert level, administrator): it explains each part and installs or removes it with one button. The same from a terminal, as the station user:
 
 ```bash
 bash ~/BirdSuite/scripts/harden.sh
@@ -238,7 +238,7 @@ It asks part by part (Enter = Yes):
 3. the **ssh and system hardening**: no root login, ssh limits, fail2ban (also for wrong web passwords), unused network protocols off.
 
 What the machine already has is kept, never doubled: another firewall (nftables, ufw, firewalld), automatic updates already switched on, a fail2ban of its own (it gets only the station's web-login jail).
-**To undo it**, run the same script again: for each part it installed, it asks whether to remove it (Enter = No), and takes away its files and the packages it added.
+**To undo it**, press Remove on the page, or run the same script again: for each part it installed, it asks whether to remove it (Enter = No), and takes away its files and the packages it added.
 `harden.sh -y` installs every missing part without asking; `harden.sh --remove` removes every part it installed; `BIRDSUITE_FIREWALL`, `BIRDSUITE_AUTO_UPDATES`, `BIRDSUITE_HARDENING` = `1` (installed) or `0` (removed) set a part beforehand.
 The station's update refreshes only the parts that are installed.
 

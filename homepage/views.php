@@ -435,6 +435,8 @@ if(isset($_GET['view'])){
 	// a location's records as a whole: remove, backup, move, restore (owner 2026-10-20)
 	if($_GET['view'] == "Data"){include('scripts/data_page.php');}
 	if($_GET['view'] == "Backup/Import"){include('scripts/backup_import_page.php');}
+	// the optional hardening: firewall, automatic updates, ssh and fail2ban, each installed or removed (owner 2026-12-13)
+	if($_GET['view'] == "Hardening"){include('scripts/hardening_page.php');}
 	if($_GET['view'] == "By Hour"){include('scripts/detections_dashboard.php');}
 	if($_GET['view'] == "By Week"){include('scripts/seasonality.php');}
 	if($_GET['view'] == "eBird"){include('scripts/ebird_page.php');}

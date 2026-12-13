@@ -18,10 +18,8 @@
 #   parts this script installed.
 #
 # DEPENDENCIES:
-#   - scripts/core.sh, scripts/install_helpers.sh (install_ssh_hardening, install_extra_hardening,
-#     install_unattended_upgrades)
-#   - scripts/install_hardening.sh (firewall, automatic updates, the root login drop-in)
-#   - sudo (asks the station user's password once)
+#   - scripts/core.sh (BS_ROOT_HELPER)
+#   - birdsuite-root harden (root's copy of scripts/harden_engine.sh does the work; the station's sudo rule allows it)
 #
 # USAGE:
 #   bash ~/BirdSuite/scripts/harden.sh [-y | --remove]
@@ -29,7 +27,7 @@
 #     --remove   remove every part installed, nothing asked
 #   BIRDSUITE_FIREWALL, BIRDSUITE_AUTO_UPDATES, BIRDSUITE_HARDENING = 1 (installed) | 0 (removed) set a part
 #   beforehand; without a terminal and without them, missing parts are installed and nothing is removed
-#   Referenced by README.md, docs/installation.md
+#   Referenced by README.md, docs/installation.md; the same work as System › Hardening (scripts/hardening_page.php)
 ################################################################################
 
 if [ "$EUID" = 0 ]; then
@@ -46,16 +44,6 @@ case "${1:-}" in
 	"") ;;
 	*) echo "Usage: bash $0 [-y | --remove]" >&2; exit 2 ;;
 esac
-lib=/var/lib/birdsuite
-
-# what each part leaves on the system when installed (install_hardening.sh, install_helpers.sh)
-fw_files=(/etc/birdsuite-firewall.nft /usr/lib/systemd/system/birdsuite-firewall.service)
-up_files=(/etc/apt/apt.conf.d/52birdsuite-unattended /etc/apt/apt.conf.d/53birdsuite-periodic)
-hd_files=(/etc/ssh/sshd_config.d/10-birdsuite.conf /etc/ssh/sshd_config.d/50-birdsuite.conf
-	/etc/modprobe.d/birdsuite-unused-protocols.conf /etc/fail2ban/jail.d/birdsuite.local
-	/etc/fail2ban/filter.d/birdsuite-caddy.conf)
-present() { local f; for f in "$@"; do [ -e "$f" ] && return 0; done; return 1; }
-
 # the wanted state of a part: 1 install, 0 remove, "" leave as it is
 decide() {  # decide VAR installed(0|1) "what it is"
 	local var=$1 inst=$2 what=$3 a=
@@ -80,95 +68,27 @@ decide() {  # decide VAR installed(0|1) "what it is"
 	{ [ "${!var}" = 1 ] && [ "$inst" = 1 ]; } || { [ "${!var}" = 0 ] && [ "$inst" = 0 ]; } && printf -v "$var" ''
 	return 0
 }
-fw_inst=0; present "${fw_files[@]}" && fw_inst=1
-up_inst=0; present "${up_files[@]}" && up_inst=1
-hd_inst=0; present "${hd_files[@]}" && hd_inst=1
-decide BIRDSUITE_FIREWALL "$fw_inst" "1. The station's firewall (only the station's own ports open)"
-decide BIRDSUITE_AUTO_UPDATES "$up_inst" "2. The automatic security updates of the system (daily, never a restart)"
-decide BIRDSUITE_HARDENING "$hd_inst" "3. The ssh and system hardening (no root login, ssh limits, fail2ban, unused network protocols off)"
+# the state of each part, from root's engine (the same one System › Hardening uses)
+st=$(sudo "$BS_ROOT_HELPER" harden status) || { echo "The hardening needs the station's root helper of this version: run the update first." >&2; exit 1; }
+val() { sed -n "s/.*\b$1=\([01]\).*/\1/p" <<< "$st"; }
+[ "$(val running)" = 1 ] && { echo "A hardening change is running (System › Hardening): try again when it ends." >&2; exit 1; }
+[ "$(val other_firewall)" = 1 ] && [ "$(val firewall)" = 0 ] && echo "This machine has a firewall of its own: the station's is not installed over it."
+decide BIRDSUITE_FIREWALL "$(val firewall)" "1. The station's firewall (only the station's own ports open)"
+decide BIRDSUITE_AUTO_UPDATES "$(val updates)" "2. The automatic security updates of the system (daily, never a restart)"
+decide BIRDSUITE_HARDENING "$(val ssh)" "3. The ssh and system hardening (no root login, ssh limits, fail2ban, unused network protocols off)"
 if [ -z "$BIRDSUITE_FIREWALL$BIRDSUITE_AUTO_UPDATES$BIRDSUITE_HARDENING" ]; then
 	echo "Nothing to change."
 	exit 0
 fi
-sudo -v || { echo "sudo is needed to change the hardening." >&2; exit 1; }
-
-installed() { dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | awk '$1 ~ /^i/ {print $2}' | sort -u; }
-had() { grep -qxF -- "$1" "$lib/packages-before" 2> /dev/null; }
-# a package this script (or the installation) added goes with its part; one the machine had stays
-purge_added() {
-	local p
-	for p in "$@"; do
-		dpkg -s "$p" > /dev/null 2>&1 || continue
-		had "$p" && continue
-		grep -qxF -- "$p" "$lib/packages-added" 2> /dev/null || continue
-		sudo apt-get purge -y -qq "$p" > /dev/null && sudo sed -i "\\|^${p}\$|d" "$lib/packages-added"
-	done
-}
-unrecord() {
-	local f
-	for f in "$@"; do sudo sed -i "\\|^${f}\$|d" "$BS_WRITTEN" 2> /dev/null; done
-}
 rc=0
-
-# removals first (the packages go before an install may need them again)
-if [ "$BIRDSUITE_HARDENING" = 0 ]; then
-	echo "Removing the ssh and system hardening..."
-	sudo rm -f "${hd_files[@]}"
-	unrecord "${hd_files[@]}"
-	if sudo sshd -t; then
-		sudo systemctl reload ssh 2> /dev/null || sudo systemctl reload sshd 2> /dev/null
-	else
-		echo "sshd rejects its settings after the removal: check /etc/ssh/sshd_config.d" >&2; rc=1
-	fi
-	purge_added fail2ban
-	dpkg -s fail2ban > /dev/null 2>&1 && sudo systemctl restart fail2ban 2> /dev/null
-fi
-if [ "$BIRDSUITE_AUTO_UPDATES" = 0 ]; then
-	echo "Removing the automatic updates..."
-	sudo rm -f "${up_files[@]}"
-	unrecord "${up_files[@]}"
-	# Debian's own switch file, only when it holds exactly what install_unattended_upgrades wrote
-	want=$'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";'
-	[ "$(cat /etc/apt/apt.conf.d/20auto-upgrades 2> /dev/null)" = "$want" ] && ! had unattended-upgrades \
-		&& sudo rm -f /etc/apt/apt.conf.d/20auto-upgrades
-	purge_added unattended-upgrades
-fi
-if [ "$BIRDSUITE_FIREWALL" = 0 ]; then
-	echo "Removing the station's firewall..."
-	sudo systemctl disable --now birdsuite-firewall.service 2> /dev/null
-	sudo nft delete table inet birdsuite 2> /dev/null
-	sudo rm -f "${fw_files[@]}"
-	unrecord "${fw_files[@]}"
-	sudo systemctl daemon-reload
-	# fail2ban bans through nftables: the package stays while fail2ban is there
-	dpkg -s fail2ban > /dev/null 2>&1 || purge_added nftables
-fi
-
-# installs
-if [[ $BIRDSUITE_FIREWALL$BIRDSUITE_AUTO_UPDATES$BIRDSUITE_HARDENING == *1* ]]; then
-	before=$(installed)
-	if [ "$BIRDSUITE_HARDENING" = 1 ]; then
-		echo "Installing the ssh and system hardening..."
-		sudo -E HOME="$HOME" USER="$USER" bash -c "source '$scripts/core.sh' && source '$scripts/install_helpers.sh' && install_ssh_hardening && install_extra_hardening" || rc=1
-	fi
-	if [ "$BIRDSUITE_AUTO_UPDATES" = 1 ]; then
-		echo "Installing the automatic updates..."
-		sudo -E HOME="$HOME" USER="$USER" bash -c "source '$scripts/core.sh' && source '$scripts/install_helpers.sh' && install_unattended_upgrades" || rc=1
-	fi
-	# install_hardening.sh does the parts set to 1 (unset = 0 here: a part left as it is is not touched)
-	sudo BIRDSUITE_FIREWALL="${BIRDSUITE_FIREWALL:-0}" BIRDSUITE_AUTO_UPDATES="${BIRDSUITE_AUTO_UPDATES:-0}" \
-		BIRDSUITE_HARDENING="${BIRDSUITE_HARDENING:-0}" BS_WRITTEN="$BS_WRITTEN" "$scripts/install_hardening.sh" || rc=1
-	# the packages this run added join the list uninstall.sh (and a removal here) take away again
-	added=$(comm -13 <(printf '%s\n' "$before") <(installed))
-	if [ -n "$added" ]; then
-		sudo mkdir -p "$lib"
-		{ sudo cat "$lib/packages-added" 2> /dev/null; printf '%s\n' "$added"; } | sort -u | sudo tee "$lib/packages-added.new" > /dev/null \
-			&& sudo mv "$lib/packages-added.new" "$lib/packages-added"
-	fi
-fi
-
+# removals first, then installs (a part removed and another installed in one run)
+for want in 0 1; do
+	[ "$BIRDSUITE_HARDENING" = "$want" ] && { sudo "$BS_ROOT_HELPER" harden ssh "$([ "$want" = 1 ] && echo on || echo off)" || rc=1; }
+	[ "$BIRDSUITE_AUTO_UPDATES" = "$want" ] && { sudo "$BS_ROOT_HELPER" harden updates "$([ "$want" = 1 ] && echo on || echo off)" || rc=1; }
+	[ "$BIRDSUITE_FIREWALL" = "$want" ] && { sudo "$BS_ROOT_HELPER" harden firewall "$([ "$want" = 1 ] && echo on || echo off)" || rc=1; }
+done
 if [ "$rc" = 0 ]; then
-	echo "Done. Run this script again to remove a part; uninstall.sh removes everything with the station."
+	echo "Done. Run this script again (or System › Hardening) to remove a part; uninstall.sh removes everything with the station."
 else
 	echo "Finished with errors (above)." >&2
 fi

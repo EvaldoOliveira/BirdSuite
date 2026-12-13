@@ -577,6 +577,12 @@ install_root_helpers () {
 	install -o root -g root -m 0755 "$src/birdsuite-root" "$BS_ROOT_HELPER"
 	# the clock of a station without a real-time clock, run by root's units (owner 2026-11-17, T4-01)
 	install -o root -g root -m 0755 "$src/clock_keep.sh" "$BS_CLOCK_KEEP"
+	# the optional hardening run by birdsuite-root harden (owner 2026-12-13): root's own copy of its engine and the files
+	# it uses, so what root runs is never the station user's
+	install -d -o root -g root -m 0755 "$BS_LIB/harden" "$BS_LIB/harden/templates"
+	install -o root -g root -m 0755 "$src/harden_engine.sh" "$src/install_hardening.sh" "$BS_LIB/harden/"
+	install -o root -g root -m 0644 "$src/install_helpers.sh" "$BS_LIB/harden/"
+	install -o root -g root -m 0644 "$src/../templates/birdsuite-firewall.nft" "$BS_LIB/harden/templates/"
 	# root's own copy of the program and its address, of the updates that ran system steps (until 2026-11-15), go. Not the
 	# copy this code runs from (2026-11-16 review 3: a station still on the older helper runs these steps from that copy;
 	# removed here, its templates were gone for the steps below, and every unit, cron line and udev rule of the station
