@@ -23,7 +23,7 @@
 
 <p align="center">
   <img src="docs/screenshots/now.png" alt="A BirdSuite station in a web browser" width="900" />
-  <br><sub><i>A station running BirdNET+ V3, with the species names in the language of your choice.</i></sub>
+  <br><sub><i>A multilingual station running BirdNET+ V3: the interface and the species names in the language of your choice.</i></sub>
 </p>
 
 ---
