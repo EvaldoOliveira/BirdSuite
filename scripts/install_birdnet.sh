@@ -92,6 +92,13 @@ CURRENT_TIMEZONE=$(timedatectl show --value --property=Timezone)
 # what each species is and where it lives: only the labels missing from model/species_info.csv (background, GBIF)
 ./update_species_info.sh || true
 
+# the system packages this installation added (newinstaller.sh listed the ones before it): uninstall.sh offers to remove
+# exactly these, never one the machine had or one installed later by hand
+if [ -s /var/lib/birdsuite/packages-before ] && [ ! -s /var/lib/birdsuite/packages-added ]; then
+	comm -13 /var/lib/birdsuite/packages-before <(dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | awk '$1 ~ /^i/ {print $2}' | sort -u) \
+		| sudo tee /var/lib/birdsuite/packages-added > /dev/null
+fi
+
 # the drawings of the species, the factory picture of the Now page (NOW_DRAWINGS=1, owner 2026-11-18): fetched with the
 # program (about 670 MB from birdsuite-assets); the 2026-12-12 clean install showed the Wikipedia photos because only
 # a hand run installed them. A failure (no internet, no room) leaves the photos and says how to try again

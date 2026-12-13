@@ -242,10 +242,15 @@ install_services() {
 	create_necessary_dirs
 	generate_BirdDB
 	configure_caddy_php
-	install_ssh_hardening
-	install_extra_hardening
+	# the ssh and system hardening and the automatic updates: the owner's choices (newinstaller.sh, 2026-12-12)
+	if [ "${BIRDSUITE_HARDENING:-1}" != 0 ]; then
+		install_ssh_hardening
+		install_extra_hardening
+	else
+		echo "No ssh and system hardening (the owner's choice)"
+	fi
 	install_ble_advertising
-	install_unattended_upgrades
+	[ "${BIRDSUITE_AUTO_UPDATES:-1}" != 0 ] && install_unattended_upgrades
 	# the first-run password, written as text before PHP was there, kept only as its hash from now on (SEC-15)
 	python3 "$BS_SCRIPTS/web_password_hash.py" || true
 	install_least_privilege

@@ -396,6 +396,12 @@ bs_record_written () {
 # tests use, keeps working; nothing can be relayed through it), idle connections closed after 10 minutes, the logins
 # logged with their key. A drop-in (Debian reads sshd_config.d first, so it wins); checked
 # with sshd -t before ssh is reloaded, removed again when the check fails. Nothing happens when it is already in place.
+# the machine had this package before the installation (newinstaller.sh listed them): its own service and settings are
+# kept, the installation adds none of its own (owner 2026-12-12)
+bs_had_package () {
+	grep -qxF -- "$1" /var/lib/birdsuite/packages-before 2> /dev/null
+}
+
 install_ssh_hardening () {
 	local f=/etc/ssh/sshd_config.d/50-birdsuite.conf tmp
 	[ -d /etc/ssh/sshd_config.d ] || return 0
@@ -449,6 +455,8 @@ install_extra_hardening () {
 	cmp -s "$tmp" "$f" || install -o root -g root -m 0644 "$tmp" "$f"
 	bs_record_written "$f"
 	rm -f "$tmp"
+	# a fail2ban the machine already had keeps its own settings: the jail file below sets [DEFAULT] values
+	if bs_had_package fail2ban; then echo "fail2ban was already there: its settings are kept"; return 0; fi
 	if ! dpkg -s fail2ban > /dev/null 2>&1; then
 		DEBIAN_FRONTEND=noninteractive apt-get -y -qq install fail2ban > /dev/null 2>&1 || { echo "fail2ban could not be installed"; return 0; }
 	fi
@@ -504,6 +512,8 @@ EOF2
 # the operating system's security updates by themselves (owner 2026-11-02): Debian's unattended-upgrades with its own
 # origins (the Debian and Debian-Security archives; no automatic reboot), the package lists refreshed daily
 install_unattended_upgrades () {
+	# automatic updates the machine already had stay as they were
+	if bs_had_package unattended-upgrades; then echo "unattended-upgrades was already there: its settings are kept"; return 0; fi
 	if ! dpkg -s unattended-upgrades > /dev/null 2>&1; then
 		apt-get -qq update > /dev/null 2>&1
 		DEBIAN_FRONTEND=noninteractive apt-get -y -qq install unattended-upgrades > /dev/null 2>&1 || { echo "unattended-upgrades could not be installed"; return 0; }

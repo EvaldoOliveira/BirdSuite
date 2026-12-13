@@ -45,6 +45,33 @@ if ! python3 -c "import sys; sys.exit(sys.version_info < (3, 11))"; then
 	exit 1
 fi
 
+# a machine that already serves the web is not a station (2026-12-12: run by mistake on a home server, the installation
+# took its port 80 rules, closed every other port with its firewall and restarted it): another program on port 80 or
+# 443 stops it before any change. A BirdSuite or BirdNET-Pi already there (its Caddy) is an update or a migration
+if ss -Hltn '( sport = :80 or sport = :443 )' 2> /dev/null | grep -q . && ! pgrep -x caddy > /dev/null; then
+	echo "This machine already runs a web server on port 80 or 443 (Pi-hole, Apache, nginx, ...)." >&2
+	echo "BirdSuite takes over the web ports and the firewall: it needs a Raspberry Pi of its own. Nothing was changed." >&2
+	exit 1
+fi
+
+# the hardening is the owner's choice, asked before anything changes (owner 2026-12-12): the station's inbound
+# firewall, the automatic security updates, the ssh and system hardening, each Yes by default (also without a
+# terminal); BIRDSUITE_FIREWALL, BIRDSUITE_AUTO_UPDATES, BIRDSUITE_HARDENING = 0|1 answer them for an installation
+# nobody watches. A firewall, unattended-upgrades or fail2ban the machine already has is kept, never doubled
+# (install_hardening.sh, install_helpers.sh)
+ask_yes() {  # ask_yes "question" VAR: a value already in VAR wins; Enter = Yes
+	local a=
+	if [ -z "${!2:-}" ] && [ "${BIRDNET_UNATTENDED:-}" != 1 ] && (: < /dev/tty) 2> /dev/null; then
+		read -r -p "$1 [Y/n] " a < /dev/tty
+		[[ ${a:-y} =~ ^[YySs] ]] && printf -v "$2" 1 || printf -v "$2" 0
+	fi
+	[ "${!2:-1}" = 0 ] || printf -v "$2" 1
+	export "${2?}"
+}
+ask_yes "Install the station's firewall (only the station's own ports open)?" BIRDSUITE_FIREWALL
+ask_yes "Install the automatic security updates of the system (daily, never a restart)?" BIRDSUITE_AUTO_UPDATES
+ask_yes "Harden ssh and the system (no root login, ssh limits, fail2ban, unused network protocols off)?" BIRDSUITE_HARDENING
+
 # we require passwordless sudo: the installer and the running station call sudo without a
 # terminal. Recent Raspberry Pi OS images (Trixie) ask the first user's password, so set it up
 # once here (US-51a): a sudoers.d rule named zz-* so it is the last one to match, checked by visudo
@@ -89,6 +116,12 @@ for cmd in git jq ; do
 			PACKAGES_MISSING="${PACKAGES_MISSING} $cmd"
 	fi
 done
+# the system packages before the installation (once: a run again keeps the first list), so that uninstall.sh offers to
+# remove only the ones the installation added (owner 2026-12-12)
+if [ ! -s /var/lib/birdsuite/packages-before ]; then
+	sudo mkdir -p /var/lib/birdsuite
+	dpkg-query -W -f '${Package}\n' | sort -u | sudo tee /var/lib/birdsuite/packages-before > /dev/null
+fi
 if [[ ! -z $PACKAGES_MISSING ]] ; then
 	# apt-get, not apt: apt warns in scripts that its command line is not stable (2026-11-17 factory install)
 	sudo apt-get update

@@ -34,7 +34,7 @@ Nothing else is needed besides the internet: no key, no private file.
 
 ## New installation on a blank card
 
-About 30 to 45 minutes, most of it unattended.
+About 40 to 50 minutes (the species drawings included), unattended after three questions at the start.
 
 ### 1. Prepare the card
 
@@ -65,11 +65,14 @@ curl -fsSL https://raw.githubusercontent.com/EvaldoOliveira/BirdSuite/main/newin
 
 The installer:
 
+- stops at once, changing nothing, on a machine that already serves the web on port 80 or 443 (a home server with Pi-hole, Apache or nginx): BirdSuite needs a Raspberry Pi of its own;
+- asks three questions, Enter = Yes: the station's **firewall**, the **automatic security updates** of the system, and the **ssh and system hardening** (no root login, ssh limits, fail2ban, unused network protocols off); a firewall, automatic updates or fail2ban the machine already has is kept and nothing of the station's is added;
 - asks your password once when sudo needs one (for the installation only);
 - installs `git` and `jq` when missing and clones BirdSuite into **`~/BirdSuite`**;
 - installs the system packages, the web server, the services, the database, a Python environment with the inference runtime that matches your CPU (its checksum is verified) and the BirdNET+ V3 model files;
 - sets up the first USB microphone as a shared device;
-- hardens the system (see [Privacy and security](../README.md#privacy-and-security));
+- hardens the system as you answered (see [Privacy and security](../README.md#privacy-and-security));
+- fetches the species drawings of the Now page (about 670 MB);
 - asks nothing else, then reboots: the station's settings are made in the browser, on the first visit.
 
 Any failed step ends the installer with an error, never with a false success.
@@ -77,7 +80,7 @@ The log is written to `installation-<date>.txt` in the folder you ran the comman
 
 ### 4. First Run, in the browser
 
-The installer asks no questions: it fills in what the network tells (location, time zone, Brazilian state, species-name language by country), model V3, the web password `birdsuite` and a random live-stream password.
+Besides the three hardening questions, the installer asks nothing: it fills in what the network tells (location, time zone, Brazilian state, species-name language by country), model V3, the web password `birdsuite` and a random live-stream password.
 The first visit to the station opens **First Run** (without login until it is saved; afterwards the button **Start the First Run** of *System › All settings* opens it again, with the login, afterwards), which first asks **whether you already have a settings backup**.
 **Yes** restores one: from a folder (the NAS, a USB disk; `~/BirdSuite-Backup/config` by default, *Choose* opens the folder tree) or from this device; the station then has the settings, species lists, notifications and locations of the backup, and First Run is done.
 **No** shows these values to check and asks the rest:
@@ -224,11 +227,17 @@ Set `UPDATE_BRANCH` back to `main` to follow the development line again.
 ## Uninstalling
 
 ```bash
-~/BirdSuite/scripts/uninstall.sh && rm -rf ~/BirdSuite
+~/BirdSuite/scripts/uninstall.sh
 ```
 
-`uninstall.sh` removes everything the installation put outside its folder (services, firewall and hardening rules, the udev rule, the audio device, the root helpers and their sudo rule, the cron lines) and gives the first user back their sudo rule.
-The recordings in `~/BirdSongs` stay until you delete them.
+`uninstall.sh` removes everything the installation put outside its folder (services, firewall and hardening rules, the udev rule, the audio device, the root helpers and their sudo rule, the cron lines, the web server's configuration) and gives the first user back their sudo rule.
+It asks three questions first:
+
+- remove the system packages the installation added (the web server, PHP, Icecast, sox and the rest; never one the machine already had or one you installed later): Yes by default;
+- delete the recordings and the backups (`~/BirdSongs`, `~/BirdSuite-Backup`): No by default;
+- delete the program folder `~/BirdSuite`: Yes by default.
+
+A station installed before 2026-12-12 has no list of the packages it added: they stay.
 
 ---
 
@@ -241,7 +250,10 @@ Environment variables of `newinstaller.sh`:
 | `BIRDNET_BRANCH` | Branch or tag to install (default `main`). |
 | `BIRDNET_UPDATE_BRANCH` | Branch the station's updates follow (default `main`). |
 | `BIRDNET_REPO` | Repository address (default the public BirdSuite repository). |
-| `BIRDNET_UNATTENDED=1` | Nothing asked at all: also the BirdNET-Pi move on a card with too little room is refused instead of asked. |
+| `BIRDSUITE_FIREWALL=0` / `1` | Answers the firewall question (default `1`, the station's inbound firewall). |
+| `BIRDSUITE_AUTO_UPDATES=0` / `1` | Answers the automatic updates question (default `1`, Debian security updates daily, never a restart). |
+| `BIRDSUITE_HARDENING=0` / `1` | Answers the ssh and system hardening question (default `1`). |
+| `BIRDNET_UNATTENDED=1` | Nothing asked at all: the three hardening questions take their default (or the variables above), and the BirdNET-Pi move on a card with too little room is refused instead of asked. |
 
 Pass them in front of `bash`, for example `curl -fsSL …/newinstaller.sh | BIRDNET_BRANCH=vX.Y.Z bash`.
 

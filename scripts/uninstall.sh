@@ -19,6 +19,32 @@ source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/paths.sh"
 my_dir=$BS_SCRIPTS
 source "$my_dir/install_helpers.sh"
 SCRIPTS=($(ls -1 ${my_dir}) ${HOME}/.gotty)
+
+# what goes besides the station's system files (owner 2026-12-12: "limpa realmente tudo"), asked first, done at the end:
+# the system packages the installation added (install_birdnet.sh listed them at its end, so a package the machine
+# already had or one installed later by hand stays), the recordings and backups (the data: No unless asked), the program folder
+ask() {  # ask "question" Y|N -> 0 for yes; without a terminal the default
+	local a=
+	if (: < /dev/tty) 2> /dev/null; then
+		read -r -p "$1 [$([ "$2" = Y ] && echo Y/n || echo y/N)] " a < /dev/tty
+	fi
+	a=${a:-$2}
+	[[ $a =~ ^[YySs] ]]
+}
+added_packages=()
+if [ -s /var/lib/birdsuite/packages-added ]; then
+	# those still installed (install_birdnet.sh wrote the list at the end of the installation)
+	mapfile -t added_packages < <(comm -12 <(sort -u /var/lib/birdsuite/packages-added) <(dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | awk '$1 ~ /^i/ {print $2}' | sort -u))
+fi
+del_packages='' del_data='' del_prog=''
+if [ ${#added_packages[@]} -gt 0 ]; then
+	echo "The installation added ${#added_packages[@]} system packages: ${added_packages[*]}"
+	ask "Remove them (the web server, PHP, Icecast, sox and the rest)?" Y && del_packages=1
+else
+	echo "No list of the packages the installation added (a station installed before 2026-12-12): the system packages stay."
+fi
+ask "Also delete the recordings and the backups ($BS_RECS, $BS_BACKUPS)?" N && del_data=1
+ask "Delete the program folder $BS_PROG?" Y && del_prog=1
 set -x
 # every unit the station has (install_helpers.sh: the templates/units of this version and any older one of the station's)
 services=($(bs_unit_names) $(bs_owned_units) birdsuite-firewall.service "$BS_SVC_CONSOLE_SSH.socket" "$BS_SVC_CONSOLE_SSH@.service")
@@ -151,6 +177,23 @@ remove_services
 remove_scripts
 remove_edition_files
 if [ -f "$BS_CONF" ];then sudo rm -f "$BS_CONF";fi
+if [ -n "$del_packages" ]; then
+	sudo apt-get purge -y "${added_packages[@]}"
+	# the web server's repository the installation added (install_services.sh), in its old and its new apt format
+	sudo rm -f /etc/apt/sources.list.d/caddy-stable.list /etc/apt/sources.list.d/caddy-stable.list.bak \
+		/etc/apt/sources.list.d/caddy-stable.sources /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+	# what a purge leaves: the copy of Icecast's settings the installation kept, the web server's logs
+	sudo rm -f /etc/icecast2/icecast.xml.prebirdnetpi && sudo rmdir /etc/icecast2 2> /dev/null
+	sudo rm -rf /var/log/caddy
+	sudo apt-get update -qq
+fi
 # last: the installer's passwordless-sudo rule for this user (nothing after this needs sudo)
 sudo rm -f /etc/sudoers.d/zz-birdsuite-${USER}-nopasswd
-echo "Uninstall finished. Remove this directory with 'rm -drfv' to finish."
+cd "$HOME" || exit 1
+[ -n "$del_data" ] && rm -rf --one-file-system "$BS_RECS" "$BS_BACKUPS"
+if [ -n "$del_prog" ]; then
+	rm -rf --one-file-system "$BS_PROG"
+	echo "Uninstall finished: the program folder is gone too."
+else
+	echo "Uninstall finished. Remove the program folder with 'rm -rf $BS_PROG' to finish."
+fi
