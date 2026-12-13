@@ -5,7 +5,7 @@
 # PURPOSE:
 #   Installs, removes and reports the three parts of the optional hardening (owner 2026-12-13): the station's
 #   firewall, the automatic security updates, the ssh and system hardening. Run as root by birdsuite-root (task
-#   harden), only from root's own copy in /usr/local/lib/birdsuite/harden (installed with the helpers), so the station
+#   harden), only from root's own copy in /usr/local/lib/birdsuite/harden/scripts (installed with the helpers), so the station
 #   user cannot change what root runs: the files it uses are the ones beside it (install_helpers.sh,
 #   install_hardening.sh, templates/birdsuite-firewall.nft) and root's core definitions.
 #   Remove takes away the part's files, their lines in the installed-files list and the packages it added (never one
@@ -14,7 +14,7 @@
 #
 # DEPENDENCIES:
 #   - /usr/local/lib/birdsuite/core.sh (BS_HOME from birdsuite-root)
-#   - install_helpers.sh, install_hardening.sh, templates/birdsuite-firewall.nft (root's copies beside this file)
+#   - install_helpers.sh, install_hardening.sh (root's copies beside this file), ../templates/birdsuite-firewall.nft
 #
 # USAGE:
 #   harden_engine.sh status                          one line: firewall=0|1 updates=0|1 ssh=0|1 other_firewall=0|1
@@ -86,7 +86,7 @@ helpers() {
 	source /usr/local/lib/birdsuite/core.sh && source "$dir/install_helpers.sh"
 }
 hardening() {  # hardening FIREWALL AUTO_UPDATES HARDENING (1 = that part)
-	BIRDSUITE_FIREWALL=$1 BIRDSUITE_AUTO_UPDATES=$2 BIRDSUITE_HARDENING=$3 BS_WRITTEN=$written my_dir=$dir \
+	BIRDSUITE_FIREWALL=$1 BIRDSUITE_AUTO_UPDATES=$2 BIRDSUITE_HARDENING=$3 BS_WRITTEN=$written my_dir=$(dirname "$dir") \
 		bash "$dir/install_hardening.sh"
 }
 
