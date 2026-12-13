@@ -371,11 +371,19 @@ class PairingAgent(dbus.service.Object):
     def low_energy(self, device):
         try:
             obj = self.bus.get_object(BLUEZ, device)
-            if str(dbus.Interface(obj, DBUS_PROP).Get('org.bluez.Device1', 'AddressType')) == 'random':
-                return True  # a phone's LE address (classic devices always have a public one)
-            return bool(dbus.Interface(obj, DBUS_PROP).Get('org.bluez.Bearer.LE1', 'Connected'))  # BlueZ 5.81+
+            props = dbus.Interface(obj, DBUS_PROP).GetAll('org.bluez.Device1')
         except dbus.exceptions.DBusException:
             return False
+        if str(props.get('AddressType', '')) == 'random':
+            return True  # a phone's LE address (classic devices always have a public one)
+        try:
+            return bool(dbus.Interface(obj, DBUS_PROP).Get('org.bluez.Bearer.LE1', 'Connected'))  # BlueZ 5.81+, experimental
+        except dbus.exceptions.DBusException:
+            pass
+        # without the bearer interface (Raspberry Pi OS's BlueZ 5.82 runs without the experimental one): a classic device
+        # sends its Class of Device with its connection, an LE link has none (2026-12-13 clean card: a computer's LE link
+        # with a public address was refused as "not Bluetooth Low Energy", so it could never pair)
+        return 'Class' not in props
 
     def allow(self, device):
         if not self.low_energy(device):
