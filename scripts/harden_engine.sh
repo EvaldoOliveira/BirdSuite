@@ -71,8 +71,13 @@ record_added() {
 	{ cat "$lib/packages-added" 2> /dev/null; printf '%s\n' "$added"; } | sort -u > "$lib/packages-added.new" \
 		&& mv -f "$lib/packages-added.new" "$lib/packages-added"
 }
-# the install functions (install_helpers.sh) and the root core definitions they read
+# the install functions (install_helpers.sh) and the root core definitions they read, as for the station user: its
+# name and home from root's own record (install_ssh_hardening reads its authorized keys; under sudo HOME is root's)
 helpers() {
+	USER=$(cat /usr/local/lib/birdsuite/station_user 2> /dev/null)
+	HOME=$(getent passwd "$USER" | cut -d: -f6)
+	[ -n "$USER" ] && [ -d "$HOME" ] || { echo "harden_engine.sh: station user unknown" >&2; return 1; }
+	export USER HOME
 	# shellcheck disable=SC1091
 	source /usr/local/lib/birdsuite/core.sh && source "$dir/install_helpers.sh"
 }

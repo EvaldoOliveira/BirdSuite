@@ -425,7 +425,7 @@ LogLevel VERBOSE
 EOF2
 	# passwords only until the station user has an authorized key (run 6 HRD-10, 2026-11-07): with a key, key only; a
 	# station without one keeps the password login, else nobody could get in
-	if [ -s "$HOME/.ssh/authorized_keys" ] && grep -q '^\(ssh-\|ecdsa-\|sk-\)' "$HOME/.ssh/authorized_keys"; then
+	if [ -f "$HOME/.ssh/authorized_keys" ] && [ ! -L "$HOME/.ssh/authorized_keys" ] && [ -s "$HOME/.ssh/authorized_keys" ] && grep -q '^\(ssh-\|ecdsa-\|sk-\)' "$HOME/.ssh/authorized_keys"; then
 		printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\n' >> "$tmp"
 	fi
 	bs_record_written "$f"
