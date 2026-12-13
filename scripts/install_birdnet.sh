@@ -104,4 +104,7 @@ fi
 # a hand run installed them. A failure (no internet, no room) leaves the photos and says how to try again
 ./drawings_install.sh || echo "The drawings could not be installed (above): the Now page shows the Wikipedia photos until 'bash ${BS_PROG}/scripts/drawings_install.sh' runs"
 
+# the system hardening is optional and not part of the installation (owner 2026-12-13)
+echo "The system is not hardened. For the station's firewall, the automatic security updates and the ssh hardening, run: bash ${BS_PROG}/scripts/harden.sh"
+
 exit 0

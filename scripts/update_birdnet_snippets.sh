@@ -70,12 +70,14 @@ install_root_helpers
 rm -f "/etc/sudoers.d/zz-birdsuite-${USER}-nopasswd"
 # the pages as the station user and no sudo rule for the web server (a station installed before 2026-10-23 is brought in line)
 install_php_pool
-# ssh made harder to abuse (password login stays: a distributed station has no owner key) and Debian's security updates
-install_ssh_hardening
-install_extra_hardening
+# the hardening is optional (scripts/harden.sh, owner 2026-12-13): only the parts the station has are refreshed, so an
+# update never hardens a station whose owner did not choose it
+[ -f /etc/ssh/sshd_config.d/50-birdsuite.conf ] && install_ssh_hardening
+[ -f /etc/modprobe.d/birdsuite-unused-protocols.conf ] && install_extra_hardening
 # the phone finds the station over Bluetooth quickly (#167)
 install_ble_advertising
-install_unattended_upgrades
+# the automatic updates: refreshed where the station turned them on (its package, not one the machine already had)
+if dpkg -s unattended-upgrades > /dev/null 2>&1 && ! bs_had_package unattended-upgrades; then install_unattended_upgrades; fi
 # the station user's tools by name for its cron lines and units (run as that user; root never calls them by these links);
 # a link left by an older version that points to nothing in the station user's home goes
 install_script_links

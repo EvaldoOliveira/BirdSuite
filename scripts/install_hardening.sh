@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 ################################################################################
-# scripts/install_hardening.sh - SYSTEM HARDENING OF A FRESH INSTALL
+# scripts/install_hardening.sh - THE SYSTEM HARDENING (RUN BY harden.sh)
 #
 # PURPOSE:
-#   System hardening of a fresh install (owner 2026-10-23): an inbound firewall of the station's own
-#   (nftables, table inet birdsuite), automatic security updates (Debian security archive only, never an
-#   automatic reboot) and no root login over ssh. The firewall and the updates are asked by newinstaller.sh
-#   (owner 2026-12-12; BIRDSUITE_FIREWALL / BIRDSUITE_AUTO_UPDATES / BIRDSUITE_HARDENING = 0 leave them out); a
-#   firewall or unattended-upgrades the machine already has is kept, never doubled. Run as root by install_services.sh; the updater does not run
-#   it, existing stations keep what they have. Undo: systemctl disable --now birdsuite-firewall; rm
+#   The system hardening of the station (owner 2026-10-23), optional since 2026-12-13: run as root by
+#   scripts/harden.sh, never by the installation; the updater does not run it. An inbound firewall of the
+#   station's own (nftables, table inet birdsuite), automatic security updates (Debian security archive only, never
+#   an automatic reboot) and no root login over ssh, each answered by harden.sh (BIRDSUITE_FIREWALL /
+#   BIRDSUITE_AUTO_UPDATES / BIRDSUITE_HARDENING = 0 leave it out); a firewall or automatic updates the machine
+#   already has are kept, never doubled. Undo: uninstall.sh, or systemctl disable --now birdsuite-firewall; rm
 #   /etc/apt/apt.conf.d/5{2,3}birdsuite-*; rm /etc/ssh/sshd_config.d/10-birdsuite.conf
 #
 # DEPENDENCIES:
-#   - scripts/install_services.sh
+#   - scripts/harden.sh
 #
 # USAGE:
 #   bash scripts/install_hardening.sh
@@ -21,8 +21,8 @@
 
 my_dir=${my_dir:-$(realpath "$(dirname "$0")/..")}
 
-# the firewall and the automatic updates are the owner's choices, asked by newinstaller.sh (2026-12-12): BIRDSUITE_FIREWALL
-# and BIRDSUITE_AUTO_UPDATES = 0 leave them out (unset: installed, as before the question)
+# the owner's answers, asked by harden.sh: BIRDSUITE_FIREWALL, BIRDSUITE_AUTO_UPDATES, BIRDSUITE_HARDENING = 0 leave
+# a part out (unset: installed)
 firewall=${BIRDSUITE_FIREWALL:-1}
 auto_updates=${BIRDSUITE_AUTO_UPDATES:-1}
 hardening=${BIRDSUITE_HARDENING:-1}

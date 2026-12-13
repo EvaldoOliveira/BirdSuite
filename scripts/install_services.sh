@@ -14,7 +14,6 @@
 #   - scripts/mic_hotplug.sh
 #   - scripts/settings_history.py
 #   - scripts/web_password_hash.py
-#   - scripts/install_hardening.sh
 #   - scripts/createdb.sh
 #
 # USAGE:
@@ -242,15 +241,9 @@ install_services() {
 	create_necessary_dirs
 	generate_BirdDB
 	configure_caddy_php
-	# the ssh and system hardening and the automatic updates: the owner's choices (newinstaller.sh, 2026-12-12)
-	if [ "${BIRDSUITE_HARDENING:-1}" != 0 ]; then
-		install_ssh_hardening
-		install_extra_hardening
-	else
-		echo "No ssh and system hardening (the owner's choice)"
-	fi
+	# the system hardening (firewall, automatic updates, ssh, fail2ban) is not part of the installation: the owner runs
+	# scripts/harden.sh when he wants it (owner 2026-12-13)
 	install_ble_advertising
-	[ "${BIRDSUITE_AUTO_UPDATES:-1}" != 0 ] && install_unattended_upgrades
 	# the first-run password, written as text before PHP was there, kept only as its hash from now on (SEC-15)
 	python3 "$BS_SCRIPTS/web_password_hash.py" || true
 	install_least_privilege
@@ -261,8 +254,6 @@ install_services() {
 	log_days=$(sed -n 's/^LOG_RETENTION_DAYS=//p' "$BS_CONF" | tr -d '"')
 	"$BS_ROOT_HELPER" logs "${log_days:-30}" 2>/dev/null || "$BS_ROOT_HELPER" logs 30 || true
 	install_unit_hardening; systemctl daemon-reload  # systemd sandboxing of the services (install_helpers.sh)
-	# inbound firewall, automatic security updates, no root ssh login (2026-10-23; fresh installs only)
-	$BS_SCRIPTS/install_hardening.sh || echo "System hardening not applied (scripts/install_hardening.sh)" >&2
 	config_icecast
 	USER=$USER HOME=$HOME $BS_SCRIPTS/createdb.sh
 }
