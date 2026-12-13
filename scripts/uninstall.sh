@@ -72,6 +72,10 @@ remove_scripts() {
 			sudo rm -v "$BS_BIN/${i}"
 		fi
 	done
+	# what the installer put in the home folder (install_services.sh install_gotty_links, install_phpsysinfo): an
+	# uninstall on 2026-12-12 left both
+	[ -L "${HOME}/.gotty" ] && rm -f "${HOME}/.gotty"
+	[ -d "${HOME}/phpsysinfo/.git" ] && rm -rf --one-file-system "${HOME}/phpsysinfo"
 }
 
 # what this edition installs outside the repository: the microphone hot-plug (unit + udev rule), the
