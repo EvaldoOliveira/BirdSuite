@@ -167,6 +167,13 @@ NOPWD=
 # passed in the environment, never on a command line
 pwd_is_factory() {
 	[ -z "${CADDY_PWD:-}" ] && return 0
+	# still the typed value (the installation writes the Caddyfile before web_password_hash.py turns it into its hash;
+	# 2026-12-13 clean install: the factory password as typed was taken for one of the station's own, and the new
+	# station asked for the login)
+	if ! [[ $CADDY_PWD =~ ^\$2[aby]\$ ]]; then
+		[ "$CADDY_PWD" = "$BS_WEB_PASSWORD_DEFAULT" ]
+		return
+	fi
 	BS_H=$CADDY_PWD BS_F=$BS_WEB_PASSWORD_DEFAULT php -r 'exit(password_verify(getenv("BS_F"), getenv("BS_H")) ? 0 : 1);' 2> /dev/null
 }
 if [ "${WEB_LOGIN:-on}" != off ] && pwd_is_factory; then
