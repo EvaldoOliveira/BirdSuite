@@ -44,8 +44,8 @@ $parts = array(
 </style>
 <div class="harden">
 	<div class="box">
-		<div><?php echo $h(t('str_hardening_makes_the_station_harder_help')); ?></div>
-		<div><?php echo $h(t('str_the_installation_hardens_nothing_help')); ?></div>
+		<div><?php echo $h(t('str_these_protections_make_the_station_harder_help')); ?></div>
+		<div><?php echo $h(t('str_installing_birdsuite_turns_none_of_help')); ?></div>
 		<div><?php echo $h(t('str_what_the_machine_already_has_is_help')); ?></div>
 		<div><?php echo $h(t('str_a_change_takes_a_minute_or_two_help')); ?></div>
 		<div><?php echo t('str_the_same_from_a_terminal_help', array('cmd' => '<code>bash ~/BirdSuite/scripts/harden.sh</code>')); ?></div>

@@ -62,6 +62,17 @@ purge_added() {
 		systemctl disable --now "$p.service" > /dev/null 2>&1
 		DEBIAN_FRONTEND=noninteractive apt-get purge -y -qq "$p" > /dev/null && sed -i "\\|^${p}\$|d" "$lib/packages-added"
 	done
+	# the dependencies they brought that nothing needs any more: only those the station added (apt's autoremove
+	# candidates that are in packages-added and not in packages-before), never the rest of the machine's
+	local orphans
+	orphans=$(apt-get -s autoremove 2> /dev/null | awk '/^Remv /{print $2}' | sort -u \
+		| comm -12 - <(sort -u "$lib/packages-added" 2> /dev/null) | comm -23 - <(sort -u "$lib/packages-before" 2> /dev/null))
+	if [ -n "$orphans" ]; then
+		echo "Removing what they brought: $(echo $orphans)"
+		# shellcheck disable=SC2086
+		DEBIAN_FRONTEND=noninteractive apt-get purge -y -qq $orphans > /dev/null \
+			&& for p in $orphans; do sed -i "\\|^${p}\$|d" "$lib/packages-added"; done
+	fi
 	systemctl daemon-reload
 	systemctl reset-failed > /dev/null 2>&1
 }

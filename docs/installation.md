@@ -225,7 +225,7 @@ Set `UPDATE_BRANCH` back to `main` to follow the development line again.
 
 ## Hardening (optional)
 
-The installation hardens nothing. When you want it, open **System › Hardening** (expert level, administrator): it explains each part and installs or removes it with one button. The same from a terminal, as the station user:
+Installing BirdSuite turns none of these protections on. When you want them, open **System › Hardening** (expert level, administrator): it explains each part and installs or removes it with one button. The same from a terminal, as the station user:
 
 ```bash
 bash ~/BirdSuite/scripts/harden.sh
