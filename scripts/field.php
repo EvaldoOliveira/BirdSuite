@@ -128,6 +128,8 @@ document.getElementById('bscompanion').onclick = function () {
 		x.send();
 	});
 };
+// the companion opened over http sends the phone here (?companion=1): its question opens by itself
+if (/[?&]companion=1(&|$)/.test(location.search) && location.protocol !== 'https:') document.getElementById('bscompanion').click();
 // refreshed every 30 s, not while the companion question or the switch to https is under way
 setInterval(function () { if (!window.bsFieldBusy) location.reload(); }, 30000);
 </script>
