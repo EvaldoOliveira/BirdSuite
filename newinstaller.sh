@@ -89,6 +89,27 @@ if [ -n "${rule_made:-}" ]; then
 	trap 'rc_exit=$?; [ "$rc_exit" -ne 0 ] && sudo -n rm -f "$rule_file"; exit "$rc_exit"' EXIT
 fi
 
+# the station WiFi (its own WiFi in the field, Plan A) is created by the installation with a password asked here, at the
+# start, so a new station can go to the field at once (owner 2026-12-14: without it the station had no WiFi in the field
+# and nobody could reach it). Skipped without a terminal, with BIRDNET_UNATTENDED=1, or when a seed file gives
+# STATION_WIFI_PASSWORD; the password goes to the installation in BS_AP_PSK only, never on a command line or in the log
+if [ -z "${BS_AP_PSK:-}" ] && [ "${BIRDNET_UNATTENDED:-0}" != 1 ] && (: < /dev/tty) 2>/dev/null \
+	&& ! grep -qs '^STATION_WIFI_PASSWORD=.' /boot/firmware/birdsuite-setup.conf /boot/birdsuite-setup.conf "$HOME/birdsuite-setup.conf"; then
+	echo
+	echo "The station's own WiFi: in the field, with no network, you join it from the phone (its name is BirdSuite-<last 4 of the MAC>)."
+	echo "Choose its password: 8 to 63 characters. It goes into the QR code of the station's label."
+	while :; do
+		read -r -s -p "Station WiFi password: " ap1 < /dev/tty; echo
+		read -r -s -p "Repeat it: " ap2 < /dev/tty; echo
+		if [ "$ap1" != "$ap2" ]; then echo "The two passwords differ. Again."
+		elif [ ${#ap1} -lt 8 ] || [ ${#ap1} -gt 63 ]; then echo "It needs 8 to 63 characters. Again."
+		else break; fi
+	done
+	export BS_AP_PSK=$ap1
+	unset ap1 ap2
+	echo
+fi
+
 # Simple new installer
 HOME=$HOME
 USER=$USER
@@ -185,6 +206,7 @@ fi
 
 "${HOME}/${prog_dir}/scripts/install_birdnet.sh"
 rc=$?
+unset BS_AP_PSK
 if [ $rc -ne 0 ] && [ "$migration" = copy ]; then
 	echo "The installation failed: BirdNET-Pi is put back as it was."
 	python3 "${HOME}/${prog_dir}/scripts/migration.py" undo || echo "BirdNET-Pi could not be put back: its folders are the *.old ones in ${HOME}."

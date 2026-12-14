@@ -72,6 +72,7 @@ The installer:
 - installs the system packages, the web server, the services, the database, a Python environment with the inference runtime that matches your CPU (its checksum is verified) and the BirdNET+ V3 model files;
 - sets up the first USB microphone as a shared device;
 - fetches the species drawings of the Now page (about 670 MB);
+- asks the password of the **station's own WiFi** (8 to 63 characters, typed twice, not shown): the WiFi the station opens in the field when it has no network, which you join from the phone (its name is `BirdSuite-<last 4 of the MAC>`; the password goes into the QR code of the station's label), so a new station can go to the field at once; not asked without a terminal, with `BIRDNET_UNATTENDED=1`, or when the seed file gives `STATION_WIFI_PASSWORD`;
 - asks nothing else, then reboots: the station's settings are made in the browser, on the first visit.
 
 Any failed step ends the installer with an error, never with a false success.
@@ -79,7 +80,7 @@ The log is written to `installation-<date>.txt` in the folder you ran the comman
 
 ### 4. First Run, in the browser
 
-The installer asks no questions: it fills in what the network tells (location, time zone, Brazilian state, species-name language by country), model V3, no web password (the first page, First Run, asks you to choose one) and a random live-stream password.
+Besides the station WiFi password, the installer asks no questions: it fills in what the network tells (location, time zone, Brazilian state, species-name language by country), model V3, no web password (the first page, First Run, asks you to choose one) and a random live-stream password.
 The first visit to the station opens **First Run** (without login until it is saved; afterwards the button **Start the First Run** of *System › All settings* opens it again, with the login, afterwards), which first asks **whether you already have a settings backup**.
 **Yes** restores one: from a folder (the NAS, a USB disk; `~/BirdSuite-Backup/config` by default, *Choose* opens the folder tree) or from this device; the station then has the settings, species lists, notifications and locations of the backup, and First Run is done.
 **No** shows these values to check and asks the rest:

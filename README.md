@@ -172,7 +172,7 @@ On a phone (the menu opens from ☰):
    curl -fsSL https://raw.githubusercontent.com/EvaldoOliveira/BirdSuite/main/newinstaller.sh | bash
    ```
 
-4. Wait about 40 to 50 minutes: the terminal asks nothing (only a BirdNET-Pi on the same card short of space asks before moving its data), and the Pi reboots by itself.
+4. At the start the terminal asks one thing: the password of the **station's own WiFi** (8 to 63 characters), the WiFi you join from the phone in the field, with no network (it goes into the QR code of the station's label). Then wait about 40 to 50 minutes (only a BirdNET-Pi on the same card short of space asks before moving its data), and the Pi reboots by itself.
 5. Open **`http://birdsuite.local`** from any device on the same network. The first birds appear within minutes.
 
 ---

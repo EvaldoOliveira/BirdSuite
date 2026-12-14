@@ -4,7 +4,8 @@
 #
 # PURPOSE:
 #   First-run settings of a new installation (US-51c). Sourced by install_config.sh before it writes
-#   BirdSuite.conf, only when there is no BirdSuite.conf yet. Nothing is asked on the terminal (owner
+#   BirdSuite.conf, only when there is no BirdSuite.conf yet. Nothing is asked on the terminal but the station WiFi
+#   password, asked by newinstaller.sh and passed in BS_AP_PSK (owner 2026-12-14); the rest (owner
 #   2026-11-03: the questions are the browser's, on the first visit — First Run (System › All settings, Start
 #   the First Run)); every value comes from, in order: 1. a seed file for batch installs, the first that
 #   exists of /boot/firmware/birdsuite-setup.conf, /boot/birdsuite-setup.conf, $HOME/birdsuite-setup.conf
@@ -187,8 +188,10 @@ fr_ap_ssid=BirdSuite${fr_ap_mac:+-${fr_ap_mac^^}}  # as field_net.py ap_ssid(): 
 unset fr_ap_mac
 # its password goes into the label QR: 8 to 63 characters and never the web password; without it Settings -> Network
 fr_val FR_AP_PSK STATION_WIFI_PASSWORD ""
+# the password asked by newinstaller.sh at its start (owner 2026-12-14), when the seed file gives none
+[ -z "$FR_AP_PSK" ] && FR_AP_PSK=${BS_AP_PSK:-}
 if [ -n "$FR_AP_PSK" ] && { [ ${#FR_AP_PSK} -lt 8 ] || [ ${#FR_AP_PSK} -gt 63 ] || [ "$FR_AP_PSK" = "$FR_CADDY_PWD" ]; }; then
-	echo "STATION_WIFI_PASSWORD of the seed file needs 8 to 63 characters and must not be the web password: not set" >&2
+	echo "The station WiFi password needs 8 to 63 characters and must not be the web password: not set" >&2
 	FR_AP_PSK=
 fi
 fr_val FR_ICE_PWD STREAM_PASSWORD ""
