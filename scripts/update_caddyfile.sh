@@ -41,11 +41,12 @@ fi
 #   canonical / success) go to the home page: on the station WiFi every name is the station, so the phone sees a login
 #   page and opens the site by itself (owner 2026-10-25: Android got a 404, which reads as "no internet", and stayed put)
 #   asked with the phone's own host name (the station WiFi answers every name with the station), they go to the station's
-#   own address (10.42.N.1), since any other name is refused (below)
+#   own address (10.42.N.1); any other foreign name is sent there too (below)
 # - only the station's own names (2026-11-17 review 4, DNS rebinding: a site on the internet whose name was pointed at the
 #   station's address was one origin with the station's pages, admin rights on an open station): any IPv4 / IPv6
 #   address, localhost, the host name and host name.local, birdsuite-*.local (the field name, the fleet's names), the
-#   host of BIRDNETPI_URL and EXTRA_HOST_NAMES; any other name gets 421 (the pages check it too: lib/auth.php
+#   host of BIRDNETPI_URL and EXTRA_HOST_NAMES; any other name is redirected to the station's own WiFi address (421 when
+#   the station has none) and never gets a page (the pages check it too: lib/auth.php
 #   station_host_ok)
 # - no directory listings (no page links to the /By_Date folders; the recordings open from their pages)
 # - pages, scripts and JSON compressed (zstd / gzip; Caddy leaves audio and pictures alone): a species list page went
@@ -87,7 +88,7 @@ read -r -d '' HARDENING << 'EOF'
   @foreignhost {
     not expression `@HOSTOK@`
   }
-  respond @foreignhost 421
+  @FOREIGN@
   @internal path_regexp "^/scripts/(.*[.](sh|py|pyc|db|db-journal|db-wal|db-shm|json|txt|log|conf|sha256|csv|whl|env)|gotty.*|birdsuite-(root|svc)|(.*/)?__pycache__/.*)$"
   respond @internal 404
 EOF
@@ -112,6 +113,12 @@ ap=$(cd "$BS_SCRIPTS" && python3 -c 'import field_net; print(field_net.ap_addr()
 [[ $ap =~ ^10[.]42[.][0-9]{1,3}[.]1$ ]] && CAPTIVE="http://$ap/"
 HARDENING=${HARDENING//@HOSTOK@/$HOSTOK}
 HARDENING=${HARDENING//@CAPTIVE@/$CAPTIVE}
+# any other foreign name goes to the station's own address too, not 421 (owner 2026-12-14: a Samsung phone checks the
+# internet at its own addresses, got 421, said "no internet" and never showed the station's login page; it worked before
+# the 421 of 2026-11-17); a redirect gives no page under the foreign name, so DNS rebinding stays closed. Without the
+# station WiFi address there is nowhere to send it: 421 as before
+if [ "$CAPTIVE" != / ]; then FOREIGN="redir @foreignhost $CAPTIVE 302"; else FOREIGN="respond @foreignhost 421"; fi
+HARDENING=${HARDENING//@FOREIGN@/$FOREIGN}
 # the password of the pages, when one is set: the same paths as before behind it
 # (the pages of the Simple menu used to open without the password; since 2026-11-02 everything asks for it)
 PUBLIC_SCRIPTS_RETIRED="/scripts/gps.php /scripts/location_switch.php /scripts/stations.php /scripts/ui_lang.php /scripts/status.php /scripts/curation.php /scripts/species_tools.php /scripts/species_page.php /scripts/ebird.php /scripts/detections_dashboard.php /scripts/seasonality.php /scripts/appearance.php /scripts/email_settings.php /scripts/telegram_settings.php /scripts/network.php /scripts/models.php"
