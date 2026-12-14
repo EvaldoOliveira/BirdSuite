@@ -56,6 +56,9 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# the system tools of /usr/sbin (iw) are not on the station user's PATH, which the web pages and an ssh session use:
+# with the station WiFi on, `status` failed with "No such file or directory: 'iw'" on the pages (2026-12-14 clean card)
+os.environ['PATH'] = os.pathsep.join([os.environ.get('PATH', '/usr/bin:/bin')] + [d for d in ('/usr/sbin', '/sbin') if d not in os.environ.get('PATH', '').split(os.pathsep)])
 
 from utils import core
 
