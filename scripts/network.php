@@ -270,13 +270,13 @@ $net_skeleton = function ($what, $shape) {
 		<div class="netact" style="margin-top:8px"><button type="button" class="netbtn" onclick="netDo('ap-on')"><?php echo t('str_test_now'); ?></button><button type="button" class="netbtn" onclick="netDo('ap-off')"><?php echo t('str_turn_off'); ?></button></div>
 		<div class="small warn" style="font-weight:normal">&#9888; <?php echo t('str_while_it_is_on_the_station_help'); ?></div>
 		<?php // WiFi in the field (owner 2026-10-25): always, cycle (2 every 15 by default) or off; saved at once (ui-standard.js)
-		$fc = get_config(); $fm = $fc['FIELD_WIFI_MODE'] ?? 'always'; $fx = intval($fc['FIELD_AP_WINDOW_MIN'] ?? 2); $fy = intval($fc['FIELD_CYCLE_MIN'] ?? 15); ?>
+		$fc = get_config(); $fm = $fc['FIELD_WIFI_MODE'] ?? 'always'; $fx = intval($fc['FIELD_AP_WINDOW_MIN'] ?? 2); $fb = intval($fc['FIELD_BOOT_WINDOW_MIN'] ?? 15); $fy = intval($fc['FIELD_CYCLE_MIN'] ?? 15); ?>
 		<div style="margin-top:8px"><label><b><?php echo t('str_wifi_in_the_field'); ?>:</b> <select data-setting="FIELD_WIFI_MODE">
 			<?php foreach (array('always' => t('str_always_on'), 'cycle' => t('str_cycle_min_every_min', array('x' => $fx, 'y' => $fy)), 'off' => t('str_off_wifi_antenna_off')) as $fk => $fl) echo '<option value="' . $fk . '"' . ($fm === $fk ? ' selected' : '') . '>' . htmlspecialchars($fl) . '</option>'; ?>
 		</select></label></div>
 		<div class="small"><?php echo t('str_always_on_on_with_no_time_limit_help'); ?><br>
 			<?php echo t('str_cycle_on_for_minutes_every_help', array('x' => $fx, 'y' => $fy)); ?><br>
-			<?php echo t('str_off_only_for_minutes_after_help', array('x' => $fx)); ?><br>
+			<?php echo t('str_off_only_for_minutes_after_help', array('x' => $fb)); ?><br>
 			<?php echo t('str_a_phone_on_the_station_wifi_help', array('i' => intval($fc['FIELD_AP_IDLE_MIN'] ?? 30))); ?></div>
 		<?php // how the station goes back to a known network (owner 2026-10-25), field_daemon.back_home() ?>
 		<details class="small" style="margin-top:6px"><summary><?php echo t('str_how_does_it_go_back_to_your_help'); ?></summary>

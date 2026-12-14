@@ -27,9 +27,9 @@ helper birdsuite-root). Decides when the station's own WiFi is on:
 - With no network (no cable, known WiFi or fleet hotspot, LOST_WAIT seconds after it is gone and not before BOOT_WAIT
   after start-up) the station WiFi turns on as FIELD_WIFI_MODE says (owner 2026-10-25):
   always (default): on, with no time limit;
-  cycle: on for AP_WINDOW minutes every CYCLE minutes (2 every 15 by default), the station is found in the field
+  cycle: on for CYCLE_WINDOW minutes every CYCLE minutes (2 every 15 by default), the station is found in the field
   within CYCLE minutes;
-  off: only for AP_WINDOW minutes after start-up; then the WiFi antenna is turned off (no station WiFi, no known
+  off: only for BOOT_WINDOW minutes after start-up; then the WiFi antenna is turned off (no station WiFi, no known
   network, no phone hotspot; the cable still works) until the next start-up.
   A phone on it keeps it on: it goes off IDLE_OFF after the last phone left. While it is on and no phone uses it, the
   station looks for its known networks and the fleet hotspot every SCAN_EVERY seconds and goes back to one in range
@@ -37,7 +37,7 @@ helper birdsuite-root). Decides when the station's own WiFi is on:
   round RETRY_SSID of the clock (14:10, 14:20). While the first-run setup is pending (firstrun_pending) it stays on
   until the setup is done.
 - Turned on by Bluetooth or the Network page, it turns itself off after IDLE_OFF with no phone connected.
-- The mode and the times are settings (FIELD_WIFI_MODE, FIELD_BOOT_WAIT_SEC, FIELD_LOST_WAIT_SEC, FIELD_AP_WINDOW_MIN,
+- The mode and the times are settings (FIELD_WIFI_MODE, FIELD_BOOT_WAIT_SEC, FIELD_LOST_WAIT_SEC, FIELD_BOOT_WINDOW_MIN, FIELD_AP_WINDOW_MIN,
   FIELD_CYCLE_MIN, FIELD_AP_IDLE_MIN in config/factory_defaults.conf, System › All settings), read on every round.
 - The time counts as confirmed once NTP synchronised it (or the phone set it: scripts/field_net.py time).
 - The fixed mDNS name birdsuite-<the whole MAC>.local is published (avahi), whatever the hostname.
@@ -66,7 +66,8 @@ from utils import core, locations
 
 # seconds; the settings of BirdSuite.conf replace them on every round (times())
 BOOT_WAIT = 60
-BOOT_WINDOW = 2 * 60
+BOOT_WINDOW = 15 * 60  # off mode: the station WiFi after start-up (owner 2026-12-14: 15 min, was the cycle's 2)
+CYCLE_WINDOW = 2 * 60  # cycle mode: the station WiFi on each cycle
 LOST_WAIT = 10
 ROUND = 5  # seconds between rounds (owner 2026-10-25: the station WiFi 10 s after the network is gone, was 20 s rounds)
 ONLINE_EVERY = 30  # the internet check (up to 9 s offline) only every so often
@@ -102,7 +103,8 @@ def setting(key, default):
 
 def times():
     for name, key, unit in (('BOOT_WAIT', 'FIELD_BOOT_WAIT_SEC', 1), ('LOST_WAIT', 'FIELD_LOST_WAIT_SEC', 1),
-                            ('BOOT_WINDOW', 'FIELD_AP_WINDOW_MIN', 60), ('CYCLE', 'FIELD_CYCLE_MIN', 60),
+                            ('BOOT_WINDOW', 'FIELD_BOOT_WINDOW_MIN', 60), ('CYCLE_WINDOW', 'FIELD_AP_WINDOW_MIN', 60),
+                            ('CYCLE', 'FIELD_CYCLE_MIN', 60),
                             ('IDLE_OFF', 'FIELD_AP_IDLE_MIN', 60)):
         with contextlib.suppress(ValueError):
             globals()[name] = max(5, int(float(setting(key, globals()[name] // unit)) * unit))
@@ -354,7 +356,8 @@ def ap_idle_check(st, reason, firstrun, last_client, mode):
     if (reason == 'setup' and os.path.exists(firstrun)) or (reason in AUTO and mode == 'always'):
         limit = None
     elif reason in AUTO:
-        limit = BOOT_WINDOW if not st['ap_clients'] and last_client <= since + 5 else IDLE_OFF
+        window = CYCLE_WINDOW if mode == 'cycle' else BOOT_WINDOW
+        limit = window if not st['ap_clients'] and last_client <= since + 5 else IDLE_OFF
     else:
         limit = IDLE_OFF
     idle = time.monotonic() - max(last_client, since)
@@ -399,7 +402,7 @@ def no_network_rule(st, real, mode, now, loop, reason, firstrun):
             field_net.ap_on(reason)
             loop.last_client = loop.last_scan = loop.cycle_start = now
             loop.opened = True
-            window = '' if mode == 'always' else f', {int(BOOT_WINDOW // 60)} min'
+            window = {'always': '', 'cycle': f', {int(CYCLE_WINDOW // 60)} min', 'off': f', {int(BOOT_WINDOW // 60)} min'}[mode]
             print(f'no network: station WiFi on ({mode} mode{window})', flush=True)
         except (SystemExit, RuntimeError, OSError) as e:
             # nmcli refused (the radio blocked, the device busy): said and tried again, the service goes on (2026-11-14

@@ -256,6 +256,7 @@ function conf_rules() {
 		'FIELD_WIFI_MODE' => array('enum', array('always', 'cycle', 'off')),
 		'FIELD_BOOT_WAIT_SEC' => array('int', 0, 3600),
 		'FIELD_LOST_WAIT_SEC' => array('int', 0, 3600),
+		'FIELD_BOOT_WINDOW_MIN' => array('int', 1, 120),
 		'FIELD_AP_WINDOW_MIN' => array('int', 1, 120),
 		'FIELD_CYCLE_MIN' => array('int', 1, 1440),
 		'FIELD_AP_IDLE_MIN' => array('int', 1, 1440),
