@@ -556,7 +556,7 @@ $bar = function ($values, $labels, $title, $now = null) use ($h) {
 					. '<td class="num">' . $b['y'] . '</td><td class="num">' . $b['f'] . '</td><td class="num">' . ($n ? round(100 * $b['y'] / $n) . '%' : '-') . '</td><td class="num">' . fmt_num($b['w']) . '</td><td style="text-align:right !important">';
 				if ($b['samples']) {
 					echo '<button type="button" class="openbtn" onclick="reviewDetection(document.querySelector(\'#band' . $i . ' [data-ri]\'))">' . t('str_review_n', array('n' => count($b['samples']))) . '</button>'
-						. '<div id="band' . $i . '" data-review-list="1" style="display:none">';
+						. '<div id="band' . $i . '" data-review-list="1" data-review-own="1" style="display:none">';
 					foreach ($b['samples'] as $r) {
 						$f = $r['Date'] . '/' . species_folder($sci) . '/' . $r['File_Name'];
 						echo '<div' . review_item_attrs($f, $r['Com_Name'] . ', ' . $r['Date'] . ' ' . $r['Time'] . ', ' . round($r['Confidence'] * 100) . '%', $sci, $r) . '>' . validate_button($f, '') . '</div>';

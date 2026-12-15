@@ -15,6 +15,11 @@
 
 if (!defined('BS_PROG')) { http_response_code(404); exit; }
 
+// a fresh view of the links on every request (owner 2026-12-15): php-fpm keeps each worker's resolved paths for
+// realpath_cache_ttl (120 s), so after the active species list was switched (include_species_list.txt is a link to it)
+// a worker still read, showed and edited the list it pointed to before, and the page seemed to keep the old state
+clearstatcache(true);
+
 // the station's timezone, read on every request from the /etc/localtime link (2026-10-20): kept in the session it went
 // stale for two hours after a location in another timezone was made current. PHP's date() is then the fresh one; SQLite's
 // 'localtime' is not (the C library keeps the zone php-fpm started with, until a reboot), so the pages never use it: the

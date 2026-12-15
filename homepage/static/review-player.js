@@ -352,8 +352,10 @@ function rpLeave(text, delay, undoFn, url) {
 		if (c) c.click(); else if (dlg) dlg.remove();
 	}, delay || 60);
 }
+// a list of its own on a review mode page ([data-review-own], e.g. a confidence band of the species page) is reviewed to its
+// end and closes there: it never moves on to another species of the queue (owner 2026-12-15)
 function reviewModeOn(item) {
-	return /[?&]review=1/.test(location.search) && item && item.dataset.sci;
+	return /[?&]review=1/.test(location.search) && item && item.dataset.sci && !item.closest('[data-review-own]');
 }
 // review mode: is this species still unconfirmed in the Curation list (the first Yes then moves on to the next species,
 // owner 2026-10-18: confirm the unseen species first; a confirmed species is reviewed to the end)
@@ -486,8 +488,10 @@ function openReviewPlayer(el, opts) {
 	opts = opts || {};
 	var retEl = el.closest('[data-review-return]');
 	var ret = opts.returnTo || (retEl && retEl.dataset.reviewReturn) || '';
+	// a list of its own on a review mode page closes on this page: the queue's return point stays for the page's review
+	var ownList = /[?&]review=1/.test(location.search) && start.closest('[data-review-own]');
 	if (ret) rpReturnSet(ret, opts.returnState);
-	else if (!(/[?&]review=1/.test(location.search) && rpReturnGet())) rpReturnSet(location.href, opts.returnState);
+	else if (!ownList && !(/[?&]review=1/.test(location.search) && rpReturnGet())) rpReturnSet(location.href, opts.returnState);
 	var all = rpSourceItems(start);
 	// detections without their audio on disk (data-gone, common.php) never enter the review (owner 2026-10-22): a click on
 	// one starts at the next detection that has its audio
@@ -1337,6 +1341,8 @@ function openReviewPlayer(el, opts) {
 		if (closed) return;
 		var sci = items[idx] && items[idx].dataset.sci;
 		close();
+		// a list of its own (a confidence band): the player closes and the page stays
+		if (ownList) { rpUnhist(false); return; }
 		var reviewMode = /[?&]review=1/.test(location.search);
 		if (reviewMode) {
 			rpLeaveCancel();
@@ -1476,7 +1482,7 @@ function openReviewPlayer(el, opts) {
 	d.querySelector('.rp-mdel').onclick = function () { if (!tooSoon()) reject('ignore'); };
 	// Previous / Next species (owner 2026-10-18): only in a review started from Curation (review mode + its species list)
 	var spnav = d.querySelector('.rp-spnav'), spSci = (items[idx] && items[idx].dataset.sci) || '';
-	var inQueue = /[?&]review=1/.test(location.search) && spSci && (reviewQueueNeighbour(spSci, 1) || reviewQueueNeighbour(spSci, -1));
+	var inQueue = reviewModeOn(items[idx]) && spSci && (reviewQueueNeighbour(spSci, 1) || reviewQueueNeighbour(spSci, -1));
 	// the rows carry Skip reviewed too (owner 2026-11-01): always shown, the species buttons only in a Curation review
 	d.querySelector('.rp-mspnav').classList.add('on');
 	d.querySelector('.rp-mspnav').classList.toggle('noq', !inQueue);
