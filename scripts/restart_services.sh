@@ -65,3 +65,11 @@ for i in {1..5}; do
 
 	sleep 5
 done
+
+# no USB microphone plugged in (owner 2026-12-16, bug #183): an update, a restore or a settings save started recording
+# and the live stream again while the microphone was out for the rain, and arecord failed every 3 s. The hot-plug
+# handler is the one place that knows what an absent microphone means (it leaves an RTSP or non-USB station alone):
+# asked once now, in the background, it stops them again and lets the analysis empty its queue
+if ! { ls /proc/asound/card*/usbid > /dev/null 2>&1 && grep -qs '^Capture:' /proc/asound/card*/stream*; }; then
+	sudo -n "$BS_SVC_HELPER" restart "$BS_SVC_MIC_HOTPLUG.service" > /dev/null 2>&1 &
+fi

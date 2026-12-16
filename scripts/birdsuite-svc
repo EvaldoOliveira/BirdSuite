@@ -81,4 +81,14 @@ fi
 if [ "$action" = status ]; then
 	exec /usr/bin/systemctl status --no-pager "${units[@]}"
 fi
+# a unit stopped on purpose ends "inactive", never "failed" (owner 2026-12-16): a stop that lands while systemd restarts
+# a unit (the microphone pulled out: arecord exits with an error, Restart=always starts it again 3 s later and the
+# hot-plug's stop kills that start) left it "failed", and the station looked broken while it only had no microphone
+case "$action" in
+	stop|disable-now)
+		/usr/bin/systemctl "${args[@]}" "${units[@]}"
+		rc=$?
+		/usr/bin/systemctl reset-failed "${units[@]}" 2> /dev/null
+		exit "$rc" ;;
+esac
 exec /usr/bin/systemctl "${args[@]}" "${units[@]}"
