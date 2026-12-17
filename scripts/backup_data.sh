@@ -337,6 +337,8 @@ PY
 		ln -sfn "$BS_CUSTOM_LISTS/$(basename "$(readlink "$active")")" "$active"
 	fi
 	chmod -R g+rwX "$BS_CONFIG"
+	# the named users and their password hashes stay the station user's own (#136, US-56: 0600)
+	[ -f "$BS_CONFIG/users.json" ] && chmod u=rw,go= "$BS_CONFIG/users.json"
 	"$my_dir/install_language_label.sh"
 	# the database schema of this version (createdb.sh, idempotent): a backup of an older version loses its common
 	# names (one index only, owner 2026-11-05: the species is its scientific name, the names are looked up when shown)

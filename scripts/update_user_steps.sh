@@ -46,8 +46,9 @@ HOME=$(getent passwd "$USER" | cut -d: -f6)
 if [ -f "$BS_CONFIG/firstrun.ini" ] && [ ! -L "$BS_CONFIG/firstrun.ini" ] && grep -q '^\(CADDY_PWD\|ICE_PWD\)=' "$BS_CONFIG/firstrun.ini"; then
 	sed -i '/^\(CADDY_PWD\|ICE_PWD\)=/d' "$BS_CONFIG/firstrun.ini"
 fi
-# the token store (app passwords, bot token) and the channel and body files stay private to the station user
-for f in "$BS_NOTIFY"/apprise-tokens.txt "$BS_NOTIFY"/apprise.txt "$BS_NOTIFY"/apprise-rare.txt "$BS_NOTIFY"/body.txt "$BS_NOTIFY"/body-rare.txt; do
+# the token store (app passwords, bot token), the channel and body files and the named users file (#136, US-56)
+# stay private to the station user
+for f in "$BS_NOTIFY"/apprise-tokens.txt "$BS_NOTIFY"/apprise.txt "$BS_NOTIFY"/apprise-rare.txt "$BS_NOTIFY"/body.txt "$BS_NOTIFY"/body-rare.txt "$BS_CONFIG"/users.json; do
 	[ -f "$f" ] && [ ! -L "$f" ] && chmod u=rw,go= "$f"
 done
 # the database's folder hands its group to the files SQLite creates in it (2026-10-29)

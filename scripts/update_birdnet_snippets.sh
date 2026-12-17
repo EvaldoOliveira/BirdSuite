@@ -99,6 +99,9 @@ chmod g+r $HOME
 # the program folder entered by the web server (a station installed on 2026-11-03 got it u=rwx,g=rw: pages without
 # pictures, stylesheets or scripts; newinstaller.sh)
 chmod g+rx "$BS_PROG"
+# the named users and their password hashes stay the station user's own (#136, US-56: 0600): the group write above,
+# which the pages need on the rest of config/, made it readable by the web server
+[ -f "$BS_CONFIG/users.json" ] && chmod u=rw,go= "$BS_CONFIG/users.json"
 
 # remove world-writable perms
 chmod -R o-w "$BS_TEMPLATES"/*
