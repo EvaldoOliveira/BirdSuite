@@ -101,7 +101,8 @@ chmod g+r $HOME
 chmod g+rx "$BS_PROG"
 # the named users and their password hashes stay the station user's own (#136, US-56: 0600): the group write above,
 # which the pages need on the rest of config/, made it readable by the web server
-[ -f "$BS_CONFIG/users.json" ] && chmod u=rw,go= "$BS_CONFIG/users.json"
+# (as the station user, never as root: a link put in its place would send root's chmod to a system file)
+[ -f "$BS_CONFIG/users.json" ] && [ ! -L "$BS_CONFIG/users.json" ] && runuser -u "$USER" -- chmod u=rw,go= "$BS_CONFIG/users.json"
 
 # remove world-writable perms
 chmod -R o-w "$BS_TEMPLATES"/*
