@@ -249,7 +249,7 @@ The station's update refreshes only the parts that are installed.
 ~/BirdSuite/scripts/uninstall.sh
 ```
 
-`uninstall.sh` removes everything the installation put outside its folder (services, firewall and hardening rules, the udev rule, the audio device (the microphone line BirdSuite wrote in `~/.asoundrc`), the root helpers and their sudo rule, the cron lines, the web server's configuration) and gives the first user back their sudo rule.
+`uninstall.sh` removes everything the installation put outside its folder (services, firewall and hardening rules, the udev rule, the audio device (the microphone line BirdSuite wrote in `~/.asoundrc`), the root helpers and their sudo rule, the cron lines, the web server's configuration, and IPv6 back on the connections it switched off) and gives the first user back their sudo rule.
 It asks three questions first:
 
 - remove the system packages the installation added (the web server, PHP, Icecast, sox and the rest; never one the machine already had or one you installed later): Yes by default;

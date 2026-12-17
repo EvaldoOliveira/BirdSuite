@@ -39,6 +39,7 @@ Usage (JSON on stdout; passwords are read from stdin and never printed, except `
   field_net.py edit-wifi <profile> <ssid>  (password on stdin, empty = keep it; renames the profile to the new name)
   field_net.py forget-wifi <profile>     a known network (or the phone hotspot) removed
   field_net.py time <epoch seconds>      set the clock from the phone; the time counts as confirmed
+  field_net.py ipv6-off                  IPv6 off on every cable and WiFi profile (installer; the methods before kept)
   field_net.py ap-psk                    the station WiFi password and the label's addresses (label page only)
   field_net.py fleet-psk                 the saved phone hotspot's password (Network › Plan B, on request)
   field_net.py wifi-psk NAME             a known network's password (Network › 1, on request)
@@ -255,7 +256,7 @@ def set_fleet(ssid):
     base = ['802-11-wireless.ssid', ssid, '802-11-wireless.mode', 'infrastructure',
             'wifi-sec.key-mgmt', 'wpa-psk', 'wifi-sec.psk', psk,
             'connection.autoconnect', 'yes', 'connection.autoconnect-priority', '-999',
-            'ipv4.method', 'auto', 'ipv4.addresses', fleet_extra_ip() + '/28', 'ipv6.method', 'auto']
+            'ipv4.method', 'auto', 'ipv4.addresses', fleet_extra_ip() + '/28', 'ipv6.method', 'disabled']
     if FLEET in profiles():
         sh('nmcli', 'connection', 'modify', FLEET, *base)
     else:
@@ -308,7 +309,7 @@ def add_wifi(ssid):
     psk = read_psk()
     name = 'wifi-' + re.sub(r'[^A-Za-z0-9_.-]', '_', ssid)
     base = ['802-11-wireless.ssid', ssid, 'wifi-sec.key-mgmt', 'wpa-psk', 'wifi-sec.psk', psk,
-            'connection.autoconnect', 'yes', 'connection.autoconnect-priority', '10']
+            'connection.autoconnect', 'yes', 'connection.autoconnect-priority', '10', 'ipv6.method', 'disabled']
     p = profiles()
     # the same network again = its profile updated; another network whose name only differs in the characters the
     # profile name cannot carry ("Café 1" / "Cafe_1") gets a profile of its own (Gitea #96: it overwrote the other)
@@ -322,6 +323,43 @@ def add_wifi(ssid):
     else:
         sh('nmcli', 'connection', 'add', 'type', 'wifi', 'con-name', name, 'ifname', '*', *base)
     return {'ok': True, 'name': name}
+
+
+IPV6_BEFORE = '/var/lib/birdsuite/ipv6-before'
+
+
+def ipv6_off():
+    """IPv6 off on every cable and WiFi profile (owner 2026-12-17, factory default set by the installer): the station
+    works on IPv4 alone, so no global address of the provider reaches it past the router's NAT, the web server's
+    local-only rules, the captive DNS (bug #184) and a firewall have one family to cover, and a hotspot announcing a
+    broken IPv6 does not slow the station's own connections down. Each profile's method before is kept for uninstall.sh
+    (IPV6_BEFORE, 'name<TAB>method' lines, the first value kept); an active profile is applied at once (IPv4 stays up)."""
+    before = {}
+    with contextlib.suppress(OSError):
+        for line in Path(IPV6_BEFORE).read_text().splitlines():
+            if '\t' in line:
+                k, v = line.split('\t', 1)
+                before[k] = v
+    changed = []
+    for name, info in profiles().items():
+        if info['type'] not in ('802-3-ethernet', '802-11-wireless') or name == AP:
+            continue
+        method = sh('nmcli', '-g', 'ipv6.method', 'connection', 'show', name, check=False).strip()
+        if method in ('', 'disabled'):
+            continue
+        before.setdefault(name, method)
+        sh('nmcli', 'connection', 'modify', name, 'ipv6.method', 'disabled')
+        changed.append(name)
+    if changed:
+        os.makedirs(os.path.dirname(IPV6_BEFORE), exist_ok=True)
+        with open(IPV6_BEFORE, 'w') as f:
+            f.write(''.join(f'{k}\t{v}\n' for k, v in sorted(before.items())))
+        active = sh('nmcli', '-t', '-f', 'NAME,DEVICE', 'connection', 'show', '--active', check=False)
+        for line in active.splitlines():
+            parts = re.split(r'(?<!\\):', line)
+            if len(parts) >= 2 and parts[0].replace('\\:', ':') in changed and parts[1]:
+                sh('nmcli', 'device', 'reapply', parts[1], check=False)
+    return {'ok': True, 'changed': changed}
 
 
 def known_profile(name):
@@ -426,7 +464,7 @@ def fleet_psk():
 def main():
     a = sys.argv[1:]
     cmds = {'status': status, 'set-ap': set_ap, 'ap-on': ap_on, 'ap-off': ap_off,
-            'ap-psk': ap_psk, 'fleet-psk': fleet_psk, 'identify': identify}
+            'ap-psk': ap_psk, 'fleet-psk': fleet_psk, 'identify': identify, 'ipv6-off': ipv6_off}
     try:
         if a and a[0] in cmds and len(a) == 1:
             res = cmds[a[0]]()

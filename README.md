@@ -189,6 +189,7 @@ The complete guide is **[docs/installation.md](docs/installation.md)**.
 | **Many stations to prepare** | [Unattended installation and fleets](docs/installation.md#unattended-installation-and-fleets): a seed file with the answers, and one master card cloned for every station. |
 
 BirdSuite installs into **`~/BirdSuite`**, records into **`~/BirdSongs`** and runs its services as `birdsuite_*` units under the user that installed it.
+The station works on **IPv4 only**: the installer switches IPv6 off on the cable and WiFi connections (one address family to protect, no provider address reaching the station past the router), and the uninstall puts it back.
 The repositories are public: no key and no GitHub account are needed, now or for the updates.
 
 ---

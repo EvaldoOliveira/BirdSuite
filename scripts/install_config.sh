@@ -235,6 +235,13 @@ if ! [ -f ${birdnet_conf} ];then
 			echo -e "\033[33mCould not store the station WiFi password - set it later in Settings -> Network.\033[0m"
 		fi
 	fi
+	# IPv6 off (owner 2026-12-17, factory default): the station runs on IPv4 alone (scripts/field_net.py ipv6_off says
+	# why); the methods before are kept for uninstall.sh, and a network added later is made without IPv6
+	if command -v nmcli > /dev/null && sudo python3 $my_dir/scripts/field_net.py ipv6-off > /dev/null; then
+		echo "IPv6 switched off on the cable and WiFi connections (the station works on IPv4)"
+	else
+		echo -e "\033[33mCould not switch IPv6 off - the station works with it too.\033[0m"
+	fi
 	# tested while tracing is still off: the URL carries the notification token
 	if [ -n "${FR_APPRISE_URL}" ]; then
 		printf '%s\n' "${FR_APPRISE_URL}" > $BS_NOTIFY/apprise.txt

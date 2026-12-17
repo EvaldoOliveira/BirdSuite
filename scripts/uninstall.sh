@@ -135,6 +135,13 @@ remove_edition_files() {
 	# the station WiFi and the fleet network (scripts/field_net.py AP, FLEET); the WiFi networks the owner added stay,
 	# so the station keeps its way onto the network
 	sudo nmcli connection delete birdsuite-ap birdsuite-fleet > /dev/null 2>&1
+	# IPv6 back as it was on the connections the installer switched it off on (scripts/field_net.py ipv6_off)
+	if sudo test -f /var/lib/birdsuite/ipv6-before; then
+		sudo cat /var/lib/birdsuite/ipv6-before | while IFS=$'\t' read -r name method; do
+			[ -n "$name" ] && [ -n "$method" ] && sudo nmcli connection modify "$name" ipv6.method "$method" > /dev/null 2>&1
+		done
+		sudo rm -f /var/lib/birdsuite/ipv6-before
+	fi
 	# the web server's configuration goes back to the package's own (the 2026-12-12 clean card kept the station's
 	# Caddyfile after an uninstall and answered 404 to every address): the copy the station wrote and its .original
 	# (the station's previous one) go, the package puts its conffile back; without the package archive (no network) the
