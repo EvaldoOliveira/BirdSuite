@@ -256,7 +256,7 @@ def set_fleet(ssid):
     base = ['802-11-wireless.ssid', ssid, '802-11-wireless.mode', 'infrastructure',
             'wifi-sec.key-mgmt', 'wpa-psk', 'wifi-sec.psk', psk,
             'connection.autoconnect', 'yes', 'connection.autoconnect-priority', '-999',
-            'ipv4.method', 'auto', 'ipv4.addresses', fleet_extra_ip() + '/28', 'ipv6.method', 'disabled']
+            'ipv4.method', 'auto', 'ipv4.addresses', fleet_extra_ip() + '/28', 'ipv6.method', ipv6_method()]
     if FLEET in profiles():
         sh('nmcli', 'connection', 'modify', FLEET, *base)
     else:
@@ -309,7 +309,7 @@ def add_wifi(ssid):
     psk = read_psk()
     name = 'wifi-' + re.sub(r'[^A-Za-z0-9_.-]', '_', ssid)
     base = ['802-11-wireless.ssid', ssid, 'wifi-sec.key-mgmt', 'wpa-psk', 'wifi-sec.psk', psk,
-            'connection.autoconnect', 'yes', 'connection.autoconnect-priority', '10', 'ipv6.method', 'disabled']
+            'connection.autoconnect', 'yes', 'connection.autoconnect-priority', '10', 'ipv6.method', ipv6_method()]
     p = profiles()
     # the same network again = its profile updated; another network whose name only differs in the characters the
     # profile name cannot carry ("Café 1" / "Cafe_1") gets a profile of its own (Gitea #96: it overwrote the other)
@@ -326,6 +326,23 @@ def add_wifi(ssid):
 
 
 IPV6_BEFORE = '/var/lib/birdsuite/ipv6-before'
+
+
+def setting(key, default):
+    """A value of BirdSuite.conf, else of the factory defaults, else default (as field_daemon.setting)."""
+    val = default
+    for f in ('factory_defaults.conf', 'BirdSuite.conf'):
+        with contextlib.suppress(OSError), open(os.path.join(core.BS_CONFIG, f), encoding='utf-8') as fh:
+            for line in fh:
+                m = re.match(rf'^{key}=["\']?([^"\'\n]*)', line)
+                if m:
+                    val = m.group(1).strip()
+    return val
+
+
+def ipv6_method():
+    """The IPv6 method of a network profile made now: STATION_IPV6 off (factory) = disabled, on = auto."""
+    return 'auto' if setting('STATION_IPV6', 'off').lower() == 'on' else 'disabled'
 
 
 def ipv6_off():

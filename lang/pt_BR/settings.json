@@ -132,6 +132,7 @@
   "str_off_mode_minutes_the_station_wifi_help": "Modo desligado: minutos que o WiFi da estação fica ligado depois de ligar a estação, quando nenhum celular se conecta.",
   "str_cycle_mode_minutes_the_station_wifi_help": "Modo ciclo: minutos que o WiFi da estação fica ligado em cada ciclo, quando nenhum celular se conecta.",
   "str_cycle_mode_the_station_wifi_help": "Modo cycle: o WiFi da estação liga de novo a cada tantos minutos.",
+  "str_station_ipv6_help": "IPv6: off = a estação funciona só com IPv4 (a instalação desligou o IPv6 nas conexões dela); on = IPv6 como o sistema define. Uma mudança vale para as redes adicionadas depois.",
   "str_czech": "Tcheco",
   "str_danish": "Dinamarquês",
   "str_dark": "Escuro",

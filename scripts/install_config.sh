@@ -202,6 +202,7 @@ EOF
 	set_default UI_CONTEXT "${FR_UI_CONTEXT:-}"
 	set_default LAN_TRUST "${FR_LAN_TRUST:-}"
 	set_default WEB_LOGIN "${FR_WEB_LOGIN:-}"
+	set_default STATION_IPV6 "${FR_IPV6:-}"
 	local kv
 	for kv in "${FR_PROFILE[@]}"; do set_default "${kv%%=*}" "${kv#*=}"; done
 	return 0
@@ -237,10 +238,14 @@ if ! [ -f ${birdnet_conf} ];then
 	fi
 	# IPv6 off (owner 2026-12-17, factory default): the station runs on IPv4 alone (scripts/field_net.py ipv6_off says
 	# why); the methods before are kept for uninstall.sh, and a network added later is made without IPv6
-	if command -v nmcli > /dev/null && sudo python3 $my_dir/scripts/field_net.py ipv6-off > /dev/null; then
-		echo "IPv6 switched off on the cable and WiFi connections (the station works on IPv4)"
+	if [ "${FR_IPV6}" != on ]; then
+		if command -v nmcli > /dev/null && sudo python3 $my_dir/scripts/field_net.py ipv6-off > /dev/null; then
+			echo "IPv6 switched off on the cable and WiFi connections (the station works on IPv4)"
+		else
+			echo -e "\033[33mCould not switch IPv6 off - the station works with it too.\033[0m"
+		fi
 	else
-		echo -e "\033[33mCould not switch IPv6 off - the station works with it too.\033[0m"
+		echo "IPv6 left on (chosen at the installation)"
 	fi
 	# tested while tracing is still off: the URL carries the notification token
 	if [ -n "${FR_APPRISE_URL}" ]; then

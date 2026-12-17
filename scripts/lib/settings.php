@@ -259,6 +259,7 @@ function conf_rules() {
 		'AUTOMATIC_UPDATE_TIME' => $hm,
 		// field access
 		'FIELD_WIFI_MODE' => array('enum', array('always', 'cycle', 'off')),
+		'STATION_IPV6' => array('enum', array('off', 'on')),
 		'FIELD_BOOT_WAIT_SEC' => array('int', 0, 3600),
 		'FIELD_LOST_WAIT_SEC' => array('int', 0, 3600),
 		'FIELD_BOOT_WINDOW_MIN' => array('int', 1, 120),

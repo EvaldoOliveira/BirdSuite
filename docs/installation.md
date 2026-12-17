@@ -73,6 +73,7 @@ The installer:
 - sets up the first USB microphone as a shared device;
 - fetches the species drawings of the Now page (about 670 MB);
 - asks the password of the **station's own WiFi** (8 to 63 characters, typed twice, not shown): the WiFi the station opens in the field when it has no network, which you join from the phone (its name is `BirdSuite-<last 4 of the MAC>`; the password goes into the QR code of the station's label), so a new station can go to the field at once; not asked without a terminal, with `BIRDNET_UNATTENDED=1`, or when the seed file gives `STATION_WIFI_PASSWORD`;
+- asks whether to **switch IPv6 off** (Enter = yes, recommended): the station then works on IPv4 alone, one address family to protect and no address of the provider reaching it past the router; keep IPv6 only for an IPv6-only network. Not asked without a terminal, with `BIRDNET_UNATTENDED=1`, or when the seed file gives `STATION_IPV6` (`off` or `on`); the setting `STATION_IPV6` (System › All settings) keeps the choice for the networks added later;
 - asks nothing else, then reboots: the station's settings are made in the browser, on the first visit.
 
 Any failed step ends the installer with an error, never with a false success.

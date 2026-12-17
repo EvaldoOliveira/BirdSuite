@@ -23,6 +23,8 @@ HOTSPOT_PASSWORD=
 # the station's own WiFi BirdSuite-XXXX (plan A), on when no known network is in reach (8-63 characters; empty = set later in
 # Settings > Network). It is in the QR of the station label: never the web password
 STATION_WIFI_PASSWORD=
+# IPv6: off (default) = the station works on IPv4 alone, IPv6 switched off on its cable and WiFi connections; on = left on
+STATION_IPV6=off
 # live stream password (empty = random)
 STREAM_PASSWORD=
 BIRDWEATHER_ID=

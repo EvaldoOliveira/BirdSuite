@@ -110,6 +110,19 @@ if [ -z "${BS_AP_PSK:-}" ] && [ "${BIRDNET_UNATTENDED:-0}" != 1 ] && (: < /dev/t
 	echo
 fi
 
+# IPv6 (owner 2026-12-17): the station works on IPv4 alone unless asked otherwise (scripts/field_net.py ipv6_off says
+# why). Asked here, Enter = off; not asked without a terminal, with BIRDNET_UNATTENDED=1 or when a seed file gives
+# STATION_IPV6 (install_firstrun.sh reads it); the answer goes to the installation in BS_IPV6
+if [ -z "${BS_IPV6:-}" ] && [ "${BIRDNET_UNATTENDED:-0}" != 1 ] && (: < /dev/tty) 2>/dev/null \
+	&& ! grep -qs '^STATION_IPV6=.' /boot/firmware/birdsuite-setup.conf /boot/birdsuite-setup.conf "$HOME/birdsuite-setup.conf"; then
+	echo "IPv6: the station works on IPv4 alone (recommended): one address family to protect, no address of the provider"
+	echo "reaching it past the router, no slow connections on a hotspot with a broken IPv6. Keep it only for an IPv6-only network."
+	read -r -p "Switch IPv6 off? [Y/n] " ans6 < /dev/tty
+	case "${ans6,,}" in n | no | nao | não) export BS_IPV6=on ;; *) export BS_IPV6=off ;; esac
+	unset ans6
+	echo
+fi
+
 # Simple new installer
 HOME=$HOME
 USER=$USER

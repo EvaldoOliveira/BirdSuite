@@ -148,6 +148,7 @@ function dfl_notes() {
 		'FIELD_AP_WINDOW_MIN' => 'str_cycle_mode_minutes_the_station_wifi_help',
 		'FIELD_CYCLE_MIN' => 'str_cycle_mode_the_station_wifi_help',
 		'FIELD_AP_IDLE_MIN' => 'str_minutes_after_the_last_phone_help',
+		'STATION_IPV6' => 'str_station_ipv6_help',
 		'BLE_MODE' => 'str_ble_mode_help',
 		'BLE_BOOT_MIN' => 'str_ble_boot_min_help',
 		'LOCATION_CHECK' => 'str_1_at_boot_the_network_position_help',
@@ -397,7 +398,7 @@ foreach ($defs as $k => $d) if (isset($mine[$k]) && !same_value($mine[$k], $d['v
 			'str_raw_recording_lc' => array('RAW_REC_ENABLED', 'RAW_REC_DAYS', 'RAW_REC_RECURRENT', 'RAW_REC_START', 'RAW_REC_END', 'RAW_REC_SEGMENT_MIN', 'RAW_REC_RATE', 'RAW_REC_DIR'),
 			'str_location' => array('LOCATION_CHECK', 'GEOLOCATION_API_KEY', 'LOCATION_IP_ERROR_KM'),
 			'str_web_access' => array('HTTPS_ALWAYS', 'WEB_LOGIN', 'LAN_TRUST', 'PWD_RECOVERY'),
-			'str_field_access_plan_a' => array('FIELD_WIFI_MODE', 'FIELD_BOOT_WAIT_SEC', 'FIELD_LOST_WAIT_SEC', 'FIELD_BOOT_WINDOW_MIN', 'FIELD_AP_WINDOW_MIN', 'FIELD_CYCLE_MIN', 'FIELD_AP_IDLE_MIN', 'BLE_MODE', 'BLE_BOOT_MIN'),
+			'str_field_access_plan_a' => array('FIELD_WIFI_MODE', 'FIELD_BOOT_WAIT_SEC', 'FIELD_LOST_WAIT_SEC', 'FIELD_BOOT_WINDOW_MIN', 'FIELD_AP_WINDOW_MIN', 'FIELD_CYCLE_MIN', 'FIELD_AP_IDLE_MIN', 'BLE_MODE', 'BLE_BOOT_MIN', 'STATION_IPV6'),
 		);
 		// the page that owns each group of settings (US-54, owner 2026-11-04): a setting is set there, this table only shows
 		// and resets it; the link opens that page

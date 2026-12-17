@@ -132,6 +132,7 @@
   "str_off_mode_minutes_the_station_wifi_help": "Off mode: minutes the station WiFi stays on after start-up when no phone joins it.",
   "str_cycle_mode_minutes_the_station_wifi_help": "Cycle mode: minutes the station WiFi stays on each cycle when no phone joins it.",
   "str_cycle_mode_the_station_wifi_help": "Cycle mode: the station WiFi turns on again every so many minutes.",
+  "str_station_ipv6_help": "IPv6: off = the station works on IPv4 alone (the installation switched IPv6 off on its connections); on = IPv6 as the system sets it. A change applies to the networks added afterwards.",
   "str_czech": "Czech",
   "str_danish": "Danish",
   "str_dark": "Dark",

@@ -11,7 +11,7 @@
 #   exists of /boot/firmware/birdsuite-setup.conf, /boot/birdsuite-setup.conf, $HOME/birdsuite-setup.conf
 #   (the old name birdnet-setup.conf is still read, after these) (KEY=value
 #   lines: SITE_NAME LATITUDE LONGITUDE TIMEZONE MODEL LANGUAGE STATE WEB_PASSWORD HOTSPOT_NAME
-#   HOTSPOT_PASSWORD STATION_WIFI_PASSWORD STREAM_PASSWORD BIRDWEATHER_ID APPRISE_URL MULTI_LOCATION
+#   HOTSPOT_PASSWORD STATION_WIFI_PASSWORD STATION_IPV6 STREAM_PASSWORD BIRDWEATHER_ID APPRISE_URL MULTI_LOCATION
 #   MULTI_STATION — see docs/birdsuite-setup.conf.example) 2. a default: the ip-api.com answer of
 #   install_config.sh (location, country, state) Without a seed file the web interface opens on First Run
 #   (System › All settings, Start the First Run) until it is saved. Sets FR_* variables for install_config.sh.
@@ -41,7 +41,7 @@ for f in /boot/firmware/birdsuite-setup.conf /boot/birdsuite-setup.conf "$HOME/b
 	while IFS='=' read -r key value; do
 		key=$(echo "$key" | tr -d '[:space:]')
 		case "$key" in
-			SITE_NAME|LATITUDE|LONGITUDE|TIMEZONE|MODEL|LANGUAGE|STATE|WEB_PASSWORD|HOTSPOT_NAME|HOTSPOT_PASSWORD|STATION_WIFI_PASSWORD|STREAM_PASSWORD|BIRDWEATHER_ID|APPRISE_URL|MULTI_LOCATION|MULTI_STATION|UI_PRESET|UI_LEVEL|UI_CONTEXT|LAN_TRUST|WEB_LOGIN|SET_[A-Z]*)
+			SITE_NAME|LATITUDE|LONGITUDE|TIMEZONE|MODEL|LANGUAGE|STATE|WEB_PASSWORD|HOTSPOT_NAME|HOTSPOT_PASSWORD|STATION_WIFI_PASSWORD|STATION_IPV6|STREAM_PASSWORD|BIRDWEATHER_ID|APPRISE_URL|MULTI_LOCATION|MULTI_STATION|UI_PRESET|UI_LEVEL|UI_CONTEXT|LAN_TRUST|WEB_LOGIN|SET_[A-Z]*)
 				value="${value%$'\r'}"; value="${value#\"}"; value="${value%\"}"
 				fr_seed[$key]="$value"
 				;;
@@ -194,6 +194,10 @@ if [ -n "$FR_AP_PSK" ] && { [ ${#FR_AP_PSK} -lt 8 ] || [ ${#FR_AP_PSK} -gt 63 ] 
 	echo "The station WiFi password needs 8 to 63 characters and must not be the web password: not set" >&2
 	FR_AP_PSK=
 fi
+# IPv6 (owner 2026-12-17): off (factory) or on, from the seed file, else the answer of newinstaller.sh (BS_IPV6)
+fr_val FR_IPV6 STATION_IPV6 "${BS_IPV6:-off}"
+FR_IPV6=${FR_IPV6,,}
+case "$FR_IPV6" in on | off) ;; *) echo "STATION_IPV6 must be off or on: off" >&2; FR_IPV6=off ;; esac
 fr_val FR_ICE_PWD STREAM_PASSWORD ""
 # written without quotes into BirdSuite.conf: a plain value only (2026-11-14 review)
 if [ -n "$FR_ICE_PWD" ] && ! [[ "$FR_ICE_PWD" =~ ^[A-Za-z0-9._@%+=:,/-]+$ ]]; then
