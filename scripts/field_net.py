@@ -140,10 +140,12 @@ def ap_addr():
 
 def ap_sync_addr():
     # an AP profile or captive file of an older version (10.42.0.1) takes the station's own address
+    # filter-AAAA (owner 2026-12-17): address=/#/ answers only A; the AAAA of every name went on to the internet over the
+    # cable uplink and gave the phones real IPv6 addresses of the outside (the station WiFi has no IPv6), now none
     a = ap_addr()
     if AP in profiles() and sh('nmcli', '-g', 'ipv4.addresses', 'connection', 'show', AP, check=False).strip() != a + '/24':
         sh('nmcli', 'connection', 'modify', AP, 'ipv4.addresses', a + '/24')
-    want = '# BirdSuite (scripts/field_net.py): on the station WiFi every name is the station = captive setup page\n' + f'address=/#/{a}\n'
+    want = '# BirdSuite (scripts/field_net.py): on the station WiFi every name is the station = captive setup page\n' + f'address=/#/{a}\n' + 'filter-AAAA\n'
     try:
         same = Path(CAPTIVE_CONF).read_text() == want
     except OSError:
