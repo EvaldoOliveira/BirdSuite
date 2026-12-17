@@ -866,5 +866,7 @@
   "str_sb_download_to_this_computer_help": "Download to this computer saves the same backup on this computer, nothing is written on the station.",
   "str_sb_backup": "Backup",
   "str_this_page_is_off_with_one_station": "This page exists only with several stations.",
-  "str_select_sessions_per_page": "{select} sessions per page"
+  "str_select_sessions_per_page": "{select} sessions per page",
+  "str_raw_recording_scheduled_for_n": "Raw recording scheduled for {n} microphone(s)",
+  "str_raw_recording_schedule_off": "Raw recording schedule off"
 }

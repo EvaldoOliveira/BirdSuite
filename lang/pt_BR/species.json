@@ -315,5 +315,8 @@
   "str_why": "Por quê",
   "str_width_of_the_colour_scale_above_help": "Largura da escala de cores acima do piso",
   "str_without_an_answer": "Sem resposta",
-  "str_year_range": "Intervalo de anos"
+  "str_year_range": "Intervalo de anos",
+  "str_add_n_species_to_list": "Adicionar {n} espécies a {list}?",
+  "str_remove_n_species_from_list": "Remover {n} espécies de {list}?",
+  "str_the_analysis_uses_the_changed_list_help": "A análise usa a lista alterada a partir da próxima gravação."
 }

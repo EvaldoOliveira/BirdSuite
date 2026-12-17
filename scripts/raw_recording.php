@@ -221,7 +221,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $mic_ok !== '') {
 			'start' => hms($_POST['start'] ?? '', '04:00:00'), 'end' => hms($_POST['end'] ?? '', '10:00:00'),
 			'segment' => (string)max(1, min(240, intval($_POST['segment'] ?? 30))), 'rate' => (string)$rate,
 			'dir' => $dir_err === '' ? $dir : (string)($old['dir'] ?? ''));
-		$msg = raw_groups_save($all) ? trim($dir_err . ' ' . trim((string)shell_exec(station_prefix() . escapeshellarg(BS_SCRIPTS . '/raw_recording_cron.sh') . ' 2>&1'))) : t('str_raw_not_saved');
+		// the schedule script answers in English (a terminal tool): its two known answers are said in the page's
+		// language, anything else (an error) as it came (run 24 MIC-27)
+		$out = trim((string)shell_exec(station_prefix() . escapeshellarg(BS_SCRIPTS . '/raw_recording_cron.sh') . ' 2>&1'));
+		if (preg_match('/^Raw recording scheduled for (\d+) microphone/', $out, $rm)) $out = t('str_raw_recording_scheduled_for_n', array('n' => $rm[1]));
+		elseif ($out === 'Raw recording schedule off') $out = t('str_raw_recording_schedule_off');
+		$msg = raw_groups_save($all) ? trim($dir_err . ' ' . $out) : t('str_raw_not_saved');
 	} elseif (isset($_POST['raw_now']) && isset($by_id[$mic_ok])) {
 		shell_exec(station_prefix() . 'nohup ' . escapeshellarg(BS_SCRIPTS . '/raw_recording.sh') . ' ' . escapeshellarg($mic_ok) . ' --now > /dev/null 2>&1 &');
 		sleep(1);

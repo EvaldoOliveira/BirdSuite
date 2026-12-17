@@ -315,5 +315,8 @@
   "str_why": "Why",
   "str_width_of_the_colour_scale_above_help": "Width of the colour scale above the floor",
   "str_without_an_answer": "Without an answer",
-  "str_year_range": "Year range"
+  "str_year_range": "Year range",
+  "str_add_n_species_to_list": "Add {n} species to {list}?",
+  "str_remove_n_species_from_list": "Remove {n} species from {list}?",
+  "str_the_analysis_uses_the_changed_list_help": "The analysis uses the changed list from the next recording on."
 }

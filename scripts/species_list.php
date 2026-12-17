@@ -192,7 +192,7 @@ if ($species_list == "include") {
 		<?php foreach ($regions as $r => $n) echo '<option value="' . $r . '">' . $n . '</option>'; ?>
 	</select>
 </div>
-<div class="splist-row">
+<div class="splist-row" data-list="<?php echo htmlspecialchars($species_list, ENT_QUOTES); ?>" data-label="<?php echo htmlspecialchars(strip_tags($label), ENT_QUOTES); ?>">
 	<div class="splist-box">
 		<form action="views.php?view=<?php echo rawurlencode($title); ?>" method="POST" id="add">
 			<h3><?php echo t('str_available_species'); ?> <small id="avail_count"></small></h3>
@@ -289,4 +289,5 @@ $data['G'] = array_map('strval', array_keys($gidx));
 $data['R'] = array_map('strval', array_keys($ridx)); ?>
 <script type="application/json" id="splist_data"><?php echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE); ?></script>
 <script src="static/name-mode.js?v=<?php echo @filemtime(__DIR__ . '/../homepage/static/name-mode.js'); ?>"></script>
+<script src="static/species-modal.js?v=<?php echo @filemtime(__DIR__ . '/../homepage/static/species-modal.js'); ?>"></script>
 <script src="static/species-list.js?v=<?php echo @filemtime(__DIR__ . '/../homepage/static/species-list.js'); ?>"></script>

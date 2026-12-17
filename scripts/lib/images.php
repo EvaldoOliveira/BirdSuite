@@ -357,7 +357,9 @@ function xc_best($sci) {
 	}
 	foreach ($queries as $query) {
 		$html = (string)@file_get_contents('https://xeno-canto.org/explore?query=' . rawurlencode($query) . '&view=3&order=qual&dir=0', false, $ctx);
-		if ($html === '') { $answered = false; break; }  // no answer: the other query would wait as long again
+		// no answer, or xeno-canto's visitor check instead of the search page (run 24 SPC-09: kept as "no recording" for a
+		// day): a 'down' entry, tried again sooner; the other query would wait as long again
+		if ($html === '' || stripos($html, 'Verifying visitor') !== false || stripos($html, 'xeno-canto') === false) { $answered = false; break; }
 		$answered = true;
 		if (!preg_match("~<a rel='sono' title='XC(\d+): [^']* by ([^']*)' href='[^']*'>\s*<img class='spectro-image' src='(https://xeno-canto\.org/sounds/spectrograms/[^']+?)grey-small\.png'~", $html, $m)) continue;
 		$lic = preg_match("~<a href='(https://creativecommons\.org/licenses/[^']+)'~", substr($html, max(0, strpos($html, 'xc_audio_' . $m[1]) ?: 0), 4000), $l) ? $l[1] : '';

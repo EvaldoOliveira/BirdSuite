@@ -866,5 +866,7 @@
   "str_sb_download_to_this_computer_help": "Baixar para este computador salva o mesmo backup neste computador, nada é gravado na estação.",
   "str_sb_backup": "Backup",
   "str_this_page_is_off_with_one_station": "Esta página só existe com várias estações.",
-  "str_select_sessions_per_page": "{select} sessões por página"
+  "str_select_sessions_per_page": "{select} sessões por página",
+  "str_raw_recording_scheduled_for_n": "Gravação bruta agendada para {n} microfone(s)",
+  "str_raw_recording_schedule_off": "Agenda de gravação bruta desligada"
 }

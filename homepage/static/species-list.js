@@ -85,6 +85,25 @@
 				event.preventDefault();
 				return;
 			}
+			// a change of what is detected asks first, in the app's modal (US-10; run 24 LST-07: ADD and REMOVE changed
+			// the list at once); Always accept and Never accept answer No by default
+			var f = this;
+			if (f.dataset.ok !== '1' && typeof askModal === 'function') {
+				event.preventDefault();
+				var row = document.querySelector('.splist-row'), list = row ? row.dataset.list : '', add = bx.form === 'add';
+				var tx = ((typeof SPECIES_TOGGLE_TEXT !== 'undefined' && SPECIES_TOGGLE_TEXT[list]) || {})[add ? 'add' : 'del'];
+				var n = window.fmtNum ? window.fmtNum(picked.length) : picked.length;
+				var by = event.submitter || null;
+				askModal(window.t(add ? 'str_add_n_species_to_list' : 'str_remove_n_species_from_list', {n: n, list: row ? row.dataset.label : ''}),
+					tx ? tx[1] : window.t('str_the_analysis_uses_the_changed_list_help'), window.t('str_yes'),
+					list === 'whitelist' || list === 'exclude').then(function (ok) {
+					var v = document.querySelector('.views');
+					if (!ok) { if (v) v.style.opacity = 1; return; }
+					f.dataset.ok = '1';
+					if (f.requestSubmit) f.requestSubmit(by && by.form === f ? by : undefined); else f.submit();
+				});
+				return;
+			}
 			this.querySelector('input[name=species_lines]').value = picked.join('\n');
 			bx.sel.disabled = true;   // not sent as species[] any more
 		});
