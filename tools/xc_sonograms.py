@@ -78,9 +78,10 @@ def ask(query, key, page=1):
 
 
 def sono_url(rec):
-    """The largest sonogram the recording offers (the API gives addresses that may start with //)."""
+    """The medium sonogram (486x241, the page's size; 'large' is the whole recording, up to 30,000 px wide), else the
+    small one (the API gives addresses that may start with //)."""
     sono = rec.get('sono') or {}
-    for size in ('large', 'med', 'small'):
+    for size in ('med', 'small'):
         u = sono.get(size) or ''
         if u:
             return 'https:' + u if u.startswith('//') else u
@@ -174,7 +175,8 @@ def main():
 
     species = labels(a.labels)
     if a.prefer_list and os.path.exists(a.prefer_list):
-        first = {s.strip() for s in open(a.prefer_list, encoding='utf-8') if s.strip()}
+        # lines are 'Genus species' or 'Genus species_Common name' (the station's lists)
+        first = {s.split('_', 1)[0].strip() for s in open(a.prefer_list, encoding='utf-8') if s.strip()}
         species.sort(key=lambda se: 0 if se[0] in first else 1)
 
     asked = found = 0
