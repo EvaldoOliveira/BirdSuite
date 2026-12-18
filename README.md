@@ -355,7 +355,7 @@ BirdSuite stands on the shoulders of a remarkable line of open work.
 
 - **Species pictures**: photos from [Wikipedia](https://www.wikipedia.org) / Wikimedia Commons, shown with each picture's author and licence.
   The optional drawings come from [huashu-bird-sticker](https://github.com/alchaincyf/huashu-bird-sticker) (CC BY 4.0), credited under each drawing.
-- **Reference recordings**: [xeno-canto](https://xeno-canto.org), the best recording of each species and the links to its recordings, with recordist and licence.
+- **Reference recordings**: [xeno-canto](https://xeno-canto.org), the best recording of each species and the links to its recordings, with recordist and licence. The sonogram of every species of the model comes installed with the station (birdsuite-assets `xc/`, `scripts/xc_install.sh`), so the species page shows it without asking xeno-canto.
 - **Species type and region** of the list filters: [GBIF.org](https://www.gbif.org): the GBIF Backbone Taxonomy (class of each label) and GBIF occurrence records (share of records per continent; *Global* = four or more continents, *Ocean* = mostly records at sea), queried through the GBIF API by `scripts/build_species_info.py`. GBIF data is published under CC0 / CC BY licences by its data publishers.
 - **Field-guide order** of the species tables: the [eBird/Clements taxonomy](https://www.birds.cornell.edu/clementschecklist/) (Cornell Lab of Ornithology), its order and family sequence (`scripts/build_taxonomy_order.py` → `model/taxonomy_order.csv`).
 - **Brazilian state lists and names**: [WikiAves](https://www.wikiaves.com.br) records per state, with the names of the [CBRO](https://www.cbro.org.br) checklist (Comitê Brasileiro de Registros Ornitológicos).

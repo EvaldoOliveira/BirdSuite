@@ -51,6 +51,18 @@ if (isset($_GET['xcimg'])) {
 	readfile($f);
 	exit;
 }
+// a sonogram of the installed folder (state/xc_set, scripts/xc_install.sh), by the species' Genus_species name; only
+// the file its index names, never a path from the address
+if (isset($_GET['xcset'])) {
+	$e = json_decode((string)@file_get_contents(BS_STATE . '/xc_set/index.json'), true)[str_replace('_', ' ', preg_replace('/[^A-Za-z_-]/', '', (string)$_GET['xcset']))] ?? null;
+	$f = is_array($e) && !empty($e['file']) ? BS_STATE . '/xc_set/' . basename((string)$e['file']) : '';
+	if ($f === '' || !is_file($f)) { http_response_code(404); exit; }
+	header('Content-Type: ' . (substr($f, -5) === '.webp' ? 'image/webp' : 'image/png'));
+	header('Cache-Control: max-age=2592000');
+	header_remove('Pragma'); header_remove('Expires');
+	readfile($f);
+	exit;
+}
 if (isset($_GET['xcbest'])) {
 	if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
 	header('Content-Type: application/json');

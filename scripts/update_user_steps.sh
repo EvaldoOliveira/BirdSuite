@@ -244,6 +244,13 @@ sudo -n "$BS_ROOT_HELPER" logs "${log_days:-30}" 2> /dev/null || sudo -n "$BS_RO
 
 "$my_dir/restart_services.sh"
 
+# the xeno-canto sonograms of the species page (US-29, Gitea #185): a station without them fetches them once from
+# birdsuite-assets, in the background (a few hundred MB), so the update does not wait; nothing when they are not
+# published yet or already installed
+if [ ! -s "$BS_STATE/xc_set/index.json" ]; then
+	nohup bash "$my_dir/xc_install.sh" > "$BS_STATE/xc_install.log" 2>&1 &
+fi
+
 # every step ran: an update stopped half way (power cut, killed) is taken up again by the next automatic update
 # (update_birdnet.sh; 2026-11-16 review)
 rm -f "$BS_STATE/update_steps_pending"

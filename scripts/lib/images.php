@@ -320,7 +320,24 @@ function species_photo($sciname, $lookup = true) {
 // v3 needs a key), 5 s at most.
 // the same, from the kept list only (no network): the entry, null for a kept miss, false when nothing is kept yet; the
 // species page draws a kept one at once, so the box never pushes the page down after it is drawn (release run 4, PERF-44)
+// the sonograms installed from birdsuite-assets (state/xc_set, scripts/xc_install.sh; owner 2026-12-17, US-29, #185):
+// a species the folder holds is never asked of xeno-canto (its search page is behind a visitor check, its API needs a
+// key); the recording's own country is shown with it
+function xc_from_set($sci) {
+	static $idx = null;
+	if ($idx === null) $idx = json_decode((string)@file_get_contents(BS_STATE . '/xc_set/index.json'), true) ?: array();
+	$e = $idx[$sci] ?? null;
+	if (!is_array($e) || empty($e['nr']) || empty($e['file']) || !is_file(BS_STATE . '/xc_set/' . basename((string)$e['file']))) return null;
+	$lic = (string)($e['lic'] ?? '');
+	if (strncmp($lic, '//', 2) === 0) $lic = 'https:' . $lic;
+	return array('nr' => preg_replace('/\D/', '', (string)$e['nr']), 'by' => (string)($e['by'] ?? ''), 'lic' => $lic,
+		'page' => 'https://xeno-canto.org/' . preg_replace('/\D/', '', (string)$e['nr']), 'country' => (string)($e['cnt'] ?? ''),
+		'local' => 'scripts/species_page.php?xcset=' . rawurlencode(str_replace(' ', '_', $sci)));
+}
+
 function xc_best_kept($sci) {
+	$s = xc_from_set($sci);
+	if ($s) return $s;
 	$cache = json_decode((string)@file_get_contents(BS_STATE . '/xc_best.json'), true) ?: array();
 	$e = $cache[$sci . '|' . location_country()] ?? null;
 	if (!is_array($e) || time() - intval($e['at'] ?? 0) >= xc_keep_seconds($e)) return false;
@@ -335,6 +352,8 @@ function xc_keep_seconds($e) {
 }
 
 function xc_best($sci) {
+	$s = xc_from_set($sci);
+	if ($s) return $s;
 	$cnt = location_country();
 	$key = $sci . '|' . $cnt;
 	$path = BS_STATE . '/xc_best.json';

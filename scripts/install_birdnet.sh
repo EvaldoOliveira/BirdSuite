@@ -104,6 +104,10 @@ fi
 # a hand run installed them. A failure (no internet, no room) leaves the photos and says how to try again
 ./drawings_install.sh || echo "The drawings could not be installed (above): the Now page shows the Wikipedia photos until 'bash ${BS_PROG}/scripts/drawings_install.sh' runs"
 
+# the xeno-canto sonograms of the species page (US-29, Gitea #185): fetched with the program from birdsuite-assets; a
+# failure (not published yet, no internet) leaves the page asking xeno-canto as before
+./xc_install.sh || echo "The sonograms could not be installed (above): the species page asks xeno-canto until 'bash ${BS_PROG}/scripts/xc_install.sh' runs"
+
 # the system hardening is optional and not part of the installation (owner 2026-12-13)
 echo "The system is not hardened. For the station's firewall, the automatic security updates and the ssh hardening, run: bash ${BS_PROG}/scripts/harden.sh"
 
