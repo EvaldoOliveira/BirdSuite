@@ -280,7 +280,10 @@ document.addEventListener('DOMContentLoaded', function () {
 var nowPeriod = (function () { var v = nowStore('now_period'); return ['today', '7d', 'all'].indexOf(v) >= 0 ? v : BS_OVERVIEW.period; })();
 document.addEventListener('DOMContentLoaded', function () { var p = document.getElementById('nowperiod'); if (p) p.value = nowPeriod; });
 function nowSetPeriod(v) { nowPeriod = v; nowStore('now_period', v); if (typeof nowDefaultMark === 'function') nowDefaultMark(); nowOffset = 0; if (Object.keys(nowFilters).length || nowTerm) loadFiveMostRecentDetections(); }
-function nowFilterQuery() { return Object.keys(nowFilters).map(function (k) { return '&' + k + '=' + encodeURIComponent(nowFilters[k]); }).join('') + '&period=' + nowPeriod; }
+// the list follows the location the page shows (window.BS_LOC, lib/ui.php): a page opened with ?loc= from another one
+// listed the location kept in its cookie while its Loc: picker showed the one asked (2026-12-19, #186 re-run)
+function nowFilterQuery() { return Object.keys(nowFilters).map(function (k) { return '&' + k + '=' + encodeURIComponent(nowFilters[k]); }).join('') + '&period=' + nowPeriod
+	+ (window.BS_LOC ? '&loc=' + encodeURIComponent(window.BS_LOC) : ''); }
 // every page load starts sorted by time, newest first (owner 2026-10-20); a column click sorts until the next reload
 try { Object.keys(localStorage).forEach(function (k) { if (/^stdsort:.*:detections_table$/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
 function nowSearch(v) { nowTerm = v.trim(); nowOffset = 0; nowFilterMark(); loadFiveMostRecentDetections(); }
