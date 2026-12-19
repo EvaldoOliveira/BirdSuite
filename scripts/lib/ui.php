@@ -278,9 +278,9 @@ function ui_js() {
 		. ' window.BS_DEFAULTS = ' . json_encode((object)birdsuite_defaults(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . ';'
 		// the location this page shows: a link to another page with detections carries it (ui-standard.js); the current one is
 		// sent as its id, so the target never falls back to its own kept choice (US-19; 2026-11-16 review 4: '' added nothing);
-		// '' = nothing to add (one location with data, or simple mode: every page shows the current one)
+		// '' = nothing to add (one location with data: every page shows the current one)
 		. ' window.BS_LOC = ' . json_encode(($lf = location_filter()) === 'current'
-			? (multi_location() && locations_with_data() >= 2 && ($lc = location_current()) ? (string)intval($lc['id']) : '') : $lf) . ';'
+			? (location_choice() && ($lc = location_current()) ? (string)intval($lc['id']) : '') : $lf) . ';'
 		// the hearing aid (owner 2026-11-04): switched per device by the header's Live Audio (kept in the browser, bs_hearing);
 		// on = what goes to the speaker is lowered: the live sound in the browser (static/hearing-audio.js), a clip through
 		// play.php?lowered= (nothing saved); the settings are the station's. The header sends every change down to the pages

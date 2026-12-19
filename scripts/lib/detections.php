@@ -194,7 +194,8 @@ function detection_review_table($rows, $with_species = true, $with_date = true, 
 	$sf_now = get_config()['SF_THRESH'] ?? '';
 	// the Location column (owner 2026-10-21): right of Rec. Length in the full view, and in every view while the table
 	// shows several locations (Now with All locations)
-	$with_loc = multi_location() && count(locations_load()) > 1 && !$simple; // never in the Simple view (owner 2026-10-21), nor in simple mode (US-125)
+	// never in the Simple view (owner 2026-10-21); in simple mode (US-125) only once a second location holds detections (#186)
+	$with_loc = (multi_location() || location_choice()) && count(locations_load()) > 1 && !$simple;
 	// columns (owner 2026-10-09, standard order; 2026-10-21 Prob. after every confidence column): Conf., Min. Conf.,
 	// Manual Conf., then Prob. and Min. Prob.; the analysis — Sigm. Sens., Overlap, Rec. Length; species picklist column
 	// the species card in a narrow column of its own, first on the left, headed by its icon (owner 2026-10-26)

@@ -206,12 +206,16 @@ function locations_with_data() {
 	return $n;
 }
 
+// the Loc: picker and the location filter are in force while two locations hold detections, in simple mode too (owner
+// 2026-12-19, #186: a Raw Recording import files its detections in a new location, which no page showed in simple mode)
+function location_choice() { return locations_with_data() >= 2; }
+
 function location_filter() {
 	// the same data filter on every page, kept per page (owner 2026-10-22): only Now opens on All, the others on the
 	// current location, until another choice; empty = the current location, a number = that location (whichever
-	// is active); only while more than one location has detections, and only with its picker (US-16: simple mode,
-	// MULTI_LOCATION=0, always shows the current place; 2026-11-16 review 4: a kept cookie or ?loc= stayed in force there)
-	if (!multi_location() || locations_with_data() < 2) return 'current';
+	// is active); only while more than one location has detections, and only with its picker (2026-11-16 review 4: a kept
+	// cookie or ?loc= stayed in force without it), simple mode included (#186)
+	if (!location_choice()) return 'current';
 	list($ck, $def) = location_filter_page();
 	// a page opened from another one carries that page's choice (?loc=all or a location id: the review of a Validation
 	// species shows the detections Validation counted), ahead of its own kept choice
@@ -253,9 +257,9 @@ function locations_data_ids() {
 // current location even while the table shows them all (the Now daily chart)
 // Loc: [picklist] (owner 2026-10-22): the data filter of every page, the same as Now — the current location (it follows a
 // change of location), every other location with detections, then All; kept per page (location_filter_page); only while more
-// than one location has detections. Not the activation of a location (that is the header).
+// than one location has detections, in simple mode too (#186). Not the activation of a location (that is the header).
 function location_picker() {
-	if (!multi_location() || count(locations_load()) < 2 || locations_with_data() < 2) return '';
+	if (count(locations_load()) < 2 || !location_choice()) return '';
 	$h = function ($x) { return htmlspecialchars((string)$x, ENT_QUOTES); };
 	$cur = location_current(); $f = location_filter(); $ids = locations_data_ids();
 	$o = '<span class="locpick"><label for="locpick">' . t('str_loc') . '</label> <select id="locpick" class="nowperiod" title="' . $h(t('str_locations_shown_in_the_table_help')) . '"'
