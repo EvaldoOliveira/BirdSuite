@@ -1,0 +1,57 @@
+v0.35.1 - BirdSuite: BirdNET+ V3.0 final and AviList, Create model, BirdSuiteNest, optional hardening
+
+Everything since v0.34.3 (soft releases v0.34.4 and v0.35.0 included). Hard release: no gate run and no new test
+campaign for it; v0.35.0 closed with test run 25 on the test station (120 lines of the touched stories, 0 failures
+after the fixes, the destructive phase included), the fixes after it were checked live on the station, and every
+text is in all eleven languages.
+
+Models and names
+- BirdNET+ V3.0 final is the factory model (fetched from birdsuite-assets, never kept in the program).
+- BirdNET V2.4 and BirdNET 6K stay available as legacy choices, Official or Shadow; an update keeps a station on them
+  and installs their runtime, and a station without it still runs V3.0.
+- AviList is the stored taxonomy everywhere: database, clip folders, species lists, labels and models; the taxonomy
+  migration converts an existing station, a restored older backup and an imported BirdNET-Pi database.
+- One short model name on every page and in Model comparison (BirdNET+ V3.0, BirdNET V2.4, BirdNET 6K).
+- Change species and the species lists never offer Homo sapiens or a sound class.
+
+Create model (Station > Create model)
+- Train your own classes (species and sound types such as song and call, noises) on top of BirdNET+ V3.0, with
+  minimum confidence and alerts per class, versions, backup and restore; a custom model uses V3.0's location model.
+- Model comparison shows the sound type each model gave; Latest and Review filter by sound type.
+
+Sharing
+- BirdSuiteNest, the shared sound repository: the section is shown, contributing stays off until switched on; the
+  clips go through an rclone remote ("birdsuitenest:"), checked as typed. rclone is installed by the installer and by
+  the system update; the update renames an older remote section.
+- BIRDWEATHER_PER_LOCATION is in the factory defaults.
+
+Settings
+- System > All settings: every setting has its note, the settings with known values have a picklist, and a link to
+  one setting opens its row.
+- An Apply with nothing changed writes nothing and restarts nothing (Model, the Recording section, the hearing
+  window); only the services of the changed settings restart.
+- The settings history names the request that wrote a change, and writes each line with its UTC offset in the
+  station's current time zone.
+- A setting's own comment line in BirdSuite.conf follows the factory text after an update.
+
+Locations and stations
+- A new location takes the Brazilian state list of its coordinates; the Edit window shows its saved biome at once.
+- This station stays first in Stations; the fleet shows each station's release with the commits after it, and one
+  card per station on a phone.
+- A removed location's biome goes with it.
+- The common-name language saves as it changes.
+
+Installation, network and security
+- System > Hardening (optional, reversible): station firewall, automatic security updates, ssh, explained per part;
+  removing a part also removes what it brought.
+- IPv4 only as the factory default (the installer asks); the station WiFi answers only A records.
+- The installer asks the station WiFi password at its start; a new installation opens without a password until one
+  is set; installer and uninstall clean up after themselves and never take over another machine.
+- A foreign host name reaching the station on an IPv4 address is redirected to that address.
+
+Pages and fixes
+- Species pages show the station's own xeno-canto sonograms.
+- A tap on Sort while a page loads is applied once it is ready; Always accept / Never accept in the dialogs; the
+  Precision headings follow an Apply.
+- The species info build no longer hangs a station.
+- Modules: parts installed apart from the program add their pages to the menu.

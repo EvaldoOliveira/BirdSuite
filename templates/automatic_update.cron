@@ -1,0 +1,2 @@
+#birdsuite
+*/5 * * * * @USER@ @BS_SCRIPTS@/update_birdnet.sh -a >/dev/null 2>&1

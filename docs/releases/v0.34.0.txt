@@ -1,0 +1,56 @@
+v0.34.0 - BirdSuite: phone companion over Bluetooth, drawings on Now, Export to eBird and iNaturalist, update without root
+
+Everything since v0.31.5 (soft releases v0.32.0 and v0.33.0 included). Hard release: no gate run on the station and no
+test campaign; the import/export test suite passes, the changed pages were opened in a browser on the station at phone
+and desktop width, and every text is in all eleven languages.
+
+Names
+- BirdSuite is the product; BirdNET names only Cornell's models (BirdNET+ V3, BirdNET V2.4); BirdNET-Pi is the original
+  project and its export format. Texts that said BirdNET alone now say the model.
+- The answer file for new stations is birdsuite-setup.conf (the old birdnet-setup.conf is still read), and the results
+  of External files are birdsuite-external*.json/csv (older results are read and renamed at their next use).
+- Model > Minimum probability shows a flowchart of the station's own values instead of a BirdNET-Pi picture.
+
+Phone companion (Bluetooth)
+- The companion finds the station over Bluetooth and works it from the phone, also where there is no network
+  (Chrome on Android, Bluefy on iPhone; opened over https, link in Station > Network and on the Field page).
+- Station > Network > Bluetooth: always (the factory default), only the first minutes after start-up, or off. Commands
+  over Bluetooth need the station's own password; without one, Bluetooth only shows the station's state.
+
+Now and pictures
+- Drawings: each species can show a drawing instead of its Wikipedia photo (scripts/drawings_install.sh installs the
+  set, credit shown). Drawings are the factory choice; each browser can switch back to photos, and the species page,
+  Today's Detections and the notifications follow the same pick.
+
+Reports > Export (eBird and other platforms)
+- Download report of a day, week or month for eBird, with files for iNaturalist and other platforms; With sounds adds
+  the sounds confirmed by ear in each platform's best format (a zip only for more than one file).
+- Only the species confirmed by ear go out; the table can be reviewed on the page.
+- Periodic e-mail and export to a folder, with its own filter (Confirmed by default, minimum confidence 0.8) and the
+  number of sounds of each species.
+
+Data > Backup/Import
+- Sections Backup Detections, Import and Backup Settings (Back up now, Download, Restore from the folder or a file).
+- The job box shows at once after Start, and a refused Start shows the job that is running.
+
+Review and lists
+- Every detection counts: the ignored ones are shown beside the totals (cards, an Ignored column, the CSV).
+- The species-name picklist of every table offers English (Model), the model's own English name.
+- Review player: on a desktop the date and time and the three names sit in the side panel; the first sonogram no
+  longer waits for the model; the answer keys keep the guard of the buttons.
+- Species lists: the manual confidences can be saved as named lists and loaded again.
+
+Station and security
+- Updates run as the station user, without root; when a version changes what only root installs, System > Status gives
+  the one command to run. The installer switches off every general passwordless sudo rule of the station user.
+- https always answers (http stays the default, HTTPS_ALWAYS sends http to https), so a browser that went to https by
+  itself still reaches the station; the redirect is temporary (307).
+- A station without a battery clock keeps an estimate of the time across restarts.
+
+Fixes and speed
+- Several deep reviews: more than a hundred defects fixed across the notification queue, restores, services the owner
+  switched off (they stay off), the Locations page, the eBird report files, Adminer, the import chain and the pages.
+- Database: a new index for the name search and the species tables; the species lists send their 9,789 options once.
+- Comments, test defaults and the bug template no longer name the maintainer's own network.
+
+Translations: every new text in all eleven languages.

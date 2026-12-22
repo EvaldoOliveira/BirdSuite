@@ -1,0 +1,11 @@
+[Unit]
+Description=BirdSuite RAM drive of StreamData (the recordings waiting for the analysis)
+
+[Mount]
+What=tmpfs
+Where=@BS_STREAMDATA_RAM@
+Type=tmpfs
+Options=mode=0755,uid=@USER@,gid=@GROUP@,nosuid,nodev,noexec
+
+[Install]
+WantedBy=multi-user.target

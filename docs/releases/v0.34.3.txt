@@ -1,0 +1,48 @@
+v0.34.3 - BirdSuite: no station on a shared password, https only when needed, fixes from the pre-launch test campaign
+
+Everything since v0.34.0 (soft releases v0.34.1 and v0.34.2 included). Hard release: no gate run on the station and no
+test campaign; the import/export test suite passes, the fixes were tested on the pilot station or a private copy of it,
+and every text is in all eleven languages.
+
+Security and access
+- No station runs on the shared factory password: until a password of the station's own is set (or an open station is
+  chosen on purpose), every page leads to First Run, or to Station > Access once First Run is done; the factory
+  password opens only those two. The reset link, the console reset and the users list refuse the factory password.
+- The station listens on https only while it is needed (HTTPS_ALWAYS off: only during the temporary https of the GPS,
+  Share and the phone companion).
+- An unknown address answers 404.
+- The installer switches off only the station user's passwordless sudo line, never a whole sudoers file, and refuses
+  to run as root (exit status 1).
+- One list of secret settings for the station report, the settings history, the station profile export and the seed
+  import of new stations.
+- Uninstall removes every system file the installation wrote (a list kept as the files are written).
+
+Detections and counts
+- Change species: links made before a change and the manual purge lock follow the clip.
+- Answers of deleted detections leave the Reviews card, Precision, Curation and the last-Yes check.
+- A queued notification keeps its clip and photo until it is sent.
+- A recording that fails for an unexpected reason goes to the quarantine at its second failure.
+- The Kiosk shows a new detection at once (within a quarter of a recording), as Latest does.
+- Low Prob. over All and the slow phone pages answer within the limits (Species opens and sorts within a phone's
+  budget).
+
+Pages
+- One name per service everywhere (Status, Doctor, the menu): Live audio, Recording, Analysis, Analysis log,
+  Sonogram, Terminal.
+- Model comparison: the record list has the standard pager (10 / 25 / 50 / 100).
+- Review keeps its species search when the list comes back after a review started from it; the review player closes
+  with the phone's Back.
+- Dark theme: the By Hour / By Week heat tables, the Review row fields and the red 'changed' mark of the lists are
+  readable.
+- Status fits a phone (390 px); Doctor tells a clock set from a device apart from an unsynchronised one.
+- Always accept explains what it does: it lets a species through the place and season filter (out of season or out of
+  range); every other rule still applies.
+- A camera address with '&' is accepted.
+- The phone companion speaks the phone's language.
+
+Docs
+- The documentation, comments and help texts follow the current menu; LICENSE names every author of the chain and
+  THIRD-PARTY.md lists the parts with their licences; Discussions are open for questions, setups and ideas.
+
+Notes
+- A station on the stable channel follows main where the repository has no stable branch.

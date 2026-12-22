@@ -1,0 +1,8192 @@
+{
+"names": {
+"Abavorana luctuosa": {
+"kind": "rename",
+"to": "Hylarana luctuosa"
+},
+"Abroma terminalis": {
+"kind": "rename",
+"to": "Vagitanus terminalis"
+},
+"Aburria cujubi": {
+"kind": "rename",
+"to": "Pipile cujubi"
+},
+"Aburria cumanensis": {
+"kind": "rename",
+"to": "Pipile cumanensis"
+},
+"Aburria jacutinga": {
+"kind": "rename",
+"to": "Pipile jacutinga"
+},
+"Acanthis cabaret": {
+"kind": "lump",
+"to": "Acanthis flammea"
+},
+"Acanthis hornemanni": {
+"kind": "lump",
+"to": "Acanthis flammea"
+},
+"Accipiter albogularis": {
+"kind": "rename",
+"to": "Tachyspiza albogularis"
+},
+"Accipiter atricapillus": {
+"kind": "rename",
+"to": "Astur atricapillus"
+},
+"Accipiter badius": {
+"kind": "rename",
+"to": "Tachyspiza badia"
+},
+"Accipiter bicolor": {
+"kind": "rename",
+"to": "Astur bicolor"
+},
+"Accipiter brevipes": {
+"kind": "rename",
+"to": "Tachyspiza brevipes"
+},
+"Accipiter chilensis": {
+"kind": "rename",
+"to": "Astur chilensis"
+},
+"Accipiter chionogaster": {
+"kind": "rename",
+"to": "Accipiter striatus"
+},
+"Accipiter cirrocephalus": {
+"kind": "rename",
+"to": "Tachyspiza cirrocephala"
+},
+"Accipiter collaris": {
+"kind": "rename",
+"to": "Microspizias collaris"
+},
+"Accipiter cooperii": {
+"kind": "rename",
+"to": "Astur cooperii"
+},
+"Accipiter erythrauchen": {
+"kind": "rename",
+"to": "Tachyspiza erythrauchen"
+},
+"Accipiter erythronemius": {
+"kind": "rename",
+"to": "Accipiter striatus"
+},
+"Accipiter erythropus": {
+"kind": "rename",
+"to": "Tachyspiza erythropus"
+},
+"Accipiter fasciatus": {
+"kind": "rename",
+"to": "Tachyspiza fasciata"
+},
+"Accipiter francesiae": {
+"kind": "rename",
+"to": "Tachyspiza francesiae"
+},
+"Accipiter gentilis": {
+"kind": "rename",
+"to": "Astur gentilis"
+},
+"Accipiter griseiceps": {
+"kind": "rename",
+"to": "Lophospiza griseiceps"
+},
+"Accipiter gularis": {
+"kind": "rename",
+"to": "Tachyspiza gularis"
+},
+"Accipiter gundlachi": {
+"kind": "rename",
+"to": "Astur gundlachi"
+},
+"Accipiter haplochrous": {
+"kind": "rename",
+"to": "Tachyspiza haplochroa"
+},
+"Accipiter henicogrammus": {
+"kind": "rename",
+"to": "Tachyspiza henicogramma"
+},
+"Accipiter henstii": {
+"kind": "rename",
+"to": "Astur henstii"
+},
+"Accipiter hiogaster": {
+"kind": "rename",
+"to": "Tachyspiza hiogaster"
+},
+"Accipiter melanochlamys": {
+"kind": "rename",
+"to": "Tachyspiza melanochlamys"
+},
+"Accipiter melanoleucus": {
+"kind": "rename",
+"to": "Astur melanoleucus"
+},
+"Accipiter meyerianus": {
+"kind": "rename",
+"to": "Astur meyerianus"
+},
+"Accipiter minullus": {
+"kind": "rename",
+"to": "Tachyspiza minulla"
+},
+"Accipiter nanus": {
+"kind": "rename",
+"to": "Tachyspiza nanus"
+},
+"Accipiter novaehollandiae": {
+"kind": "rename",
+"to": "Tachyspiza novaehollandiae"
+},
+"Accipiter poliocephalus": {
+"kind": "rename",
+"to": "Tachyspiza poliocephala"
+},
+"Accipiter rhodogaster": {
+"kind": "rename",
+"to": "Tachyspiza rhodogaster"
+},
+"Accipiter rufitorques": {
+"kind": "rename",
+"to": "Tachyspiza rufitorques"
+},
+"Accipiter soloensis": {
+"kind": "rename",
+"to": "Tachyspiza soloensis"
+},
+"Accipiter superciliosus": {
+"kind": "rename",
+"to": "Microspizias superciliosus"
+},
+"Accipiter tachiro": {
+"kind": "rename",
+"to": "Aerospiza tachiro"
+},
+"Accipiter toussenelii": {
+"kind": "rename",
+"to": "Aerospiza tachiro"
+},
+"Accipiter trinotatus": {
+"kind": "rename",
+"to": "Tachyspiza trinotata"
+},
+"Accipiter trivirgatus": {
+"kind": "rename",
+"to": "Lophospiza trivirgata"
+},
+"Accipiter ventralis": {
+"kind": "rename",
+"to": "Accipiter striatus"
+},
+"Accipiter virgatus": {
+"kind": "rename",
+"to": "Tachyspiza virgata"
+},
+"Aceros corrugatus": {
+"kind": "rename",
+"to": "Rhabdotorrhinus corrugatus"
+},
+"Acheta domestica": {
+"kind": "rename",
+"to": "Acheta domesticus"
+},
+"Acrocephalus baeticatus": {
+"kind": "rename",
+"to": "Acrocephalus scirpaceus"
+},
+"Aegithalos bonvaloti": {
+"kind": "rename",
+"to": "Aegithalos iouschistos"
+},
+"Aegithalos sharpei": {
+"kind": "rename",
+"to": "Aegithalos iouschistos"
+},
+"Aeorestes cinereus": {
+"kind": "rename",
+"to": "Lasiurus cinereus"
+},
+"Aeorestes egregius": {
+"kind": "rename",
+"to": "Lasiurus egregius"
+},
+"Aerodramus ceramensis": {
+"kind": "rename",
+"to": "Aerodramus infuscatus"
+},
+"Aerodramus germani": {
+"kind": "rename",
+"to": "Aerodramus fuciphagus"
+},
+"Aerodramus ocistus": {
+"kind": "rename",
+"to": "Aerodramus leucophaeus"
+},
+"Aerodramus sororum": {
+"kind": "rename",
+"to": "Aerodramus infuscatus"
+},
+"Aerospiza toussenelii": {
+"kind": "rename",
+"to": "Aerospiza tachiro"
+},
+"Aetanna thalia": {
+"kind": "rename",
+"to": "Puranoides sphinx"
+},
+"Aethopyga decorosa": {
+"kind": "rename",
+"to": "Aethopyga pulcherrima"
+},
+"Aethopyga jefferyi": {
+"kind": "rename",
+"to": "Aethopyga pulcherrima"
+},
+"Afromelampsalta leucopera": {
+"kind": "rename",
+"to": "Afromelampsalta leucoptera"
+},
+"Agelasticus atroolivaceus": {
+"kind": "rename",
+"to": "Agelasticus cyanopus"
+},
+"Aglaia nigrocincta": {
+"kind": "rename",
+"to": "Stilpnia nigrocincta"
+},
+"Aglaothorax diminutiva": {
+"kind": "rename",
+"to": "Aglaothorax diminutivus"
+},
+"Aglaothorax ovata": {
+"kind": "rename",
+"to": "Aglaothorax ovatus"
+},
+"Agraecia pulchella": {
+"kind": "rename",
+"to": "Ragoniella pulchella"
+},
+"Agyrtria candida": {
+"kind": "rename",
+"to": "Chlorestes candida"
+},
+"Aidemosyne modesta": {
+"kind": "rename",
+"to": "Emblema modestum"
+},
+"Ailuroedus arfakianus": {
+"kind": "rename",
+"to": "Ailuroedus melanotis"
+},
+"Ailuroedus astigmaticus": {
+"kind": "rename",
+"to": "Ailuroedus melanotis"
+},
+"Ailuroedus jobiensis": {
+"kind": "rename",
+"to": "Ailuroedus melanotis"
+},
+"Ailuroedus melanocephalus": {
+"kind": "rename",
+"to": "Ailuroedus melanotis"
+},
+"Alaudala athensis": {
+"kind": "rename",
+"to": "Alaudala somalica"
+},
+"Alces americanus": {
+"kind": "rename",
+"to": "Alces alces"
+},
+"Alcurus tympanistrigus": {
+"kind": "rename",
+"to": "Pycnonotus tympanistrigus"
+},
+"Allobates olfersioides": {
+"kind": "rename",
+"to": "Dryadobates olfersioides"
+},
+"Alopecoenas erythropterus": {
+"kind": "rename",
+"to": "Pampusana erythroptera"
+},
+"Alopecoenas kubaryi": {
+"kind": "rename",
+"to": "Pampusana kubaryi"
+},
+"Alopecoenas rubescens": {
+"kind": "rename",
+"to": "Pampusana rubescens"
+},
+"Alopecoenas sanctaecrucis": {
+"kind": "rename",
+"to": "Pampusana sanctaecrucis"
+},
+"Alopecoenas xanthonurus": {
+"kind": "rename",
+"to": "Pampusana xanthonura"
+},
+"Alophoixus finschii": {
+"kind": "rename",
+"to": "Iole finschii"
+},
+"Amadonastur lacernulatus": {
+"kind": "rename",
+"to": "Buteogallus lacernulatus"
+},
+"Amaurornis akool": {
+"kind": "rename",
+"to": "Zapornia akool"
+},
+"Amaurornis cinerea": {
+"kind": "rename",
+"to": "Poliolimnas cinereus"
+},
+"Amaurornis marginalis": {
+"kind": "rename",
+"to": "Aenigmatolimnas marginalis"
+},
+"Amazilia amabilis": {
+"kind": "rename",
+"to": "Polyerata amabilis"
+},
+"Amazilia amazilia": {
+"kind": "rename",
+"to": "Amazilis amazilia"
+},
+"Amazilia beryllina": {
+"kind": "rename",
+"to": "Saucerottia beryllina"
+},
+"Amazilia boucardi": {
+"kind": "rename",
+"to": "Chrysuronia boucardi"
+},
+"Amazilia brevirostris": {
+"kind": "rename",
+"to": "Chrysuronia brevirostris"
+},
+"Amazilia candida": {
+"kind": "rename",
+"to": "Chlorestes candida"
+},
+"Amazilia castaneiventris": {
+"kind": "rename",
+"to": "Saucerottia castaneiventris"
+},
+"Amazilia chionogaster": {
+"kind": "rename",
+"to": "Elliotomyia chionogaster"
+},
+"Amazilia cyanifrons": {
+"kind": "rename",
+"to": "Saucerottia cyanifrons"
+},
+"Amazilia cyanocephala": {
+"kind": "rename",
+"to": "Saucerottia cyanocephala"
+},
+"Amazilia decora": {
+"kind": "rename",
+"to": "Polyerata decora"
+},
+"Amazilia edward": {
+"kind": "rename",
+"to": "Saucerottia edward"
+},
+"Amazilia fimbriata": {
+"kind": "rename",
+"to": "Chionomesa fimbriata"
+},
+"Amazilia franciae": {
+"kind": "rename",
+"to": "Uranomitra franciae"
+},
+"Amazilia grayi": {
+"kind": "rename",
+"to": "Chrysuronia grayi"
+},
+"Amazilia humboldtii": {
+"kind": "rename",
+"to": "Chrysuronia humboldtii"
+},
+"Amazilia lactea": {
+"kind": "rename",
+"to": "Chionomesa lactea"
+},
+"Amazilia leucogaster": {
+"kind": "rename",
+"to": "Chrysuronia leucogaster"
+},
+"Amazilia rosenbergi": {
+"kind": "rename",
+"to": "Polyerata rosenbergi"
+},
+"Amazilia saucerottei": {
+"kind": "rename",
+"to": "Saucerottia saucerottei"
+},
+"Amazilia tobaci": {
+"kind": "rename",
+"to": "Saucerottia tobaci"
+},
+"Amazilia versicolor": {
+"kind": "rename",
+"to": "Chrysuronia versicolor"
+},
+"Amazilia violiceps": {
+"kind": "rename",
+"to": "Ramosomyia violiceps"
+},
+"Amazilia viridicauda": {
+"kind": "rename",
+"to": "Elliotomyia viridicauda"
+},
+"Amazona guatemalae": {
+"kind": "rename",
+"to": "Amazona farinosa"
+},
+"Amazona tresmariae": {
+"kind": "rename",
+"to": "Amazona oratrix"
+},
+"Amblyornis newtoniana": {
+"kind": "rename",
+"to": "Prionodura newtoniana"
+},
+"Amerana aurora": {
+"kind": "rename",
+"to": "Rana aurora"
+},
+"Amerana draytonii": {
+"kind": "rename",
+"to": "Rana draytonii"
+},
+"Ameritibicen dealbatus": {
+"kind": "rename",
+"to": "Megatibicen dealbatus"
+},
+"Ammodramus leconteii": {
+"kind": "rename",
+"to": "Ammospiza leconteii"
+},
+"Amnirana albolabris": {
+"kind": "rename",
+"to": "Hylarana albolabris"
+},
+"Amnirana galamensis": {
+"kind": "rename",
+"to": "Hylarana galamensis"
+},
+"Amnirana nicobariensis": {
+"kind": "rename",
+"to": "Hylarana nicobariensis"
+},
+"Amphispiza quinquestriata": {
+"kind": "rename",
+"to": "Amphispizopsis quinquestriata"
+},
+"Anas carolinensis": {
+"kind": "rename",
+"to": "Anas crecca"
+},
+"Anas clypeata": {
+"kind": "rename",
+"to": "Spatula clypeata"
+},
+"Anas cyanoptera": {
+"kind": "rename",
+"to": "Spatula cyanoptera"
+},
+"Anas falcata": {
+"kind": "rename",
+"to": "Mareca falcata"
+},
+"Anas formosa": {
+"kind": "rename",
+"to": "Sibirionetta formosa"
+},
+"Anas hottentota": {
+"kind": "rename",
+"to": "Spatula hottentota"
+},
+"Anas penelope": {
+"kind": "rename",
+"to": "Mareca penelope"
+},
+"Anas platalea": {
+"kind": "rename",
+"to": "Spatula platalea"
+},
+"Anas querquedula": {
+"kind": "rename",
+"to": "Spatula querquedula"
+},
+"Anas sibilatrix": {
+"kind": "rename",
+"to": "Mareca sibilatrix"
+},
+"Anas smithii": {
+"kind": "rename",
+"to": "Spatula smithii"
+},
+"Anas strepera": {
+"kind": "rename",
+"to": "Mareca strepera"
+},
+"Anisota virginiensis": {
+"kind": "rename",
+"to": "Anisota pellucida"
+},
+"Anser cygnoid": {
+"kind": "rename",
+"to": "Anser cygnoides"
+},
+"Anthorhina picata": {
+"kind": "rename",
+"to": "Gardnerycteris crenulata"
+},
+"Anthropoides paradiseus": {
+"kind": "rename",
+"to": "Grus paradisea"
+},
+"Anthropoides virgo": {
+"kind": "rename",
+"to": "Grus virgo"
+},
+"Anthus chloris": {
+"kind": "rename",
+"to": "Hemimacronyx chloris"
+},
+"Anthus lutescens": {
+"kind": "rename",
+"to": "Anthus chii"
+},
+"Antilophia bokermanni": {
+"kind": "rename",
+"to": "Chiroxiphia bokermanni"
+},
+"Antilophia galeata": {
+"kind": "rename",
+"to": "Chiroxiphia galeata"
+},
+"Anurolimnas fasciatus": {
+"kind": "rename",
+"to": "Rufirallus fasciatus"
+},
+"Anurolimnas viridis": {
+"kind": "rename",
+"to": "Rufirallus viridis"
+},
+"Anurophasis monorthonyx": {
+"kind": "rename",
+"to": "Synoicus monorthonyx"
+},
+"Aola scitula": {
+"kind": "rename",
+"to": "Songga scitula"
+},
+"Aonyx cinereus": {
+"kind": "rename",
+"to": "Lutra cinerea"
+},
+"Apalis flavocincta": {
+"kind": "rename",
+"to": "Apalis flavida"
+},
+"Aparasphenodon brunoi": {
+"kind": "rename",
+"to": "Nyctimantis brunoi"
+},
+"Aphantochroa cirrochloris": {
+"kind": "rename",
+"to": "Eupetomena cirrochloris"
+},
+"Apithes mcneilli": {
+"kind": "rename",
+"to": "Hapithus saltator"
+},
+"Aptenorallus calayanensis": {
+"kind": "rename",
+"to": "Gallirallus calayanensis"
+},
+"Apteryx haastii": {
+"kind": "rename",
+"to": "Apteryx maxima"
+},
+"Apus cooki": {
+"kind": "rename",
+"to": "Apus pacificus"
+},
+"Apus leuconyx": {
+"kind": "rename",
+"to": "Apus pacificus"
+},
+"Apus melba": {
+"kind": "rename",
+"to": "Tachymarptis melba"
+},
+"Apus nipalensis": {
+"kind": "rename",
+"to": "Apus affinis"
+},
+"Apus salimalii": {
+"kind": "rename",
+"to": "Apus pacificus"
+},
+"Aquarana catesbeiana": {
+"kind": "rename",
+"to": "Lithobates catesbeianus"
+},
+"Aquarana clamitans": {
+"kind": "rename",
+"to": "Lithobates clamitans"
+},
+"Aquarana grylio": {
+"kind": "rename",
+"to": "Lithobates grylio"
+},
+"Aquarana septentrionalis": {
+"kind": "rename",
+"to": "Lithobates septentrionalis"
+},
+"Arborophila diversa": {
+"kind": "rename",
+"to": "Arborophila cambodiana"
+},
+"Argenteohyla siemersi": {
+"kind": "rename",
+"to": "Nyctimantis siemersi"
+},
+"Arizelocichla kakamegae": {
+"kind": "rename",
+"to": "Arizelocichla masukuensis"
+},
+"Arizelocichla olivaceiceps": {
+"kind": "rename",
+"to": "Arizelocichla striifacies"
+},
+"Arremon polionotus": {
+"kind": "rename",
+"to": "Arremon flavirostris"
+},
+"Asthenes sclateri": {
+"kind": "rename",
+"to": "Asthenes wyatti"
+},
+"Atlapetes meridae": {
+"kind": "rename",
+"to": "Atlapetes albofrenatus"
+},
+"Atthis ellioti": {
+"kind": "rename",
+"to": "Selasphorus ellioti"
+},
+"Atthis heloisa": {
+"kind": "rename",
+"to": "Selasphorus heloisa"
+},
+"Aulacorhynchus atrogularis": {
+"kind": "rename",
+"to": "Aulacorhynchus albivitta"
+},
+"Aulacorhynchus caeruleogularis": {
+"kind": "rename",
+"to": "Aulacorhynchus prasinus"
+},
+"Aulacorhynchus wagleri": {
+"kind": "rename",
+"to": "Aulacorhynchus prasinus"
+},
+"Auletris crepitans": {
+"kind": "rename",
+"to": "Boana crepitans"
+},
+"Auletris jacksoniensis": {
+"kind": "rename",
+"to": "Ranoidea aurea"
+},
+"Automolus cervicalis": {
+"kind": "rename",
+"to": "Automolus infuscatus"
+},
+"Aviceda subristata": {
+"kind": "rename",
+"to": "Aviceda subcristata"
+},
+"Ayesha operculissima": {
+"kind": "rename",
+"to": "Ayesha serva"
+},
+"Ayesha spathulata": {
+"kind": "rename",
+"to": "Ayesha serva"
+},
+"Babina adenopleura": {
+"kind": "rename",
+"to": "Nidirana adenopleura"
+},
+"Barbitistes alpinus": {
+"kind": "rename",
+"to": "Barbitistes obtusus"
+},
+"Barbitistes cucullatus": {
+"kind": "rename",
+"to": "Pycnogaster cucullata"
+},
+"Basileuterus lachrymosus": {
+"kind": "rename",
+"to": "Euthlypis lachrymosa"
+},
+"Bathilda ruficauda": {
+"kind": "rename",
+"to": "Emblema ruficauda"
+},
+"Bathyscaphes cucullatus": {
+"kind": "rename",
+"to": "Pycnogaster cucullata"
+},
+"Bertoniella agraeciodes": {
+"kind": "rename",
+"to": "Agraecia agraecioides"
+},
+"Bertoniella agraecioides": {
+"kind": "rename",
+"to": "Agraecia agraecioides"
+},
+"Bicolorana kuntzeni": {
+"kind": "rename",
+"to": "Bicolorana kraussi"
+},
+"Bicolorana roeselii": {
+"kind": "rename",
+"to": "Roeseliana roeselii"
+},
+"Bijurana nicobariensis": {
+"kind": "rename",
+"to": "Hylarana nicobariensis"
+},
+"Bison bison": {
+"kind": "rename",
+"to": "Bos bison"
+},
+"Bison bonasus": {
+"kind": "rename",
+"to": "Bos bonasus"
+},
+"Boana andina": {
+"kind": "rename",
+"to": "Boana riojana"
+},
+"Bobilla nigrovus": {
+"kind": "rename",
+"to": "Bobilla nigrova"
+},
+"Boreorana sylvatica": {
+"kind": "rename",
+"to": "Lithobates sylvaticus"
+},
+"Bos frontalis": {
+"kind": "rename",
+"to": "Stenella frontalis"
+},
+"Boulenophrys omeimontis": {
+"kind": "rename",
+"to": "Zhangixalus omeimontis"
+},
+"Brachycope anomala": {
+"kind": "rename",
+"to": "Euplectes anomalus"
+},
+"Brachypodius atriceps": {
+"kind": "rename",
+"to": "Microtarsus melanocephalos"
+},
+"Brachypodius eutilotus": {
+"kind": "rename",
+"to": "Microtarsus eutilotus"
+},
+"Brachypodius fuscoflavescens": {
+"kind": "rename",
+"to": "Microtarsus fuscoflavescens"
+},
+"Brachypodius melanocephalos": {
+"kind": "rename",
+"to": "Microtarsus melanocephalos"
+},
+"Brachypodius melanoleucos": {
+"kind": "rename",
+"to": "Microtarsus melanoleucos"
+},
+"Brachypodius priocephalus": {
+"kind": "rename",
+"to": "Microtarsus priocephalus"
+},
+"Brachypodius urostictus": {
+"kind": "rename",
+"to": "Microtarsus urostictus"
+},
+"Bubo blakistoni": {
+"kind": "rename",
+"to": "Ketupa blakistoni"
+},
+"Bubo coromandus": {
+"kind": "rename",
+"to": "Ketupa coromanda"
+},
+"Bubo lacteus": {
+"kind": "rename",
+"to": "Ketupa lactea"
+},
+"Bubo leucostictus": {
+"kind": "rename",
+"to": "Ketupa leucosticta"
+},
+"Bubo nipalensis": {
+"kind": "rename",
+"to": "Ketupa nipalensis"
+},
+"Bubo philippensis": {
+"kind": "rename",
+"to": "Ketupa philippensis"
+},
+"Bubo poensis": {
+"kind": "rename",
+"to": "Ketupa poensis"
+},
+"Bubo shelleyi": {
+"kind": "rename",
+"to": "Ketupa shelleyi"
+},
+"Bubo sumatranus": {
+"kind": "rename",
+"to": "Ketupa sumatrana"
+},
+"Bubo vosseleri": {
+"kind": "rename",
+"to": "Ketupa poensis"
+},
+"Bubulcus coromandus": {
+"kind": "rename",
+"to": "Ardea coromanda"
+},
+"Bubulcus ibis": {
+"kind": "rename",
+"to": "Ardea ibis"
+},
+"Buceros vigil": {
+"kind": "rename",
+"to": "Rhinoplax vigil"
+},
+"Bufo calamita": {
+"kind": "rename",
+"to": "Epidalea calamita"
+},
+"Bufo japonicus": {
+"kind": "rename",
+"to": "Bufo formosus"
+},
+"Bufo viridis": {
+"kind": "rename",
+"to": "Bufotes viridis"
+},
+"Bugeranus carunculatus": {
+"kind": "rename",
+"to": "Grus carunculata"
+},
+"Bunopithecus hoolock": {
+"kind": "rename",
+"to": "Hoolock hoolock"
+},
+"Buphagus erythrorhynchus": {
+"kind": "rename",
+"to": "Buphagus erythroryncha"
+},
+"Buphagus erythrorynchus": {
+"kind": "rename",
+"to": "Buphagus erythroryncha"
+},
+"Burhinus bistriatus": {
+"kind": "rename",
+"to": "Hesperoburhinus bistriatus"
+},
+"Burhinus superciliaris": {
+"kind": "rename",
+"to": "Hesperoburhinus superciliaris"
+},
+"Buteo bannermani": {
+"kind": "rename",
+"to": "Buteo buteo"
+},
+"Cacicus leucoramphus": {
+"kind": "rename",
+"to": "Cacicus chrysonotus"
+},
+"Cacicus microrhynchus": {
+"kind": "rename",
+"to": "Cacicus uropygialis"
+},
+"Cacomantis leucolophus": {
+"kind": "rename",
+"to": "Caliechthrus leucolophus"
+},
+"Cacomantis pallidus": {
+"kind": "rename",
+"to": "Heteroscenes pallidus"
+},
+"Calamita fasciatus": {
+"kind": "rename",
+"to": "Boana albopunctata"
+},
+"Calamornis heudei": {
+"kind": "rename",
+"to": "Paradoxornis heudei"
+},
+"Calendulauda alopex": {
+"kind": "rename",
+"to": "Calendulauda africanoides"
+},
+"Calendulauda barlowi": {
+"kind": "rename",
+"to": "Calendulauda erythrochlamys"
+},
+"Callicebus donacophilus": {
+"kind": "rename",
+"to": "Plecturocebus donacophilus"
+},
+"Callicebus moloch": {
+"kind": "rename",
+"to": "Plecturocebus moloch"
+},
+"Calliphlox mitchellii": {
+"kind": "rename",
+"to": "Philodice mitchellii"
+},
+"Callispiza preciosa": {
+"kind": "rename",
+"to": "Stilpnia preciosa"
+},
+"Callispiza vitriolina": {
+"kind": "rename",
+"to": "Stilpnia vitriolina"
+},
+"Calliste cabanisi": {
+"kind": "rename",
+"to": "Poecilostreptus cabanisi"
+},
+"Callithrix pygmaea": {
+"kind": "rename",
+"to": "Cebuella pygmaea"
+},
+"Callulops pullifer": {
+"kind": "rename",
+"to": "Asterophrys pullifer"
+},
+"Calocitta colliei": {
+"kind": "rename",
+"to": "Cyanocorax colliei"
+},
+"Calocitta formosa": {
+"kind": "rename",
+"to": "Cyanocorax formosus"
+},
+"Calospiza palmeri": {
+"kind": "rename",
+"to": "Poecilostreptus palmeri"
+},
+"Calyptorhynchus baudinii": {
+"kind": "rename",
+"to": "Zanda baudinii"
+},
+"Calyptorhynchus funereus": {
+"kind": "rename",
+"to": "Zanda funerea"
+},
+"Calyptorhynchus latirostris": {
+"kind": "rename",
+"to": "Zanda latirostris"
+},
+"Camaroptera brevicaudata": {
+"kind": "rename",
+"to": "Camaroptera brachyura"
+},
+"Campethera cailliautii": {
+"kind": "rename",
+"to": "Campethera maculosa"
+},
+"Campethera nivosa": {
+"kind": "rename",
+"to": "Pardipicus nivosus"
+},
+"Campylopterus curvipennis": {
+"kind": "rename",
+"to": "Pampa curvipennis"
+},
+"Campylopterus obscurus": {
+"kind": "rename",
+"to": "Campylopterus largipennis"
+},
+"Campylopterus rufus": {
+"kind": "rename",
+"to": "Pampa rufa"
+},
+"Campylorhamphus cardosoi": {
+"kind": "rename",
+"to": "Campylorhamphus probatus"
+},
+"Campylorhamphus gyldenstolpei": {
+"kind": "rename",
+"to": "Campylorhamphus procurvoides"
+},
+"Canis anthus": {
+"kind": "rename",
+"to": "Canis lupaster"
+},
+"Canis mesomelas": {
+"kind": "rename",
+"to": "Lupulella mesomelas"
+},
+"Capcicada absimilis": {
+"kind": "rename",
+"to": "Capcicada decora"
+},
+"Caprimulgus binotatus": {
+"kind": "rename",
+"to": "Veles binotatus"
+},
+"Caprimulgus nigriscapularis": {
+"kind": "rename",
+"to": "Caprimulgus pectoralis"
+},
+"Caracara cheriway": {
+"kind": "rename",
+"to": "Caracara plancus"
+},
+"Carduelis cannabina": {
+"kind": "rename",
+"to": "Linaria cannabina"
+},
+"Carduelis cucullata": {
+"kind": "rename",
+"to": "Spinus cucullatus"
+},
+"Carduelis flammea": {
+"kind": "lump",
+"to": "Acanthis flammea"
+},
+"Carduelis flavirostris": {
+"kind": "rename",
+"to": "Linaria flavirostris"
+},
+"Carduelis pinus": {
+"kind": "rename",
+"to": "Spinus pinus"
+},
+"Carduelis spinus": {
+"kind": "rename",
+"to": "Spinus spinus"
+},
+"Caryothraustes brasiliensis": {
+"kind": "rename",
+"to": "Caryothraustes canadensis"
+},
+"Cataponera turdoides": {
+"kind": "rename",
+"to": "Turdus turdoides"
+},
+"Catharus swainsoni": {
+"kind": "rename",
+"to": "Catharus ustulatus"
+},
+"Cebus apella": {
+"kind": "rename",
+"to": "Sapajus apella"
+},
+"Cebus nigritus": {
+"kind": "rename",
+"to": "Sapajus nigritus"
+},
+"Cecropis striolata": {
+"kind": "rename",
+"to": "Cecropis daurica"
+},
+"Celeus grammicus": {
+"kind": "rename",
+"to": "Celeus undatus"
+},
+"Centrolene antioquiense": {
+"kind": "rename",
+"to": "Centrolene antioquiensis"
+},
+"Centrolene balionotum": {
+"kind": "rename",
+"to": "Nymphargus balionotus"
+},
+"Centrolenella balionota": {
+"kind": "rename",
+"to": "Nymphargus balionotus"
+},
+"Centropus spilopterus": {
+"kind": "rename",
+"to": "Centropus phasianinus"
+},
+"Centrotelma cryptomelan": {
+"kind": "rename",
+"to": "Boana geographica"
+},
+"Centrotelma geographica": {
+"kind": "rename",
+"to": "Boana geographica"
+},
+"Cephaloxys quadrimacula": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Cercopithecus albogularis": {
+"kind": "rename",
+"to": "Cercopithecus mitis"
+},
+"Cercotrichas barbata": {
+"kind": "rename",
+"to": "Tychaedon barbata"
+},
+"Cercotrichas coryphoeus": {
+"kind": "rename",
+"to": "Tychaedon coryphoeus"
+},
+"Cercotrichas leucosticta": {
+"kind": "rename",
+"to": "Tychaedon leucosticta"
+},
+"Cercotrichas quadrivirgata": {
+"kind": "rename",
+"to": "Tychaedon quadrivirgata"
+},
+"Cercotrichas signata": {
+"kind": "rename",
+"to": "Tychaedon signata"
+},
+"Cerioides similis": {
+"kind": "rename",
+"to": "Monoceromyia similis"
+},
+"Certhilauda benguelensis": {
+"kind": "rename",
+"to": "Certhilauda subcoronata"
+},
+"Certhilauda brevirostris": {
+"kind": "rename",
+"to": "Certhilauda curvirostris"
+},
+"Cettia acanthizoides": {
+"kind": "rename",
+"to": "Horornis acanthizoides"
+},
+"Chaetornis striata": {
+"kind": "rename",
+"to": "Schoenicola striatus"
+},
+"Chalcorana chalconota": {
+"kind": "rename",
+"to": "Hylarana chalconota"
+},
+"Chalcorana labialis": {
+"kind": "rename",
+"to": "Hylarana labialis"
+},
+"Charadrius alexandrinus": {
+"kind": "rename",
+"to": "Anarhynchus alexandrinus"
+},
+"Charadrius alticola": {
+"kind": "rename",
+"to": "Anarhynchus alticola"
+},
+"Charadrius asiaticus": {
+"kind": "rename",
+"to": "Anarhynchus asiaticus"
+},
+"Charadrius bicinctus": {
+"kind": "rename",
+"to": "Anarhynchus bicinctus"
+},
+"Charadrius collaris": {
+"kind": "rename",
+"to": "Anarhynchus collaris"
+},
+"Charadrius cucullatus": {
+"kind": "rename",
+"to": "Thinornis cucullatus"
+},
+"Charadrius dealbatus": {
+"kind": "rename",
+"to": "Anarhynchus dealbatus"
+},
+"Charadrius dubius": {
+"kind": "rename",
+"to": "Thinornis dubius"
+},
+"Charadrius falklandicus": {
+"kind": "rename",
+"to": "Anarhynchus falklandicus"
+},
+"Charadrius forbesi": {
+"kind": "rename",
+"to": "Thinornis forbesi"
+},
+"Charadrius javanicus": {
+"kind": "rename",
+"to": "Anarhynchus javanicus"
+},
+"Charadrius leschenaultii": {
+"kind": "rename",
+"to": "Anarhynchus leschenaultii"
+},
+"Charadrius marginatus": {
+"kind": "rename",
+"to": "Anarhynchus marginatus"
+},
+"Charadrius melanops": {
+"kind": "rename",
+"to": "Thinornis melanops"
+},
+"Charadrius modestus": {
+"kind": "rename",
+"to": "Zonibyx modestus"
+},
+"Charadrius mongolus": {
+"kind": "rename",
+"to": "Anarhynchus mongolus"
+},
+"Charadrius montanus": {
+"kind": "rename",
+"to": "Anarhynchus montanus"
+},
+"Charadrius morinellus": {
+"kind": "rename",
+"to": "Eudromias morinellus"
+},
+"Charadrius nivosus": {
+"kind": "rename",
+"to": "Anarhynchus nivosus"
+},
+"Charadrius novaeseelandiae": {
+"kind": "rename",
+"to": "Thinornis novaeseelandiae"
+},
+"Charadrius obscurus": {
+"kind": "rename",
+"to": "Anarhynchus obscurus"
+},
+"Charadrius pallidus": {
+"kind": "rename",
+"to": "Anarhynchus pallidus"
+},
+"Charadrius pecuarius": {
+"kind": "rename",
+"to": "Anarhynchus pecuarius"
+},
+"Charadrius peronii": {
+"kind": "rename",
+"to": "Anarhynchus peronii"
+},
+"Charadrius placidus": {
+"kind": "rename",
+"to": "Thinornis placidus"
+},
+"Charadrius ruficapillus": {
+"kind": "rename",
+"to": "Anarhynchus ruficapillus"
+},
+"Charadrius sanctaehelenae": {
+"kind": "rename",
+"to": "Anarhynchus sanctaehelenae"
+},
+"Charadrius thoracicus": {
+"kind": "rename",
+"to": "Anarhynchus thoracicus"
+},
+"Charadrius tricollaris": {
+"kind": "rename",
+"to": "Thinornis tricollaris"
+},
+"Charadrius veredus": {
+"kind": "rename",
+"to": "Anarhynchus veredus"
+},
+"Charadrius wilsonia": {
+"kind": "rename",
+"to": "Anarhynchus wilsonia"
+},
+"Charmosyna aureicincta": {
+"kind": "rename",
+"to": "Vini amabilis"
+},
+"Charmosyna diadema": {
+"kind": "rename",
+"to": "Vini diadema"
+},
+"Charmosyna margarethae": {
+"kind": "rename",
+"to": "Vini margarethae"
+},
+"Charmosyna meeki": {
+"kind": "rename",
+"to": "Vini meeki"
+},
+"Charmosyna palmarum": {
+"kind": "rename",
+"to": "Vini palmarum"
+},
+"Charmosyna placentis": {
+"kind": "rename",
+"to": "Hypocharmosyna placentis"
+},
+"Charmosyna pulchella": {
+"kind": "rename",
+"to": "Charmosynopsis pulchella"
+},
+"Charmosyna rubrigularis": {
+"kind": "rename",
+"to": "Vini rubrigularis"
+},
+"Charmosynoides margarethae": {
+"kind": "rename",
+"to": "Vini margarethae"
+},
+"Chelidoptera kraussi": {
+"kind": "rename",
+"to": "Bicolorana kraussi"
+},
+"Chelidorhynx hypoxantha": {
+"kind": "rename",
+"to": "Chelidorhynx hypoxanthus"
+},
+"Chen caerulescens": {
+"kind": "rename",
+"to": "Anser caerulescens"
+},
+"Chen canagica": {
+"kind": "rename",
+"to": "Anser canagicus"
+},
+"Chen rossii": {
+"kind": "rename",
+"to": "Anser rossii"
+},
+"Chirodryas raniformis": {
+"kind": "rename",
+"to": "Ranoidea raniformis"
+},
+"Chiromantis trilaksonoi": {
+"kind": "rename",
+"to": "Chirixalus trilaksonoi"
+},
+"Chiromantis vittiger": {
+"kind": "rename",
+"to": "Feihyla vittiger"
+},
+"Chiroxiphia napensis": {
+"kind": "rename",
+"to": "Chiroxiphia pareola"
+},
+"Chiroxiphia regina": {
+"kind": "rename",
+"to": "Chiroxiphia pareola"
+},
+"Chleuasicus atrosuperciliaris": {
+"kind": "rename",
+"to": "Suthora atrosuperciliaris"
+},
+"Chloris kittlitzi": {
+"kind": "rename",
+"to": "Chloris sinica"
+},
+"Chlorocharis emiliae": {
+"kind": "rename",
+"to": "Zosterops emiliae"
+},
+"Chloropicoides rafflesii": {
+"kind": "rename",
+"to": "Gecinulus rafflesii"
+},
+"Chloropicus fuscescens": {
+"kind": "rename",
+"to": "Dendropicos fuscescens"
+},
+"Chloropicus goertae": {
+"kind": "rename",
+"to": "Dendropicos goertae"
+},
+"Chloropicus griseocephalus": {
+"kind": "rename",
+"to": "Dendropicos griseocephalus"
+},
+"Chloropicus spodocephalus": {
+"kind": "rename",
+"to": "Dendropicos spodocephalus"
+},
+"Chloropsis lazulina": {
+"kind": "rename",
+"to": "Chloropsis hardwickii"
+},
+"Chlorostilbon canivetii": {
+"kind": "rename",
+"to": "Cynanthus canivetii"
+},
+"Chlorostilbon maugaeus": {
+"kind": "rename",
+"to": "Riccordia maugaeus"
+},
+"Chlorostilbon ricordii": {
+"kind": "rename",
+"to": "Riccordia ricordii"
+},
+"Cholornis paradoxus": {
+"kind": "rename",
+"to": "Paradoxornis paradoxus"
+},
+"Cholornis unicolor": {
+"kind": "rename",
+"to": "Paradoxornis unicolor"
+},
+"Chorthippus bornhalmi": {
+"kind": "rename",
+"to": "Chorthippus maritimus"
+},
+"Chorthippus montanus": {
+"kind": "rename",
+"to": "Pseudochorthippus montanus"
+},
+"Chorthippus parallelus": {
+"kind": "rename",
+"to": "Pseudochorthippus parallelus"
+},
+"Chroicocephalus saundersi": {
+"kind": "rename",
+"to": "Saundersilarus saundersi"
+},
+"Chrysochraon bey-bienkoi": {
+"kind": "rename",
+"to": "Chrysochraon beybienkoi"
+},
+"Chrysococcyx basalis": {
+"kind": "rename",
+"to": "Chalcites basalis"
+},
+"Chrysococcyx lucidus": {
+"kind": "rename",
+"to": "Chalcites lucidus"
+},
+"Chrysococcyx megarhynchus": {
+"kind": "rename",
+"to": "Chalcites megarhynchus"
+},
+"Chrysococcyx meyeri": {
+"kind": "rename",
+"to": "Chalcites meyerii"
+},
+"Chrysococcyx minutillus": {
+"kind": "rename",
+"to": "Chalcites minutillus"
+},
+"Chrysococcyx osculans": {
+"kind": "rename",
+"to": "Chalcites osculans"
+},
+"Chrysococcyx ruficollis": {
+"kind": "rename",
+"to": "Chalcites ruficollis"
+},
+"Chrysuronia rondoniae": {
+"kind": "rename",
+"to": "Chrysuronia versicolor"
+},
+"Cicada calliope": {
+"kind": "rename",
+"to": "Cicadettana calliope"
+},
+"Cicada caucasica": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Cicada clara": {
+"kind": "rename",
+"to": "Yezoterpnosia vacua"
+},
+"Cicada dealbata": {
+"kind": "rename",
+"to": "Megatibicen dealbatus"
+},
+"Cicada drewseni": {
+"kind": "rename",
+"to": "Acanthoventris drewseni"
+},
+"Cicada elopurina": {
+"kind": "rename",
+"to": "Ayesha serva"
+},
+"Cicada fusconervosa": {
+"kind": "rename",
+"to": "Afromelampsalta leucoptera"
+},
+"Cicada fuscoplaga": {
+"kind": "rename",
+"to": "Vagitanus terminalis"
+},
+"Cicada imbecillis": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Cicada leucoptera": {
+"kind": "rename",
+"to": "Afromelampsalta leucoptera"
+},
+"Cicada minor": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Cicada nigricosta": {
+"kind": "rename",
+"to": "Yezoterpnosia nigricosta"
+},
+"Cicada nigrosignata": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Cicada quaerula": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Cicada quercula": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Cicada querula": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Cicada repanda": {
+"kind": "rename",
+"to": "Eopycna repanda"
+},
+"Cicada rependa": {
+"kind": "rename",
+"to": "Eopycna repanda"
+},
+"Cicada sareptana": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Cicada semiclara": {
+"kind": "rename",
+"to": "Dyticopycna semiclara"
+},
+"Cicada steveni": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Cicada terminalis": {
+"kind": "rename",
+"to": "Vagitanus terminalis"
+},
+"Cicada tibialis": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Cicada vacua": {
+"kind": "rename",
+"to": "Yezoterpnosia vacua"
+},
+"Cicadatra guerula": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Cicadatra quadrimacula": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Cicadatra quadrimaculata": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Cicadatra querula": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Cicadatra steveni": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Cicadetta acuta": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Cicadetta caucasica": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Cicadetta chaharensis": {
+"kind": "rename",
+"to": "Tettigetta chaharensis"
+},
+"Cicadetta cissylvanica": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Cicadetta fusconervosa": {
+"kind": "rename",
+"to": "Afromelampsalta leucoptera"
+},
+"Cicadetta leucoptera": {
+"kind": "rename",
+"to": "Afromelampsalta leucoptera"
+},
+"Cicadetta sareptana": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Cicadetta tibialis": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Cicadivetta tibialis": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Ciccaba albitarsis": {
+"kind": "rename",
+"to": "Strix albitarsis"
+},
+"Ciccaba huhula": {
+"kind": "rename",
+"to": "Strix huhula"
+},
+"Ciccaba nigrolineata": {
+"kind": "rename",
+"to": "Strix nigrolineata"
+},
+"Ciccaba virgata": {
+"kind": "rename",
+"to": "Strix virgata"
+},
+"Cicinnurus magnificus": {
+"kind": "rename",
+"to": "Diphyllodes magnificus"
+},
+"Cicinnurus respublica": {
+"kind": "rename",
+"to": "Diphyllodes respublica"
+},
+"Cinclodes espinhacensis": {
+"kind": "rename",
+"to": "Cinclodes pabsti"
+},
+"Cinnyris hofmanni": {
+"kind": "rename",
+"to": "Cinnyris shelleyi"
+},
+"Cinnyris whytei": {
+"kind": "rename",
+"to": "Cinnyris stuhlmanni"
+},
+"Circus melanoleucus": {
+"kind": "rename",
+"to": "Circus melanoleucos"
+},
+"Cisticola emini": {
+"kind": "rename",
+"to": "Cisticola aberrans"
+},
+"Clelia rustica": {
+"kind": "rename",
+"to": "Paraphimophis rusticus"
+},
+"Clibanornis obscurus": {
+"kind": "rename",
+"to": "Clibanornis rubiginosus"
+},
+"Clibanornis watkinsorum": {
+"kind": "rename",
+"to": "Clibanornis rubiginosus"
+},
+"Clytoceyx rex": {
+"kind": "rename",
+"to": "Dacelo rex"
+},
+"Clytolaema rubricauda": {
+"kind": "rename",
+"to": "Heliodoxa rubricauda"
+},
+"Coccothraustes abeillei": {
+"kind": "rename",
+"to": "Hesperiphona abeillei"
+},
+"Coccothraustes vespertinus": {
+"kind": "rename",
+"to": "Hesperiphona vespertina"
+},
+"Cochranella balionota": {
+"kind": "rename",
+"to": "Nymphargus balionotus"
+},
+"Colaptes aeruginosus": {
+"kind": "rename",
+"to": "Colaptes rubiginosus"
+},
+"Colluricincla affinis": {
+"kind": "rename",
+"to": "Colluricincla megarhyncha"
+},
+"Colluricincla discolor": {
+"kind": "rename",
+"to": "Colluricincla megarhyncha"
+},
+"Colluricincla fortis": {
+"kind": "rename",
+"to": "Colluricincla megarhyncha"
+},
+"Colluricincla obscura": {
+"kind": "rename",
+"to": "Colluricincla megarhyncha"
+},
+"Colluricincla rufogaster": {
+"kind": "rename",
+"to": "Colluricincla megarhyncha"
+},
+"Colluricincla tappenbecki": {
+"kind": "rename",
+"to": "Colluricincla megarhyncha"
+},
+"Colostethus brachistriatus": {
+"kind": "rename",
+"to": "Leucostethus brachistriatus"
+},
+"Colostethus fraterdanieli": {
+"kind": "rename",
+"to": "Leucostethus fraterdanieli"
+},
+"Colostethus jacobuspetersi": {
+"kind": "rename",
+"to": "Hyloxalus jacobuspetersi"
+},
+"Columba larvata": {
+"kind": "rename",
+"to": "Aplopelia larvata"
+},
+"Columba rubescens": {
+"kind": "rename",
+"to": "Pampusana rubescens"
+},
+"Columba xanthonura": {
+"kind": "rename",
+"to": "Pampusana xanthonura"
+},
+"Conocephalus discolor": {
+"kind": "rename",
+"to": "Conocephalus fuscus"
+},
+"Conocephalus vicinus": {
+"kind": "rename",
+"to": "Conocephalus fasciatus"
+},
+"Conoderus lividus": {
+"kind": "rename",
+"to": "Monocrepidius lividus"
+},
+"Conostoma aemodium": {
+"kind": "rename",
+"to": "Paradoxornis aemodius"
+},
+"Coracina caesia": {
+"kind": "rename",
+"to": "Ceblepyris caesius"
+},
+"Coracina cinerea": {
+"kind": "rename",
+"to": "Ceblepyris cinereus"
+},
+"Coracina pectoralis": {
+"kind": "rename",
+"to": "Ceblepyris pectoralis"
+},
+"Cordulegaster maculata": {
+"kind": "rename",
+"to": "Zoraena maculata"
+},
+"Corvinella melanoleuca": {
+"kind": "rename",
+"to": "Urolestes melanoleucus"
+},
+"Corvus culminatus": {
+"kind": "rename",
+"to": "Corvus macrorhynchos"
+},
+"Corvus dauuricus": {
+"kind": "rename",
+"to": "Coloeus dauuricus"
+},
+"Corvus levaillantii": {
+"kind": "rename",
+"to": "Corvus macrorhynchos"
+},
+"Corvus monedula": {
+"kind": "rename",
+"to": "Coloeus monedula"
+},
+"Corythaixoides concolor": {
+"kind": "rename",
+"to": "Crinifer concolor"
+},
+"Corythaixoides leucogaster": {
+"kind": "rename",
+"to": "Crinifer leucogaster"
+},
+"Corythaixoides personatus": {
+"kind": "rename",
+"to": "Crinifer personatus"
+},
+"Cosmopsaltria operculissima": {
+"kind": "rename",
+"to": "Ayesha serva"
+},
+"Cosmopsaltria operculissimam": {
+"kind": "rename",
+"to": "Ayesha serva"
+},
+"Cosmopsaltria serva": {
+"kind": "rename",
+"to": "Ayesha serva"
+},
+"Cosmopsaltria spathulata": {
+"kind": "rename",
+"to": "Ayesha serva"
+},
+"Cosmopsaltria vomerigera": {
+"kind": "rename",
+"to": "Ayesha serva"
+},
+"Cossypha anomala": {
+"kind": "rename",
+"to": "Dessonornis anomalus"
+},
+"Cossypha ansorgei": {
+"kind": "rename",
+"to": "Xenocopsychus ansorgei"
+},
+"Cossypha archeri": {
+"kind": "rename",
+"to": "Dessonornis archeri"
+},
+"Cossypha caffra": {
+"kind": "rename",
+"to": "Dessonornis caffer"
+},
+"Cossypha humeralis": {
+"kind": "rename",
+"to": "Dessonornis humeralis"
+},
+"Cossypha isabellae": {
+"kind": "rename",
+"to": "Cossyphicula isabellae"
+},
+"Cossypha polioptera": {
+"kind": "rename",
+"to": "Sheppardia polioptera"
+},
+"Cracticus quoyi": {
+"kind": "rename",
+"to": "Melloria quoyi"
+},
+"Cranioleuca gutturata": {
+"kind": "rename",
+"to": "Thripophaga gutturata"
+},
+"Cranioleuca sulphurifera": {
+"kind": "rename",
+"to": "Limnoctites sulphuriferus"
+},
+"Crateroscelis murina": {
+"kind": "rename",
+"to": "Origma murina"
+},
+"Crateroscelis robusta": {
+"kind": "rename",
+"to": "Origma robusta"
+},
+"Crithagra alario": {
+"kind": "rename",
+"to": "Serinus alario"
+},
+"Cryptogenius inflatus": {
+"kind": "rename",
+"to": "Dichtha inflata"
+},
+"Crypturellus zabele": {
+"kind": "rename",
+"to": "Crypturellus noctivagus"
+},
+"Ctenomys yolandae": {
+"kind": "rename",
+"to": "Ctenomys bergi"
+},
+"Curruca althaea": {
+"kind": "rename",
+"to": "Curruca curruca"
+},
+"Curruca minula": {
+"kind": "rename",
+"to": "Curruca curruca"
+},
+"Cyanocorax caeruleus": {
+"kind": "rename",
+"to": "Cyanocorax coeruleus"
+},
+"Cyanocorax hafferi": {
+"kind": "rename",
+"to": "Cyanocorax heilprini"
+},
+"Cyanocorax luxuosus": {
+"kind": "rename",
+"to": "Cyanocorax yncas"
+},
+"Cyanoderma ambiguum": {
+"kind": "rename",
+"to": "Cyanoderma rufifrons"
+},
+"Cyanolimnas cerverai": {
+"kind": "rename",
+"to": "Mustelirallus cerverai"
+},
+"Cyanomyia sordida": {
+"kind": "rename",
+"to": "Phaeoptila sordida"
+},
+"Cyanophaia bicolor": {
+"kind": "rename",
+"to": "Riccordia bicolor"
+},
+"Cyanophonia cyanocephala": {
+"kind": "rename",
+"to": "Chlorophonia cyanocephala"
+},
+"Cyclopsitta gulielmitertii": {
+"kind": "rename",
+"to": "Nannopsittacus gulielmitertii"
+},
+"Cyclopsitta melanogenia": {
+"kind": "rename",
+"to": "Nannopsittacus melanogenia"
+},
+"Cynanthus sordidus": {
+"kind": "rename",
+"to": "Phaeoptila sordida"
+},
+"Cyornis concretus": {
+"kind": "rename",
+"to": "Leucoptilon concretum"
+},
+"Cyornis djampeanus": {
+"kind": "rename",
+"to": "Cyornis omissus"
+},
+"Cyornis hoevelli": {
+"kind": "rename",
+"to": "Eumyias hoevelli"
+},
+"Cyornis hyacinthinus": {
+"kind": "rename",
+"to": "Eumyias hyacinthinus"
+},
+"Cyornis oscillans": {
+"kind": "rename",
+"to": "Eumyias oscillans"
+},
+"Cyornis sanfordi": {
+"kind": "rename",
+"to": "Eumyias sanfordi"
+},
+"Cyornis stresemanni": {
+"kind": "rename",
+"to": "Eumyias stresemanni"
+},
+"Cyphonia claviger": {
+"kind": "rename",
+"to": "Cyphonia clavigera"
+},
+"Cyphorhinus griseolateralis": {
+"kind": "rename",
+"to": "Cyphorhinus arada"
+},
+"Cyphorhinus interpositus": {
+"kind": "rename",
+"to": "Cyphorhinus arada"
+},
+"Cyphorhinus modulator": {
+"kind": "rename",
+"to": "Cyphorhinus arada"
+},
+"Cyphorhinus transfluvialis": {
+"kind": "rename",
+"to": "Cyphorhinus arada"
+},
+"Cyphos macrodactylus": {
+"kind": "rename",
+"to": "Bucco macrodactylus"
+},
+"Dasypterus ega": {
+"kind": "rename",
+"to": "Lasiurus ega"
+},
+"Decticus grisea": {
+"kind": "rename",
+"to": "Platycleis grisea"
+},
+"Deltarhynchus flammulatus": {
+"kind": "rename",
+"to": "Ramphotrigon flammulatum"
+},
+"Dendrexetastes devillei": {
+"kind": "rename",
+"to": "Dendrexetastes rufigula"
+},
+"Dendrexetastes paraensis": {
+"kind": "rename",
+"to": "Dendrexetastes rufigula"
+},
+"Dendrocincla atrirostris": {
+"kind": "rename",
+"to": "Dendrocincla fuliginosa"
+},
+"Dendrocincla taunayi": {
+"kind": "rename",
+"to": "Dendrocincla turdina"
+},
+"Dendrocolaptes concolor": {
+"kind": "rename",
+"to": "Dendrocolaptes certhia"
+},
+"Dendrocolaptes juruanus": {
+"kind": "rename",
+"to": "Dendrocolaptes certhia"
+},
+"Dendrocolaptes medius": {
+"kind": "rename",
+"to": "Dendrocolaptes certhia"
+},
+"Dendrocolaptes radiolatus": {
+"kind": "rename",
+"to": "Dendrocolaptes certhia"
+},
+"Dendrocolaptes retentus": {
+"kind": "rename",
+"to": "Dendrocolaptes certhia"
+},
+"Dendrocolaptes ridgwayi": {
+"kind": "rename",
+"to": "Dendrocolaptes certhia"
+},
+"Dendrocolaptes transfasciatus": {
+"kind": "rename",
+"to": "Dendrocolaptes picumnus"
+},
+"Dendrocopos cathpharius": {
+"kind": "rename",
+"to": "Dryobates cathpharius"
+},
+"Dendrocopos medius": {
+"kind": "rename",
+"to": "Dendrocoptes medius"
+},
+"Dendrocopos minor": {
+"kind": "rename",
+"to": "Dryobates minor"
+},
+"Dendroperdix sephaena": {
+"kind": "rename",
+"to": "Ortygornis sephaena"
+},
+"Dendropsophus jimi": {
+"kind": "rename",
+"to": "Dendropsophus cerradensis"
+},
+"Dendropsophus labialis": {
+"kind": "rename",
+"to": "Dendropsophus molitor"
+},
+"Dicaeum aeruginosum": {
+"kind": "rename",
+"to": "Pachyglossa agilis"
+},
+"Dicaeum agile": {
+"kind": "rename",
+"to": "Pachyglossa agilis"
+},
+"Dicaeum chrysorrheum": {
+"kind": "rename",
+"to": "Pachyglossa chrysorrhea"
+},
+"Dicaeum everetti": {
+"kind": "rename",
+"to": "Pachyglossa everetti"
+},
+"Dicaeum melanozanthum": {
+"kind": "rename",
+"to": "Pachyglossa melanozantha"
+},
+"Dicaeum proprium": {
+"kind": "rename",
+"to": "Pachyglossa propria"
+},
+"Dicaeum vincens": {
+"kind": "rename",
+"to": "Pachyglossa vincens"
+},
+"Diceroprocta grossa": {
+"kind": "rename",
+"to": "Megatibicen grossus"
+},
+"Dichopetala brevicauda": {
+"kind": "rename",
+"to": "Obolopteryx brevihastata"
+},
+"Dichopetala brevihasta": {
+"kind": "rename",
+"to": "Obolopteryx brevihastata"
+},
+"Dichopetala brevihastata": {
+"kind": "rename",
+"to": "Obolopteryx brevihastata"
+},
+"Dichopetala laevis": {
+"kind": "rename",
+"to": "Obolopteryx brevihastata"
+},
+"Dichopetala oreoeca": {
+"kind": "rename",
+"to": "Obolopteryx oreoeca"
+},
+"Dicotyles tajacu": {
+"kind": "rename",
+"to": "Pecari tajacu"
+},
+"Dicroglossus brevipalmatus": {
+"kind": "rename",
+"to": "Minervarya brevipalmata"
+},
+"Dicrurus atactus": {
+"kind": "rename",
+"to": "Dicrurus modestus"
+},
+"Dicrurus divaricatus": {
+"kind": "rename",
+"to": "Dicrurus adsimilis"
+},
+"Dicrurus occidentalis": {
+"kind": "rename",
+"to": "Dicrurus sharpei"
+},
+"Dinopium rafflesii": {
+"kind": "rename",
+"to": "Gecinulus rafflesii"
+},
+"Dinosalius sugiharai": {
+"kind": "rename",
+"to": "Leptodialepis sugiharai"
+},
+"Dives atroviolaceus": {
+"kind": "rename",
+"to": "Ptiloxena atroviolacea"
+},
+"Dixiphia pipra": {
+"kind": "rename",
+"to": "Pseudopipra pipra"
+},
+"Dolospingus fringilloides": {
+"kind": "rename",
+"to": "Sporophila fringilloides"
+},
+"Dorisia drewseni": {
+"kind": "rename",
+"to": "Acanthoventris drewseni"
+},
+"Dorisiana drawsani": {
+"kind": "rename",
+"to": "Acanthoventris drewseni"
+},
+"Dorisiana drawsene": {
+"kind": "rename",
+"to": "Acanthoventris drewseni"
+},
+"Dorisiana drewseni": {
+"kind": "rename",
+"to": "Acanthoventris drewseni"
+},
+"Drepanoptila holosericea": {
+"kind": "rename",
+"to": "Ptilinopus holosericeus"
+},
+"Dryobates affinis": {
+"kind": "rename",
+"to": "Veniliornis affinis"
+},
+"Dryobates albolarvatus": {
+"kind": "rename",
+"to": "Leuconotopicus albolarvatus"
+},
+"Dryobates arizonae": {
+"kind": "rename",
+"to": "Leuconotopicus arizonae"
+},
+"Dryobates borealis": {
+"kind": "rename",
+"to": "Leuconotopicus borealis"
+},
+"Dryobates callonotus": {
+"kind": "rename",
+"to": "Veniliornis callonotus"
+},
+"Dryobates cassini": {
+"kind": "rename",
+"to": "Veniliornis cassini"
+},
+"Dryobates chocoensis": {
+"kind": "rename",
+"to": "Veniliornis chocoensis"
+},
+"Dryobates dignus": {
+"kind": "rename",
+"to": "Veniliornis dignus"
+},
+"Dryobates frontalis": {
+"kind": "rename",
+"to": "Veniliornis frontalis"
+},
+"Dryobates fumigatus": {
+"kind": "rename",
+"to": "Leuconotopicus fumigatus"
+},
+"Dryobates kirkii": {
+"kind": "rename",
+"to": "Veniliornis kirkii"
+},
+"Dryobates lignarius": {
+"kind": "rename",
+"to": "Veniliornis lignarius"
+},
+"Dryobates maculifrons": {
+"kind": "rename",
+"to": "Veniliornis maculifrons"
+},
+"Dryobates mixtus": {
+"kind": "rename",
+"to": "Veniliornis mixtus"
+},
+"Dryobates nigriceps": {
+"kind": "rename",
+"to": "Veniliornis nigriceps"
+},
+"Dryobates passerinus": {
+"kind": "rename",
+"to": "Veniliornis passerinus"
+},
+"Dryobates sanguineus": {
+"kind": "rename",
+"to": "Veniliornis sanguineus"
+},
+"Dryobates spilogaster": {
+"kind": "rename",
+"to": "Veniliornis spilogaster"
+},
+"Dryobates stricklandi": {
+"kind": "rename",
+"to": "Leuconotopicus stricklandi"
+},
+"Dryobates villosus": {
+"kind": "rename",
+"to": "Leuconotopicus villosus"
+},
+"Dryopsophus aureus": {
+"kind": "rename",
+"to": "Ranoidea aurea"
+},
+"Dryopsophus cyclorhynchus": {
+"kind": "rename",
+"to": "Ranoidea cyclorhynchus"
+},
+"Dryopsophus moorei": {
+"kind": "rename",
+"to": "Ranoidea moorei"
+},
+"Dryopsophus pearsoniana": {
+"kind": "rename",
+"to": "Dryopsophus pearsonianus"
+},
+"Dryopsophus raniformis": {
+"kind": "rename",
+"to": "Ranoidea raniformis"
+},
+"Dryotriorchis spectabilis": {
+"kind": "rename",
+"to": "Circaetus spectabilis"
+},
+"Dundubia lelita": {
+"kind": "rename",
+"to": "Ayesha serva"
+},
+"Dundubia serva": {
+"kind": "rename",
+"to": "Ayesha serva"
+},
+"Dupetor flavicollis": {
+"kind": "rename",
+"to": "Botaurus flavicollis"
+},
+"Duttaphrynus bengalensis": {
+"kind": "rename",
+"to": "Duttaphrynus melanostictus"
+},
+"Eburia haldemani": {
+"kind": "rename",
+"to": "Coeleburia haldemani"
+},
+"Eburia quadrigeminata": {
+"kind": "rename",
+"to": "Coeleburia quadrigeminata"
+},
+"Edolisoma parvulum": {
+"kind": "rename",
+"to": "Coracina parvula"
+},
+"Egretta dimorpha": {
+"kind": "rename",
+"to": "Egretta garzetta"
+},
+"Egretta intermedia": {
+"kind": "rename",
+"to": "Ardea intermedia"
+},
+"Elachistocleis ovalis-complex": {
+"kind": "rename",
+"to": "Elachistocleis ovalis"
+},
+"Elaenia chilensis": {
+"kind": "rename",
+"to": "Elaenia albiceps"
+},
+"Elater lividus": {
+"kind": "rename",
+"to": "Monocrepidius lividus"
+},
+"Elseyornis melanops": {
+"kind": "rename",
+"to": "Thinornis melanops"
+},
+"Elvira cupreiceps": {
+"kind": "rename",
+"to": "Microchera cupreiceps"
+},
+"Emberiza affinis": {
+"kind": "rename",
+"to": "Fringillaria affinis"
+},
+"Emberiza aureola": {
+"kind": "rename",
+"to": "Schoeniclus aureolus"
+},
+"Emberiza bruniceps": {
+"kind": "rename",
+"to": "Melophus bruniceps"
+},
+"Emberiza cabanisi": {
+"kind": "rename",
+"to": "Fringillaria cabanisi"
+},
+"Emberiza capensis": {
+"kind": "rename",
+"to": "Fringillaria capensis"
+},
+"Emberiza chrysophrys": {
+"kind": "rename",
+"to": "Schoeniclus chrysophrys"
+},
+"Emberiza elegans": {
+"kind": "rename",
+"to": "Schoeniclus elegans"
+},
+"Emberiza flaviventris": {
+"kind": "rename",
+"to": "Fringillaria flaviventris"
+},
+"Emberiza goslingi": {
+"kind": "rename",
+"to": "Fringillaria goslingi"
+},
+"Emberiza impetuani": {
+"kind": "rename",
+"to": "Fringillaria impetuani"
+},
+"Emberiza lathami": {
+"kind": "rename",
+"to": "Melophus lathami"
+},
+"Emberiza melanocephala": {
+"kind": "rename",
+"to": "Melophus melanocephalus"
+},
+"Emberiza pallasi": {
+"kind": "rename",
+"to": "Schoeniclus pallasi"
+},
+"Emberiza personata": {
+"kind": "rename",
+"to": "Schoeniclus personatus"
+},
+"Emberiza poliopleura": {
+"kind": "rename",
+"to": "Fringillaria poliopleura"
+},
+"Emberiza pusilla": {
+"kind": "rename",
+"to": "Schoeniclus pusillus"
+},
+"Emberiza rustica": {
+"kind": "rename",
+"to": "Schoeniclus rusticus"
+},
+"Emberiza rutila": {
+"kind": "rename",
+"to": "Schoeniclus rutilus"
+},
+"Emberiza sahari": {
+"kind": "rename",
+"to": "Fringillaria sahari"
+},
+"Emberiza schoeniclus": {
+"kind": "rename",
+"to": "Schoeniclus schoeniclus"
+},
+"Emberiza siemsseni": {
+"kind": "rename",
+"to": "Schoeniclus siemsseni"
+},
+"Emberiza socotrana": {
+"kind": "rename",
+"to": "Fringillaria socotrana"
+},
+"Emberiza spodocephala": {
+"kind": "rename",
+"to": "Schoeniclus spodocephalus"
+},
+"Emberiza striolata": {
+"kind": "rename",
+"to": "Fringillaria striolata"
+},
+"Emberiza sulphurata": {
+"kind": "rename",
+"to": "Schoeniclus sulphuratus"
+},
+"Emberiza tahapisi": {
+"kind": "rename",
+"to": "Fringillaria tahapisi"
+},
+"Emberiza tristrami": {
+"kind": "rename",
+"to": "Schoeniclus tristrami"
+},
+"Emberiza variabilis": {
+"kind": "rename",
+"to": "Schoeniclus variabilis"
+},
+"Emberiza vincenti": {
+"kind": "rename",
+"to": "Fringillaria capensis"
+},
+"Emberiza yessoensis": {
+"kind": "rename",
+"to": "Schoeniclus yessoensis"
+},
+"Emblema modesta": {
+"kind": "rename",
+"to": "Emblema modestum"
+},
+"Empidonax occidentalis": {
+"kind": "rename",
+"to": "Empidonax difficilis"
+},
+"Eopycna coelestia": {
+"kind": "rename",
+"to": "Neoplatypleura coelestia"
+},
+"Eos bornea": {
+"kind": "rename",
+"to": "Trichoglossus borneus"
+},
+"Eos cyanogenia": {
+"kind": "rename",
+"to": "Trichoglossus cyanogenius"
+},
+"Eos histrio": {
+"kind": "rename",
+"to": "Trichoglossus histrio"
+},
+"Eos reticulata": {
+"kind": "rename",
+"to": "Trichoglossus reticulatus"
+},
+"Eos semilarvata": {
+"kind": "rename",
+"to": "Trichoglossus semilarvatus"
+},
+"Eos squamata": {
+"kind": "rename",
+"to": "Trichoglossus squamatus"
+},
+"Ephippiger discoidalis": {
+"kind": "rename",
+"to": "Dinarippiger discoidalis"
+},
+"Ephippigera cucullatus": {
+"kind": "rename",
+"to": "Pycnogaster cucullata"
+},
+"Epinecrophylla dentei": {
+"kind": "rename",
+"to": "Epinecrophylla amazonica"
+},
+"Epinecrophylla pyrrhonota": {
+"kind": "rename",
+"to": "Epinecrophylla haematonota"
+},
+"Eptesicus brasiliensis": {
+"kind": "rename",
+"to": "Neoeptesicus brasiliensis"
+},
+"Eptesicus furinalis": {
+"kind": "rename",
+"to": "Neoeptesicus furinalis"
+},
+"Eptesicus hottentotus": {
+"kind": "rename",
+"to": "Cnephaeus hottentotus"
+},
+"Eptesicus isabellinus": {
+"kind": "rename",
+"to": "Cnephaeus isabellinus"
+},
+"Eptesicus nilssonii": {
+"kind": "rename",
+"to": "Cnephaeus nilssonii"
+},
+"Eptesicus pachyomus": {
+"kind": "rename",
+"to": "Cnephaeus pachyomus"
+},
+"Eptesicus serotinus": {
+"kind": "rename",
+"to": "Cnephaeus serotinus"
+},
+"Eremomela salvadorii": {
+"kind": "rename",
+"to": "Eremomela icteropygialis"
+},
+"Erethizon dorsata": {
+"kind": "rename",
+"to": "Erethizon dorsatum"
+},
+"Erythropitta palliceps": {
+"kind": "rename",
+"to": "Erythropitta celebensis"
+},
+"Estrilda caerulescens": {
+"kind": "rename",
+"to": "Glaucestrilda caerulescens"
+},
+"Estrilda charmosyna": {
+"kind": "rename",
+"to": "Brunhilda charmosyna"
+},
+"Estrilda erythronotos": {
+"kind": "rename",
+"to": "Brunhilda erythronotos"
+},
+"Estrilda ochrogaster": {
+"kind": "rename",
+"to": "Estrilda paludicola"
+},
+"Estrilda perreini": {
+"kind": "rename",
+"to": "Glaucestrilda perreini"
+},
+"Estrilda thomensis": {
+"kind": "rename",
+"to": "Glaucestrilda thomensis"
+},
+"Eugaster guyoni": {
+"kind": "rename",
+"to": "Eugaster spinulosa"
+},
+"Eugryllodes panteli": {
+"kind": "rename",
+"to": "Eugryllodes pipiens"
+},
+"Eulabeornis castaneoventris": {
+"kind": "rename",
+"to": "Gallirallus castaneoventris"
+},
+"Eupherusa cupreiceps": {
+"kind": "rename",
+"to": "Microchera cupreiceps"
+},
+"Euphlyctis syhadrensis": {
+"kind": "rename",
+"to": "Minervarya syhadrensis"
+},
+"Eupholidoptera tucherti": {
+"kind": "rename",
+"to": "Eupholidoptera krueperi"
+},
+"Euphonia cyanocephala": {
+"kind": "rename",
+"to": "Chlorophonia cyanocephala"
+},
+"Euphonia elegantissima": {
+"kind": "rename",
+"to": "Chlorophonia elegantissima"
+},
+"Euphonia musica": {
+"kind": "rename",
+"to": "Chlorophonia musica"
+},
+"Eupodotis afra": {
+"kind": "rename",
+"to": "Afrotis afra"
+},
+"Eupodotis afraoides": {
+"kind": "rename",
+"to": "Afrotis afraoides"
+},
+"Eupodotis rueppelii": {
+"kind": "rename",
+"to": "Heterotetrax rueppelii"
+},
+"Eupodotis ruficrista": {
+"kind": "rename",
+"to": "Lophotis ruficrista"
+},
+"Eupodotis vigorsii": {
+"kind": "rename",
+"to": "Heterotetrax vigorsii"
+},
+"Eupsophus wettsteini": {
+"kind": "rename",
+"to": "Microkayla wettsteini"
+},
+"Euptilotus eutilotus": {
+"kind": "rename",
+"to": "Microtarsus eutilotus"
+},
+"Excalfactoria chinensis": {
+"kind": "rename",
+"to": "Synoicus chinensis"
+},
+"Exerodonta juanitae": {
+"kind": "rename",
+"to": "Charadrahyla juanitae"
+},
+"Falcipennis canadensis": {
+"kind": "rename",
+"to": "Canachites canadensis"
+},
+"Falco atricapillus": {
+"kind": "rename",
+"to": "Astur atricapillus"
+},
+"Falco longipennisr": {
+"kind": "rename",
+"to": "Falco longipennis"
+},
+"Fanchonia elegans": {
+"kind": "rename",
+"to": "Ranoidea aurea"
+},
+"Fejervarya brevipalmata": {
+"kind": "rename",
+"to": "Minervarya brevipalmata"
+},
+"Fejervarya cepfi": {
+"kind": "rename",
+"to": "Minervarya cepfi"
+},
+"Fejervarya rufescens": {
+"kind": "rename",
+"to": "Minervarya rufescens"
+},
+"Fejervarya syhadrensis": {
+"kind": "rename",
+"to": "Minervarya syhadrensis"
+},
+"Fidicina drewensi": {
+"kind": "rename",
+"to": "Acanthoventris drewseni"
+},
+"Fidicina drewseni": {
+"kind": "rename",
+"to": "Acanthoventris drewseni"
+},
+"Fidicina gastracathophora": {
+"kind": "rename",
+"to": "Acanthoventris drewseni"
+},
+"Fidicina repanda": {
+"kind": "rename",
+"to": "Eopycna repanda"
+},
+"Formicivora littoralis": {
+"kind": "rename",
+"to": "Formicivora serrana"
+},
+"Formicivora paludicola": {
+"kind": "rename",
+"to": "Formicivora acutirostris"
+},
+"Formosemia apicalia": {
+"kind": "rename",
+"to": "Formosemia apicalis"
+},
+"Forpus sclateri": {
+"kind": "rename",
+"to": "Forpus modestus"
+},
+"Francolinus coqui": {
+"kind": "rename",
+"to": "Campocolinus coqui"
+},
+"Francolinus gularis": {
+"kind": "rename",
+"to": "Ortygornis gularis"
+},
+"Francolinus schlegelii": {
+"kind": "rename",
+"to": "Campocolinus schlegelii"
+},
+"Francolinus sephaena": {
+"kind": "rename",
+"to": "Ortygornis sephaena"
+},
+"Gaeana cheni": {
+"kind": "rename",
+"to": "Gaeana maculata"
+},
+"Gaeana nigra": {
+"kind": "rename",
+"to": "Gaeana maculata"
+},
+"Gaeana pavici": {
+"kind": "rename",
+"to": "Vittagaeana paviei"
+},
+"Gaeana paviei": {
+"kind": "rename",
+"to": "Vittagaeana paviei"
+},
+"Galago demidoff": {
+"kind": "rename",
+"to": "Galagoides demidoff"
+},
+"Galerida macrorhyncha": {
+"kind": "rename",
+"to": "Galerida cristata"
+},
+"Gallicolumba kubaryi": {
+"kind": "rename",
+"to": "Pampusana kubaryi"
+},
+"Gallicolumba rubescens": {
+"kind": "rename",
+"to": "Pampusana rubescens"
+},
+"Gallicolumba sanctaecrucis": {
+"kind": "rename",
+"to": "Pampusana sanctaecrucis"
+},
+"Gallicolumba xanthonura": {
+"kind": "rename",
+"to": "Pampusana xanthonura"
+},
+"Gallus lafayetii": {
+"kind": "rename",
+"to": "Gallus lafayettii"
+},
+"Gardnerycteris crenulatum": {
+"kind": "rename",
+"to": "Gardnerycteris crenulata"
+},
+"Garrulax calvus": {
+"kind": "rename",
+"to": "Melanocichla calva"
+},
+"Garrulax lugubris": {
+"kind": "rename",
+"to": "Melanocichla lugubris"
+},
+"Garrulax perspicillatus": {
+"kind": "rename",
+"to": "Pterorhinus perspicillatus"
+},
+"Garrulax sannio": {
+"kind": "rename",
+"to": "Pterorhinus sannio"
+},
+"Gastrotheca coeruleomaculatus": {
+"kind": "rename",
+"to": "Gastrotheca coeruleomaculata"
+},
+"Gastrotheca lauzuricae": {
+"kind": "rename",
+"to": "Gastrotheca coeruleomaculata"
+},
+"Gennaeodryas placens": {
+"kind": "rename",
+"to": "Eopsaltria placens"
+},
+"Geothlypis chiriquensis": {
+"kind": "rename",
+"to": "Geothlypis semiflava"
+},
+"Geotrygon costaricensis": {
+"kind": "rename",
+"to": "Zentrygon costaricensis"
+},
+"Glaucidium brodiei": {
+"kind": "rename",
+"to": "Taenioptynx brodiei"
+},
+"Glaucidium californicum": {
+"kind": "rename",
+"to": "Glaucidium gnoma"
+},
+"Glaucidium cobanense": {
+"kind": "rename",
+"to": "Glaucidium gnoma"
+},
+"Glaucidium hoskinsii": {
+"kind": "rename",
+"to": "Glaucidium gnoma"
+},
+"Glossopsitta concinna": {
+"kind": "rename",
+"to": "Trichoglossus concinnus"
+},
+"Glossopsitta porphyrocephala": {
+"kind": "rename",
+"to": "Psitteuteles porphyrocephalus"
+},
+"Glossopsitta pusilla": {
+"kind": "rename",
+"to": "Psitteuteles pusillus"
+},
+"Glycifohia notabilis": {
+"kind": "rename",
+"to": "Gliciphila notabilis"
+},
+"Glycifohia undulata": {
+"kind": "rename",
+"to": "Gliciphila undulata"
+},
+"Goethalsia bella": {
+"kind": "rename",
+"to": "Goldmania bella"
+},
+"Gorsachius leuconotus": {
+"kind": "rename",
+"to": "Calherodius leuconotus"
+},
+"Gorsachius magnificus": {
+"kind": "rename",
+"to": "Oroanassa magnifica"
+},
+"Gracula enganensis": {
+"kind": "rename",
+"to": "Gracula religiosa"
+},
+"Gracula robusta": {
+"kind": "rename",
+"to": "Gracula religiosa"
+},
+"Griseotyrannus aurantioatrocristatus": {
+"kind": "rename",
+"to": "Empidonomus aurantioatrocristatus"
+},
+"Grus carunculatus": {
+"kind": "rename",
+"to": "Grus carunculata"
+},
+"Grus paradiseus": {
+"kind": "rename",
+"to": "Grus paradisea"
+},
+"Gryllulus ornatus": {
+"kind": "rename",
+"to": "Velarifictorus ornatus"
+},
+"Gryllus griseus": {
+"kind": "rename",
+"to": "Hoplosphyrum griseum"
+},
+"Guaranina daguerrei": {
+"kind": "rename",
+"to": "Agraecia agraecioides"
+},
+"Habia atrimaxillaris": {
+"kind": "rename",
+"to": "Driophlox atrimaxillaris"
+},
+"Habia cristata": {
+"kind": "rename",
+"to": "Driophlox cristata"
+},
+"Habia fuscicauda": {
+"kind": "rename",
+"to": "Driophlox fuscicauda"
+},
+"Habia gutturalis": {
+"kind": "rename",
+"to": "Driophlox gutturalis"
+},
+"Habia rubra": {
+"kind": "rename",
+"to": "Habia rubica"
+},
+"Habroptila wallacii": {
+"kind": "rename",
+"to": "Gallirallus wallacii"
+},
+"Haemulon macrostomum": {
+"kind": "rename",
+"to": "Haemulon macrostoma"
+},
+"Haliaeetus humilis": {
+"kind": "rename",
+"to": "Icthyophaga humilis"
+},
+"Haliaeetus ichthyaetus": {
+"kind": "rename",
+"to": "Icthyophaga ichthyaetus"
+},
+"Haliaeetus leucogaster": {
+"kind": "rename",
+"to": "Icthyophaga leucogaster"
+},
+"Haliaeetus sanfordi": {
+"kind": "rename",
+"to": "Icthyophaga sanfordi"
+},
+"Haliaeetus vocifer": {
+"kind": "rename",
+"to": "Icthyophaga vocifer"
+},
+"Haliaeetus vociferoides": {
+"kind": "rename",
+"to": "Icthyophaga vociferoides"
+},
+"Hapalocrex flaviventer": {
+"kind": "rename",
+"to": "Laterallus flaviventer"
+},
+"Haphsa scitula": {
+"kind": "rename",
+"to": "Songga scitula"
+},
+"Hemispingus ochraceus": {
+"kind": "rename",
+"to": "Sphenopsis ochracea"
+},
+"Hemispingus piurae": {
+"kind": "rename",
+"to": "Sphenopsis piurae"
+},
+"Hemixos leucogrammicus": {
+"kind": "rename",
+"to": "Ixos leucogrammicus"
+},
+"Herpsilochmus sellowi": {
+"kind": "rename",
+"to": "Radinopsyche sellowi"
+},
+"Heterospizias meridionalis": {
+"kind": "rename",
+"to": "Buteogallus meridionalis"
+},
+"Heteroxolmis dominicanus": {
+"kind": "rename",
+"to": "Heteroxolmis dominicana"
+},
+"Hieraspiza superciliosa": {
+"kind": "rename",
+"to": "Microspizias superciliosus"
+},
+"Himantopus melanurus": {
+"kind": "rename",
+"to": "Himantopus mexicanus"
+},
+"Hispanogryllus ametros": {
+"kind": "rename",
+"to": "Gryllita ametros"
+},
+"Hispanogryllus chledos": {
+"kind": "rename",
+"to": "Gryllita chledos"
+},
+"Hispanogryllus illotus": {
+"kind": "rename",
+"to": "Gryllita illotus"
+},
+"Hispanogryllus nesion": {
+"kind": "rename",
+"to": "Gryllita nesion"
+},
+"Hispanogryllus ochleros": {
+"kind": "rename",
+"to": "Gryllita ochleros"
+},
+"Hoplobatrachus rugulosus": {
+"kind": "rename",
+"to": "Hoplobatrachus chinensis"
+},
+"Horornis vulcanius": {
+"kind": "rename",
+"to": "Horornis flavolivaceus"
+},
+"Huia masonii": {
+"kind": "rename",
+"to": "Wijayarana masonii"
+},
+"Humblotia flavirostris": {
+"kind": "rename",
+"to": "Muscicapa flavirostris"
+},
+"Hydrochoeris hydrochaeris": {
+"kind": "rename",
+"to": "Hydrochoerus hydrochaeris"
+},
+"Hydrophylax bahuvistara": {
+"kind": "rename",
+"to": "Hylarana bahuvistara"
+},
+"Hydrophylax leptoglossa": {
+"kind": "rename",
+"to": "Hylarana leptoglossa"
+},
+"Hydrophylax malabaricus": {
+"kind": "rename",
+"to": "Hylarana malabaricus"
+},
+"Hydropsalis anomala": {
+"kind": "rename",
+"to": "Eleothreptus anomalus"
+},
+"Hydropsalis candicans": {
+"kind": "rename",
+"to": "Eleothreptus candicans"
+},
+"Hydropsalis heterura": {
+"kind": "rename",
+"to": "Setopagis heterura"
+},
+"Hydropsalis longirostris": {
+"kind": "rename",
+"to": "Systellura longirostris"
+},
+"Hydropsalis maculicaudus": {
+"kind": "rename",
+"to": "Antiurus maculicaudus"
+},
+"Hydropsalis parvula": {
+"kind": "rename",
+"to": "Setopagis parvula"
+},
+"Hydropsalis roraimae": {
+"kind": "rename",
+"to": "Systellura longirostris"
+},
+"Hyla albomarginata": {
+"kind": "rename",
+"to": "Boana albomarginata"
+},
+"Hyla albopunctata": {
+"kind": "rename",
+"to": "Boana albopunctata"
+},
+"Hyla andersonii": {
+"kind": "rename",
+"to": "Dryophytes andersonii"
+},
+"Hyla andina": {
+"kind": "rename",
+"to": "Boana riojana"
+},
+"Hyla arenicolor": {
+"kind": "rename",
+"to": "Dryophytes arenicolor"
+},
+"Hyla aurea": {
+"kind": "rename",
+"to": "Ranoidea aurea"
+},
+"Hyla avivoca": {
+"kind": "rename",
+"to": "Dryophytes avivoca"
+},
+"Hyla benitezi": {
+"kind": "rename",
+"to": "Boana tepuiana"
+},
+"Hyla berthae": {
+"kind": "rename",
+"to": "Ololygon berthae"
+},
+"Hyla blandsuttoni": {
+"kind": "rename",
+"to": "Ranoidea aurea"
+},
+"Hyla bocourti": {
+"kind": "rename",
+"to": "Dryophytes bocourti"
+},
+"Hyla caingua": {
+"kind": "rename",
+"to": "Boana caingua"
+},
+"Hyla chrysoscelis": {
+"kind": "rename",
+"to": "Dryophytes chrysoscelis"
+},
+"Hyla cinerea": {
+"kind": "rename",
+"to": "Dryophytes cinereus"
+},
+"Hyla corticalis": {
+"kind": "rename",
+"to": "Boana pardalis"
+},
+"Hyla crepitans": {
+"kind": "rename",
+"to": "Boana crepitans"
+},
+"Hyla cruentomma": {
+"kind": "rename",
+"to": "Scinax cruentomma"
+},
+"Hyla cryptomelan": {
+"kind": "rename",
+"to": "Boana geographica"
+},
+"Hyla cryptomelas": {
+"kind": "rename",
+"to": "Boana geographica"
+},
+"Hyla cyclorhynchus": {
+"kind": "rename",
+"to": "Ranoidea cyclorhynchus"
+},
+"Hyla dentei": {
+"kind": "rename",
+"to": "Boana dentei"
+},
+"Hyla dimolops": {
+"kind": "rename",
+"to": "Ranoidea cyclorhynchus"
+},
+"Hyla dulcensis": {
+"kind": "rename",
+"to": "Scinax elaeochroa"
+},
+"Hyla elaeochroa": {
+"kind": "rename",
+"to": "Scinax elaeochroa"
+},
+"Hyla euphorbiacea": {
+"kind": "rename",
+"to": "Dryophytes euphorbiaceus"
+},
+"Hyla exastis": {
+"kind": "rename",
+"to": "Boana exastis"
+},
+"Hyla eximia": {
+"kind": "rename",
+"to": "Dryophytes eximius"
+},
+"Hyla femoralis": {
+"kind": "rename",
+"to": "Dryophytes femoralis"
+},
+"Hyla flaviventris": {
+"kind": "rename",
+"to": "Dryophytes flaviventris"
+},
+"Hyla freicanecae": {
+"kind": "rename",
+"to": "Boana freicanecae"
+},
+"Hyla geographica": {
+"kind": "rename",
+"to": "Boana geographica"
+},
+"Hyla goodfellowi": {
+"kind": "rename",
+"to": "Boana raniceps"
+},
+"Hyla gratiosa": {
+"kind": "rename",
+"to": "Dryophytes gratiosus"
+},
+"Hyla guentheri": {
+"kind": "rename",
+"to": "Boana guentheri"
+},
+"Hyla hiemalis": {
+"kind": "rename",
+"to": "Ololygon hiemalis"
+},
+"Hyla hypocellata": {
+"kind": "rename",
+"to": "Boana lanciformis"
+},
+"Hyla hyposticta": {
+"kind": "rename",
+"to": "Ranoidea cyclorhynchus"
+},
+"Hyla immaculata": {
+"kind": "rename",
+"to": "Dryophytes immaculatus"
+},
+"Hyla jacksoniensis": {
+"kind": "rename",
+"to": "Ranoidea aurea"
+},
+"Hyla jacksonii": {
+"kind": "rename",
+"to": "Ranoidea aurea"
+},
+"Hyla japonica": {
+"kind": "rename",
+"to": "Dryophytes japonicus"
+},
+"Hyla juanitae": {
+"kind": "rename",
+"to": "Charadrahyla juanitae"
+},
+"Hyla lanciformis": {
+"kind": "rename",
+"to": "Boana lanciformis"
+},
+"Hyla leptolineata": {
+"kind": "rename",
+"to": "Boana leptolineata"
+},
+"Hyla leucotaenia": {
+"kind": "rename",
+"to": "Boana guentheri"
+},
+"Hyla littoralis": {
+"kind": "rename",
+"to": "Ololygon littoralis"
+},
+"Hyla marginata": {
+"kind": "rename",
+"to": "Boana marginata"
+},
+"Hyla massarti": {
+"kind": "rename",
+"to": "Boana albomarginata"
+},
+"Hyla melacaena": {
+"kind": "rename",
+"to": "Bromeliohyla melacaena"
+},
+"Hyla microcentra": {
+"kind": "rename",
+"to": "Boana lanciformis"
+},
+"Hyla microderma": {
+"kind": "rename",
+"to": "Boana microderma"
+},
+"Hyla mirim": {
+"kind": "rename",
+"to": "Ololygon rizibilis"
+},
+"Hyla moorei": {
+"kind": "rename",
+"to": "Ranoidea moorei"
+},
+"Hyla multifasciata": {
+"kind": "rename",
+"to": "Boana multifasciata"
+},
+"Hyla oxyrhina": {
+"kind": "rename",
+"to": "Boana albopunctata"
+},
+"Hyla pardalis": {
+"kind": "rename",
+"to": "Boana pardalis"
+},
+"Hyla perpusilla": {
+"kind": "rename",
+"to": "Ololygon perpusilla"
+},
+"Hyla picturata": {
+"kind": "rename",
+"to": "Boana picturata"
+},
+"Hyla plicata": {
+"kind": "rename",
+"to": "Dryophytes plicatus"
+},
+"Hyla polytaenia": {
+"kind": "rename",
+"to": "Boana polytaenia"
+},
+"Hyla pombali": {
+"kind": "rename",
+"to": "Boana pombali"
+},
+"Hyla pugnax": {
+"kind": "rename",
+"to": "Boana pugnax"
+},
+"Hyla quinquevittata": {
+"kind": "rename",
+"to": "Scinax elaeochroa"
+},
+"Hyla raniceps": {
+"kind": "rename",
+"to": "Boana raniceps"
+},
+"Hyla riojana": {
+"kind": "rename",
+"to": "Boana riojana"
+},
+"Hyla rizibilis": {
+"kind": "rename",
+"to": "Ololygon rizibilis"
+},
+"Hyla roeschmanni": {
+"kind": "rename",
+"to": "Boana raniceps"
+},
+"Hyla rosenbergi": {
+"kind": "rename",
+"to": "Boana rosenbergi"
+},
+"Hyla rubropunctata": {
+"kind": "rename",
+"to": "Boana pardalis"
+},
+"Hyla rufitela": {
+"kind": "rename",
+"to": "Boana rufitela"
+},
+"Hyla sibleszi": {
+"kind": "rename",
+"to": "Boana sibleszi"
+},
+"Hyla spectrum": {
+"kind": "rename",
+"to": "Boana albopunctata"
+},
+"Hyla spegazzinii": {
+"kind": "rename",
+"to": "Boana raniceps"
+},
+"Hyla squirella": {
+"kind": "rename",
+"to": "Dryophytes squirellus"
+},
+"Hyla striata": {
+"kind": "rename",
+"to": "Boana polytaenia"
+},
+"Hyla suweonensis": {
+"kind": "rename",
+"to": "Dryophytes suweonensis"
+},
+"Hyla thyposticta": {
+"kind": "rename",
+"to": "Ranoidea cyclorhynchus"
+},
+"Hyla uruguaya": {
+"kind": "rename",
+"to": "Julianus uruguayus"
+},
+"Hyla versicolor": {
+"kind": "rename",
+"to": "Dryophytes versicolor"
+},
+"Hyla walkeri": {
+"kind": "rename",
+"to": "Dryophytes walkeri"
+},
+"Hyla wrightorum": {
+"kind": "rename",
+"to": "Dryophytes wrightorum"
+},
+"Hylexetastes brigidai": {
+"kind": "rename",
+"to": "Hylexetastes uniformis"
+},
+"Hyliola regilla": {
+"kind": "rename",
+"to": "Pseudacris regilla"
+},
+"Hylocharis cyanus": {
+"kind": "rename",
+"to": "Chlorestes cyanus"
+},
+"Hylocharis eliciae": {
+"kind": "rename",
+"to": "Chlorestes eliciae"
+},
+"Hylocharis grayi": {
+"kind": "rename",
+"to": "Chrysuronia grayi"
+},
+"Hylocharis humboldtii": {
+"kind": "rename",
+"to": "Chrysuronia humboldtii"
+},
+"Hylocharis leucotis": {
+"kind": "rename",
+"to": "Basilinna leucotis"
+},
+"Hylocharis xantusii": {
+"kind": "rename",
+"to": "Basilinna xantusii"
+},
+"Hylodes coeruleomaculatus": {
+"kind": "rename",
+"to": "Gastrotheca coeruleomaculata"
+},
+"Hylopezus berlepschi": {
+"kind": "rename",
+"to": "Myrmothera berlepschi"
+},
+"Hylopezus dilutus": {
+"kind": "rename",
+"to": "Hylopezus macularius"
+},
+"Hylopezus dives": {
+"kind": "rename",
+"to": "Myrmothera dives"
+},
+"Hylopezus fulviventris": {
+"kind": "rename",
+"to": "Myrmothera fulviventris"
+},
+"Hylopezus nattereri": {
+"kind": "rename",
+"to": "Cryptopezus nattereri"
+},
+"Hyperphrona signata": {
+"kind": "rename",
+"to": "Mendesiellus signatus"
+},
+"Hypotaenidia insignis": {
+"kind": "rename",
+"to": "Gallirallus insignis"
+},
+"Hypotaenidia okinawae": {
+"kind": "rename",
+"to": "Gallirallus okinawae"
+},
+"Hypotaenidia owstoni": {
+"kind": "rename",
+"to": "Gallirallus owstoni"
+},
+"Hypotaenidia philippensis": {
+"kind": "rename",
+"to": "Gallirallus philippensis"
+},
+"Hypotaenidia rovianae": {
+"kind": "rename",
+"to": "Gallirallus rovianae"
+},
+"Hypotaenidia sylvestris": {
+"kind": "rename",
+"to": "Gallirallus sylvestris"
+},
+"Hypotaenidia torquata": {
+"kind": "rename",
+"to": "Gallirallus torquatus"
+},
+"Hypotaenidia woodfordi": {
+"kind": "rename",
+"to": "Gallirallus woodfordi"
+},
+"Hypsiboas albipunctatus": {
+"kind": "rename",
+"to": "Boana albopunctata"
+},
+"Hypsiboas albomarginatus": {
+"kind": "rename",
+"to": "Boana albomarginata"
+},
+"Hypsiboas albopunctatus": {
+"kind": "rename",
+"to": "Boana albopunctata"
+},
+"Hypsiboas andinus": {
+"kind": "rename",
+"to": "Boana riojana"
+},
+"Hypsiboas bischoffi": {
+"kind": "rename",
+"to": "Boana bischoffi"
+},
+"Hypsiboas boans": {
+"kind": "rename",
+"to": "Boana boans"
+},
+"Hypsiboas caingua": {
+"kind": "rename",
+"to": "Boana caingua"
+},
+"Hypsiboas calcaratus": {
+"kind": "rename",
+"to": "Boana calcarata"
+},
+"Hypsiboas cinerascens": {
+"kind": "rename",
+"to": "Boana cinerascens"
+},
+"Hypsiboas crepitans": {
+"kind": "rename",
+"to": "Boana crepitans"
+},
+"Hypsiboas curupi": {
+"kind": "rename",
+"to": "Boana curupi"
+},
+"Hypsiboas dentei": {
+"kind": "rename",
+"to": "Boana dentei"
+},
+"Hypsiboas exastis": {
+"kind": "rename",
+"to": "Boana exastis"
+},
+"Hypsiboas faber": {
+"kind": "rename",
+"to": "Boana faber"
+},
+"Hypsiboas freicanecae": {
+"kind": "rename",
+"to": "Boana freicanecae"
+},
+"Hypsiboas geographicus": {
+"kind": "rename",
+"to": "Boana geographica"
+},
+"Hypsiboas guentheri": {
+"kind": "rename",
+"to": "Boana guentheri"
+},
+"Hypsiboas lanciformis": {
+"kind": "rename",
+"to": "Boana lanciformis"
+},
+"Hypsiboas leptolineatus": {
+"kind": "rename",
+"to": "Boana leptolineata"
+},
+"Hypsiboas marginatus": {
+"kind": "rename",
+"to": "Boana marginata"
+},
+"Hypsiboas microderma": {
+"kind": "rename",
+"to": "Boana microderma"
+},
+"Hypsiboas multifasciatus": {
+"kind": "rename",
+"to": "Boana multifasciata"
+},
+"Hypsiboas pardalis": {
+"kind": "rename",
+"to": "Boana pardalis"
+},
+"Hypsiboas picturatus": {
+"kind": "rename",
+"to": "Boana picturata"
+},
+"Hypsiboas polytaenius": {
+"kind": "rename",
+"to": "Boana polytaenia"
+},
+"Hypsiboas pombali": {
+"kind": "rename",
+"to": "Boana pombali"
+},
+"Hypsiboas pugnax": {
+"kind": "rename",
+"to": "Boana pugnax"
+},
+"Hypsiboas pulchellus": {
+"kind": "rename",
+"to": "Boana pulchella"
+},
+"Hypsiboas punctatus": {
+"kind": "rename",
+"to": "Boana punctata"
+},
+"Hypsiboas raniceps": {
+"kind": "rename",
+"to": "Boana raniceps"
+},
+"Hypsiboas riojanus": {
+"kind": "rename",
+"to": "Boana riojana"
+},
+"Hypsiboas rosenbergi": {
+"kind": "rename",
+"to": "Boana rosenbergi"
+},
+"Hypsiboas rufitelus": {
+"kind": "rename",
+"to": "Boana rufitela"
+},
+"Hypsiboas sibleszi": {
+"kind": "rename",
+"to": "Boana sibleszi"
+},
+"Hypsiboas spectrum": {
+"kind": "rename",
+"to": "Boana albopunctata"
+},
+"Hypsiboas tepuianus": {
+"kind": "rename",
+"to": "Boana tepuiana"
+},
+"Ianthocincla albogularis": {
+"kind": "rename",
+"to": "Pterorhinus albogularis"
+},
+"Ianthocincla chinensis": {
+"kind": "rename",
+"to": "Pterorhinus chinensis"
+},
+"Ianthocincla delesserti": {
+"kind": "rename",
+"to": "Pterorhinus delesserti"
+},
+"Ianthocincla nuchalis": {
+"kind": "rename",
+"to": "Pterorhinus nuchalis"
+},
+"Ianthocincla pectoralis": {
+"kind": "rename",
+"to": "Pterorhinus pectoralis"
+},
+"Ianthocincla poecilorhyncha": {
+"kind": "rename",
+"to": "Pterorhinus poecilorhynchus"
+},
+"Ianthocincla ruficollis": {
+"kind": "rename",
+"to": "Pterorhinus ruficollis"
+},
+"Ianthocincla sannio": {
+"kind": "rename",
+"to": "Pterorhinus sannio"
+},
+"Ianthocincla treacheri": {
+"kind": "rename",
+"to": "Pterorhinus treacheri"
+},
+"Icterus bullockii": {
+"kind": "rename",
+"to": "Icterus bullockiorum"
+},
+"Icterus chrysocephalus": {
+"kind": "rename",
+"to": "Icterus cayanensis"
+},
+"Icterus fuertesi": {
+"kind": "rename",
+"to": "Icterus spurius"
+},
+"Icterus laudablis": {
+"kind": "rename",
+"to": "Icterus laudabilis"
+},
+"Indicator conirostris": {
+"kind": "rename",
+"to": "Indicator minor"
+},
+"Indosylvirana doni": {
+"kind": "rename",
+"to": "Hylarana doni"
+},
+"Indosylvirana indica": {
+"kind": "rename",
+"to": "Hylarana indica"
+},
+"Indosylvirana intermedia": {
+"kind": "rename",
+"to": "Hylarana intermedia"
+},
+"Indosylvirana montana": {
+"kind": "rename",
+"to": "Hylarana montana"
+},
+"Indosylvirana nicobariensis": {
+"kind": "rename",
+"to": "Hylarana nicobariensis"
+},
+"Indosylvirana serendipi": {
+"kind": "rename",
+"to": "Hylarana serendipi"
+},
+"Indosylvirana temporalis": {
+"kind": "rename",
+"to": "Hylarana temporalis"
+},
+"Indosylvirana urbis": {
+"kind": "rename",
+"to": "Hylarana urbis"
+},
+"Ingerophrynus ledongensis": {
+"kind": "rename",
+"to": "Ingerophrynus galeatus"
+},
+"Iole indica": {
+"kind": "rename",
+"to": "Acritillas indica"
+},
+"Ischyra plana": {
+"kind": "rename",
+"to": "Turpilia plana"
+},
+"Ischyra vigens": {
+"kind": "rename",
+"to": "Turpilia vigens"
+},
+"Islerothraupis luctuosa": {
+"kind": "rename",
+"to": "Loriotus luctuosus"
+},
+"Islerothraupis rufiventer": {
+"kind": "rename",
+"to": "Loriotus rufiventer"
+},
+"Isthmohyla melacaena": {
+"kind": "rename",
+"to": "Bromeliohyla melacaena"
+},
+"Ixobrychus cinnamomeus": {
+"kind": "rename",
+"to": "Botaurus cinnamomeus"
+},
+"Ixobrychus dubius": {
+"kind": "rename",
+"to": "Botaurus dubius"
+},
+"Ixobrychus eurhythmus": {
+"kind": "rename",
+"to": "Botaurus eurhythmus"
+},
+"Ixobrychus exilis": {
+"kind": "rename",
+"to": "Botaurus exilis"
+},
+"Ixobrychus flavicollis": {
+"kind": "rename",
+"to": "Botaurus flavicollis"
+},
+"Ixobrychus involucris": {
+"kind": "rename",
+"to": "Botaurus involucris"
+},
+"Ixobrychus minutus": {
+"kind": "rename",
+"to": "Botaurus minutus"
+},
+"Ixobrychus sinensis": {
+"kind": "rename",
+"to": "Botaurus sinensis"
+},
+"Ixobrychus sturmii": {
+"kind": "rename",
+"to": "Botaurus sturmii"
+},
+"Ixodia cyaniventris": {
+"kind": "rename",
+"to": "Rubigula cyaniventris"
+},
+"Ixodia erythropthalmos": {
+"kind": "rename",
+"to": "Rubigula erythropthalmos"
+},
+"Ixodia squamata": {
+"kind": "rename",
+"to": "Rubigula squamata"
+},
+"Juliamyia julie": {
+"kind": "rename",
+"to": "Chlorestes julie"
+},
+"Kleinothraupis auricularis": {
+"kind": "rename",
+"to": "Kleinothraupis atropileus"
+},
+"Kupeornis rufocinctus": {
+"kind": "rename",
+"to": "Turdoides rufocinctus"
+},
+"Kyarranus sphagnicolus": {
+"kind": "rename",
+"to": "Philoria sphagnicola"
+},
+"Lactista azteca": {
+"kind": "rename",
+"to": "Lactista aztecus"
+},
+"Lactista boscanus": {
+"kind": "rename",
+"to": "Lactista aztecus"
+},
+"Lagonosticta landanae": {
+"kind": "rename",
+"to": "Lagonosticta rubricata"
+},
+"Lagothrix lagotricha": {
+"kind": "rename",
+"to": "Lagothrix lagothricha"
+},
+"Lampornis cinereicauda": {
+"kind": "rename",
+"to": "Lampornis castaneoventris"
+},
+"Lamprotornis corruscus": {
+"kind": "rename",
+"to": "Notopholia corusca"
+},
+"Lamprotornis elisabeth": {
+"kind": "rename",
+"to": "Lamprotornis chloropterus"
+},
+"Lanius corvinus": {
+"kind": "rename",
+"to": "Corvinella corvina"
+},
+"Lanius melanoleucus": {
+"kind": "rename",
+"to": "Urolestes melanoleucus"
+},
+"Larus ichthyaetus": {
+"kind": "rename",
+"to": "Ichthyaetus ichthyaetus"
+},
+"Larus philadelphia": {
+"kind": "rename",
+"to": "Chroicocephalus philadelphia"
+},
+"Laterallus fasciatus": {
+"kind": "rename",
+"to": "Rufirallus fasciatus"
+},
+"Laterallus leucopyrrhus": {
+"kind": "rename",
+"to": "Rufirallus leucopyrrhus"
+},
+"Laterallus spilopterus": {
+"kind": "rename",
+"to": "Laterallus spiloptera"
+},
+"Laterallus xenopterus": {
+"kind": "rename",
+"to": "Rufirallus xenopterus"
+},
+"Lavivora sibilans": {
+"kind": "rename",
+"to": "Larvivora sibilans"
+},
+"Lebinthus yaeyamensis": {
+"kind": "rename",
+"to": "Falcerminthus yaeyamensis"
+},
+"Lemuriana terminalis": {
+"kind": "rename",
+"to": "Vagitanus terminalis"
+},
+"Lepidocolaptes layardi": {
+"kind": "rename",
+"to": "Lepidocolaptes fuscicapillus"
+},
+"Lepidocolaptes wagleri": {
+"kind": "rename",
+"to": "Lepidocolaptes squamatus"
+},
+"Lepidogryllus siamensis": {
+"kind": "rename",
+"to": "Svercacheta siamensis"
+},
+"Lepidopyga coeruleogularis": {
+"kind": "rename",
+"to": "Chrysuronia coeruleogularis"
+},
+"Leporinus muyscorum": {
+"kind": "rename",
+"to": "Megaleporinus muyscorum"
+},
+"Leptobrachium pullum": {
+"kind": "rename",
+"to": "Leptobrachium pullus"
+},
+"Leptodactylus sertanejo": {
+"kind": "rename",
+"to": "Leptodactylus jolyi"
+},
+"Leptolalax laui": {
+"kind": "rename",
+"to": "Leptobrachella laui"
+},
+"Leptopsaltria apicalis": {
+"kind": "rename",
+"to": "Formosemia apicalis"
+},
+"Leptotila battyi": {
+"kind": "rename",
+"to": "Leptotila plumbeiceps"
+},
+"Leucippus baeri": {
+"kind": "rename",
+"to": "Thaumasius baeri"
+},
+"Leucippus chionogaster": {
+"kind": "rename",
+"to": "Elliotomyia chionogaster"
+},
+"Leucippus chlorocercus": {
+"kind": "rename",
+"to": "Talaphorus chlorocercus"
+},
+"Leucippus taczanowskii": {
+"kind": "rename",
+"to": "Thaumasius taczanowskii"
+},
+"Leucippus viridicauda": {
+"kind": "rename",
+"to": "Elliotomyia viridicauda"
+},
+"Leucocarbo bougainvillii": {
+"kind": "rename",
+"to": "Leucocarbo bougainvilliorum"
+},
+"Leucolia violiceps": {
+"kind": "rename",
+"to": "Ramosomyia violiceps"
+},
+"Leucolia viridifrons": {
+"kind": "rename",
+"to": "Ramosomyia viridifrons"
+},
+"Leucolia wagneri": {
+"kind": "rename",
+"to": "Ramosomyia viridifrons"
+},
+"Lichmera limbata": {
+"kind": "rename",
+"to": "Lichmera indistincta"
+},
+"Limicola falcinellus": {
+"kind": "rename",
+"to": "Calidris falcinellus"
+},
+"Limnonectes brevipalmatus": {
+"kind": "rename",
+"to": "Minervarya brevipalmata"
+},
+"Limnonectes rufescens": {
+"kind": "rename",
+"to": "Minervarya rufescens"
+},
+"Limnonectes syhadrensis": {
+"kind": "rename",
+"to": "Minervarya syhadrensis"
+},
+"Lithobates brownorum": {
+"kind": "rename",
+"to": "Lithobates macroglossa"
+},
+"Lithobates taylori": {
+"kind": "rename",
+"to": "Lithobates macroglossa"
+},
+"Litoria adelaidensis": {
+"kind": "rename",
+"to": "Coggerdonia adelaidensis"
+},
+"Litoria amnicola": {
+"kind": "rename",
+"to": "Amnihyla amnicola"
+},
+"Litoria angiana": {
+"kind": "rename",
+"to": "Amnihyla angiana"
+},
+"Litoria aurea": {
+"kind": "rename",
+"to": "Ranoidea aurea"
+},
+"Litoria balatus": {
+"kind": "rename",
+"to": "Colleeneremia balatus"
+},
+"Litoria bicolor": {
+"kind": "rename",
+"to": "Carichyla bicolor"
+},
+"Litoria burrowsi": {
+"kind": "rename",
+"to": "Saganura burrowsi"
+},
+"Litoria calliscelis": {
+"kind": "rename",
+"to": "Rawlinsonia calliscelis"
+},
+"Litoria contrastens": {
+"kind": "rename",
+"to": "Papuahyla contrastens"
+},
+"Litoria corbeni": {
+"kind": "rename",
+"to": "Rawlinsonia corbeni"
+},
+"Litoria cyclorhyncha": {
+"kind": "rename",
+"to": "Ranoidea cyclorhynchus"
+},
+"Litoria dentata": {
+"kind": "rename",
+"to": "Colleeneremia dentata"
+},
+"Litoria electrica": {
+"kind": "rename",
+"to": "Colleeneremia electrica"
+},
+"Litoria ewingii": {
+"kind": "rename",
+"to": "Rawlinsonia ewingii"
+},
+"Litoria fallax": {
+"kind": "rename",
+"to": "Drymomantis fallax"
+},
+"Litoria jervisiensis": {
+"kind": "rename",
+"to": "Rawlinsonia jervisiensis"
+},
+"Litoria littlejohni": {
+"kind": "rename",
+"to": "Rawlinsonia littlejohni"
+},
+"Litoria microbelos": {
+"kind": "rename",
+"to": "Mahonabatrachus microbelos"
+},
+"Litoria moorei": {
+"kind": "rename",
+"to": "Ranoidea moorei"
+},
+"Litoria nigropunctata": {
+"kind": "rename",
+"to": "Ischnohyla nigropunctata"
+},
+"Litoria olongburensis": {
+"kind": "rename",
+"to": "Drymomantis olongburensis"
+},
+"Litoria paraewingi": {
+"kind": "rename",
+"to": "Rawlinsonia paraewingi"
+},
+"Litoria peronii": {
+"kind": "rename",
+"to": "Pengilleyia peronii"
+},
+"Litoria pinocchio": {
+"kind": "rename",
+"to": "Nasutibatrachus pinocchio"
+},
+"Litoria prora": {
+"kind": "rename",
+"to": "Exochohyla prora"
+},
+"Litoria punctata": {
+"kind": "rename",
+"to": "Ranoidea cyclorhynchus"
+},
+"Litoria quiritatus": {
+"kind": "rename",
+"to": "Colleeneremia quiritatus"
+},
+"Litoria raniformis": {
+"kind": "rename",
+"to": "Ranoidea raniformis"
+},
+"Litoria revelata": {
+"kind": "rename",
+"to": "Rawlinsonia revelata"
+},
+"Litoria ridibunda": {
+"kind": "rename",
+"to": "Pengilleyia ridibunda"
+},
+"Litoria rothii": {
+"kind": "rename",
+"to": "Pengilleyia rothii"
+},
+"Litoria rubella": {
+"kind": "rename",
+"to": "Colleeneremia rubella"
+},
+"Litoria tyleri": {
+"kind": "rename",
+"to": "Pengilleyia tyleri"
+},
+"Litoria verreauxii": {
+"kind": "rename",
+"to": "Rawlinsonia verreauxii"
+},
+"Litoria watjulumensis": {
+"kind": "rename",
+"to": "Litoria spaldingi"
+},
+"Litoria watsoni": {
+"kind": "rename",
+"to": "Rawlinsonia watsoni"
+},
+"Locusta grisea": {
+"kind": "rename",
+"to": "Platycleis grisea"
+},
+"Locusta niponensis": {
+"kind": "rename",
+"to": "Mecopoda niponensis"
+},
+"Locustella amnicola": {
+"kind": "rename",
+"to": "Helopsaltes amnicola"
+},
+"Locustella certhiola": {
+"kind": "rename",
+"to": "Helopsaltes certhiola"
+},
+"Locustella ochotensis": {
+"kind": "rename",
+"to": "Helopsaltes ochotensis"
+},
+"Locustella pryeri": {
+"kind": "rename",
+"to": "Helopsaltes pryeri"
+},
+"Lonchura leucosticta": {
+"kind": "rename",
+"to": "Mayrimunia leucosticta"
+},
+"Lonchura tristissima": {
+"kind": "rename",
+"to": "Mayrimunia tristissima"
+},
+"Lophochroa leadbeateri": {
+"kind": "rename",
+"to": "Cacatua leadbeateri"
+},
+"Lophorina niedda": {
+"kind": "rename",
+"to": "Lophorina superba"
+},
+"Luciola cerata": {
+"kind": "rename",
+"to": "Abscondita cerata"
+},
+"Lupulella adustus": {
+"kind": "rename",
+"to": "Lupulella adusta"
+},
+"Luscinia calliope": {
+"kind": "rename",
+"to": "Calliope calliope"
+},
+"Luscinia sibilans": {
+"kind": "rename",
+"to": "Larvivora sibilans"
+},
+"Lutrogale perspicillata": {
+"kind": "rename",
+"to": "Lutra perspicillata"
+},
+"Luzara phyxelis": {
+"kind": "rename",
+"to": "Niquirana phyxelis"
+},
+"Lybius bidentatus": {
+"kind": "rename",
+"to": "Pogonornis bidentatus"
+},
+"Lybius dubius": {
+"kind": "rename",
+"to": "Pogonornis dubius"
+},
+"Lybius melanopterus": {
+"kind": "rename",
+"to": "Pogonornis melanopterus"
+},
+"Lybius minor": {
+"kind": "rename",
+"to": "Pogonornis minor"
+},
+"Lybius rolleti": {
+"kind": "rename",
+"to": "Pogonornis rolleti"
+},
+"Lycalopex gymnocercus": {
+"kind": "rename",
+"to": "Lycalopex gymnocerca"
+},
+"Lysapsus laevis": {
+"kind": "rename",
+"to": "Pseudis laevis"
+},
+"Lysapsus limellum": {
+"kind": "rename",
+"to": "Pseudis limellum"
+},
+"Macronyx fuellebornii": {
+"kind": "rename",
+"to": "Macronyx fuelleborni"
+},
+"Macropsalis forcipata": {
+"kind": "rename",
+"to": "Hydropsalis forcipata"
+},
+"Macrosemia giovannae": {
+"kind": "rename",
+"to": "Crassopsaltria giovannae"
+},
+"Malacoptila minor": {
+"kind": "rename",
+"to": "Malacoptila striata"
+},
+"Maschalethraupis surinamus": {
+"kind": "rename",
+"to": "Tachyphonus surinamus"
+},
+"Mazama gouazoubira": {
+"kind": "rename",
+"to": "Subulo gouazoubira"
+},
+"Mecopoda aequatorialis": {
+"kind": "rename",
+"to": "Mecopoda himalaya"
+},
+"Mecopoda javaensis": {
+"kind": "rename",
+"to": "Mecopoda himalaya"
+},
+"Mecopoda malayensis": {
+"kind": "rename",
+"to": "Mecopoda himalaya"
+},
+"Megachile pilidens": {
+"kind": "rename",
+"to": "Megachile argentata"
+},
+"Megalaima haemacephala": {
+"kind": "rename",
+"to": "Psilopogon haemacephalus"
+},
+"Megalaima virens": {
+"kind": "rename",
+"to": "Psilopogon virens"
+},
+"Megalaima zeylanica": {
+"kind": "rename",
+"to": "Psilopogon zeylanicus"
+},
+"Megalurulus mariei": {
+"kind": "rename",
+"to": "Cincloramphus mariae"
+},
+"Megalurulus whitneyi": {
+"kind": "rename",
+"to": "Cincloramphus whitneyi"
+},
+"Megapomatorhinus erythrocnemis": {
+"kind": "rename",
+"to": "Erythrogenys erythrocnemis"
+},
+"Megapomatorhinus gravivox": {
+"kind": "rename",
+"to": "Erythrogenys gravivox"
+},
+"Megapomatorhinus mcclellandi": {
+"kind": "rename",
+"to": "Erythrogenys mcclellandi"
+},
+"Megapomatorhinus swinhoei": {
+"kind": "rename",
+"to": "Erythrogenys swinhoei"
+},
+"Megascops alagoensis": {
+"kind": "rename",
+"to": "Megascops atricapilla"
+},
+"Megascops ater": {
+"kind": "rename",
+"to": "Megascops watsonii"
+},
+"Megascops nudipes": {
+"kind": "rename",
+"to": "Gymnasio nudipes"
+},
+"Megascops stangiae": {
+"kind": "rename",
+"to": "Megascops watsonii"
+},
+"Megascops usta": {
+"kind": "rename",
+"to": "Megascops watsonii"
+},
+"Megascops vermiculatus": {
+"kind": "rename",
+"to": "Megascops guatemalae"
+},
+"Megatibicen auletes": {
+"kind": "rename",
+"to": "Megatibicen grossus"
+},
+"Megatibicen grossa": {
+"kind": "rename",
+"to": "Megatibicen grossus"
+},
+"Megophrys binchuanensis": {
+"kind": "rename",
+"to": "Boulenophrys binchuanensis"
+},
+"Megophrys boettgeri": {
+"kind": "rename",
+"to": "Boulenophrys boettgeri"
+},
+"Megophrys brachykolos": {
+"kind": "rename",
+"to": "Boulenophrys brachykolos"
+},
+"Megophrys mangshanensis": {
+"kind": "rename",
+"to": "Xenophrys mangshanensis"
+},
+"Megophrys maosonensis": {
+"kind": "rename",
+"to": "Xenophrys maosonensis"
+},
+"Megophrys medogensis": {
+"kind": "rename",
+"to": "Xenophrys medogensis"
+},
+"Megophrys microstoma": {
+"kind": "rename",
+"to": "Ophryophryne microstoma"
+},
+"Megophrys monticola": {
+"kind": "rename",
+"to": "Xenophrys monticola"
+},
+"Megophrys nanlingensis": {
+"kind": "rename",
+"to": "Boulenophrys nanlingensis"
+},
+"Megophrys nasuta": {
+"kind": "rename",
+"to": "Pelobatrachus nasutus"
+},
+"Megophrys ombrophila": {
+"kind": "rename",
+"to": "Boulenophrys ombrophila"
+},
+"Megophrys serchhipii": {
+"kind": "rename",
+"to": "Xenophrys serchhipii"
+},
+"Megophrys shimentaina": {
+"kind": "rename",
+"to": "Boulenophrys shimentaina"
+},
+"Megophrys wuliangshanensis": {
+"kind": "rename",
+"to": "Boulenophrys wuliangshanensis"
+},
+"Megophrys zhangi": {
+"kind": "rename",
+"to": "Xenophrys zhangi"
+},
+"Meimuna boninensis": {
+"kind": "rename",
+"to": "Streeyola boninensis"
+},
+"Meimuna chekianga": {
+"kind": "rename",
+"to": "Streeyola chekianga"
+},
+"Meimuna choui": {
+"kind": "rename",
+"to": "Sinfonia choui"
+},
+"Meimuna iwasakii": {
+"kind": "rename",
+"to": "Streeyola iwasakii"
+},
+"Meimuna kuroiwae": {
+"kind": "rename",
+"to": "Streeyola kuroiwae"
+},
+"Meimuna mongolica": {
+"kind": "rename",
+"to": "Streeyola mongolica"
+},
+"Meimuna opalifera": {
+"kind": "rename",
+"to": "Sinfonia opalifera"
+},
+"Meimuna oshimensis": {
+"kind": "rename",
+"to": "Streeyola oshimensis"
+},
+"Meimuna scitula": {
+"kind": "rename",
+"to": "Songga scitula"
+},
+"Meimuna silhetana": {
+"kind": "rename",
+"to": "Streeyola silhetana"
+},
+"Melaenornis infuscatus": {
+"kind": "rename",
+"to": "Agricola infuscatus"
+},
+"Melaenornis mariquensis": {
+"kind": "rename",
+"to": "Bradornis mariquensis"
+},
+"Melaenornis microrhynchus": {
+"kind": "rename",
+"to": "Bradornis microrhynchus"
+},
+"Melaenornis pallidus": {
+"kind": "rename",
+"to": "Agricola pallidus"
+},
+"Melaenornis silens": {
+"kind": "rename",
+"to": "Sigelus silens"
+},
+"Melampsalta leucoptera": {
+"kind": "rename",
+"to": "Afromelampsalta leucoptera"
+},
+"Melampsalta sareptana": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Melampsalta tibalis": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Melampsalta tibialis": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Melanerpes santacruzi": {
+"kind": "rename",
+"to": "Melanerpes aurifrons"
+},
+"Melaniparus pallidiventris": {
+"kind": "rename",
+"to": "Melaniparus rufiventris"
+},
+"Melanopareia bitorquata": {
+"kind": "rename",
+"to": "Melanopareia torquata"
+},
+"Metrioptera kraussi": {
+"kind": "rename",
+"to": "Bicolorana kraussi"
+},
+"Metrioptera kuntzeni": {
+"kind": "rename",
+"to": "Bicolorana kraussi"
+},
+"Metrioptera roeselii": {
+"kind": "rename",
+"to": "Roeseliana roeselii"
+},
+"Mezammira tibialis": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Micrococcyx cinereus": {
+"kind": "rename",
+"to": "Coccycua cinerea"
+},
+"Micrococcyx pumilus": {
+"kind": "rename",
+"to": "Coccycua pumila"
+},
+"Microptilotis imitatrix": {
+"kind": "rename",
+"to": "Meliphaga imitatrix"
+},
+"Micropygia schomburgkii": {
+"kind": "rename",
+"to": "Rufirallus schomburgkii"
+},
+"Milvago chimachima": {
+"kind": "rename",
+"to": "Daptrius chimachima"
+},
+"Milvago chimango": {
+"kind": "rename",
+"to": "Daptrius chimango"
+},
+"Milvus aegyptius": {
+"kind": "rename",
+"to": "Milvus migrans"
+},
+"Mimon crenulatum": {
+"kind": "rename",
+"to": "Gardnerycteris crenulata"
+},
+"Minla annectens": {
+"kind": "rename",
+"to": "Leioptila annectens"
+},
+"Minla strigula": {
+"kind": "rename",
+"to": "Actinodura strigula"
+},
+"Miogryllus saussurei": {
+"kind": "rename",
+"to": "Miogryllus verticalis"
+},
+"Mionectes galbinus": {
+"kind": "rename",
+"to": "Mionectes olivaceus"
+},
+"Mirafra affinis": {
+"kind": "rename",
+"to": "Plocealauda affinis"
+},
+"Mirafra africana": {
+"kind": "rename",
+"to": "Corypha africana"
+},
+"Mirafra angolensis": {
+"kind": "rename",
+"to": "Amirafra angolensis"
+},
+"Mirafra apiata": {
+"kind": "rename",
+"to": "Corypha apiata"
+},
+"Mirafra assamica": {
+"kind": "rename",
+"to": "Plocealauda assamica"
+},
+"Mirafra cantillans": {
+"kind": "rename",
+"to": "Mirafra javanica"
+},
+"Mirafra collaris": {
+"kind": "rename",
+"to": "Amirafra collaris"
+},
+"Mirafra erythrocephala": {
+"kind": "rename",
+"to": "Plocealauda erythrocephala"
+},
+"Mirafra erythroptera": {
+"kind": "rename",
+"to": "Plocealauda erythroptera"
+},
+"Mirafra fasciolata": {
+"kind": "rename",
+"to": "Corypha fasciolata"
+},
+"Mirafra gilletti": {
+"kind": "rename",
+"to": "Calendulauda gilletti"
+},
+"Mirafra hypermetra": {
+"kind": "rename",
+"to": "Corypha hypermetra"
+},
+"Mirafra microptera": {
+"kind": "rename",
+"to": "Plocealauda microptera"
+},
+"Mirafra rufocinnamomea": {
+"kind": "rename",
+"to": "Amirafra rufocinnamomea"
+},
+"Mirafra somalica": {
+"kind": "rename",
+"to": "Corypha somalica"
+},
+"Mitius blennus": {
+"kind": "rename",
+"to": "Stephoblemmus blennus"
+},
+"Mitius enatus": {
+"kind": "rename",
+"to": "Stephoblemmus enatus"
+},
+"Mitius minor": {
+"kind": "rename",
+"to": "Stephoblemmus minor"
+},
+"Modestana kraussi": {
+"kind": "rename",
+"to": "Bicolorana kraussi"
+},
+"Modicogryllus arisanicus": {
+"kind": "rename",
+"to": "Velarifictorus arisanicus"
+},
+"Modicogryllus nigrivertex": {
+"kind": "rename",
+"to": "Svercacheta siamensis"
+},
+"Modicogryllus ornatus": {
+"kind": "rename",
+"to": "Velarifictorus ornatus"
+},
+"Modicogryllus pacificus": {
+"kind": "rename",
+"to": "Svercacheta siamensis"
+},
+"Modicogryllus siamensis": {
+"kind": "rename",
+"to": "Svercacheta siamensis"
+},
+"Mogannia quadrimacula": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Mogisoplistus griseus": {
+"kind": "rename",
+"to": "Hoplosphyrum griseum"
+},
+"Mogoplistes griseus": {
+"kind": "rename",
+"to": "Hoplosphyrum griseum"
+},
+"Monarcha erythrostictus": {
+"kind": "rename",
+"to": "Monarcha castaneiventris"
+},
+"Montifringilla blanfordi": {
+"kind": "rename",
+"to": "Pyrgilauda blanfordi"
+},
+"Montifringilla taczanowskii": {
+"kind": "rename",
+"to": "Onychostruthus taczanowskii"
+},
+"Mugadina festiva": {
+"kind": "rename",
+"to": "Xeropsalta festiva"
+},
+"Muscicapa boehmi": {
+"kind": "rename",
+"to": "Myopornis boehmi"
+},
+"Muscicapa caerulescens": {
+"kind": "rename",
+"to": "Fraseria caerulescens"
+},
+"Muscicapa comitata": {
+"kind": "rename",
+"to": "Bradornis comitatus"
+},
+"Muscicapa infuscata": {
+"kind": "rename",
+"to": "Artomyias fuliginosa"
+},
+"Muscicapa lendu": {
+"kind": "rename",
+"to": "Fraseria lendu"
+},
+"Muscicapa olivascens": {
+"kind": "rename",
+"to": "Fraseria olivascens"
+},
+"Muscicapa tessmanni": {
+"kind": "rename",
+"to": "Fraseria tessmanni"
+},
+"Muscicapa ussheri": {
+"kind": "rename",
+"to": "Artomyias ussheri"
+},
+"Musophaga rossae": {
+"kind": "rename",
+"to": "Tauraco rossae"
+},
+"Mustela vison": {
+"kind": "rename",
+"to": "Neogale vison"
+},
+"Myioparus griseigularis": {
+"kind": "rename",
+"to": "Fraseria griseigularis"
+},
+"Myioparus plumbeus": {
+"kind": "rename",
+"to": "Fraseria plumbea"
+},
+"Myiothlypis mesoleuca": {
+"kind": "rename",
+"to": "Myiothlypis rivularis"
+},
+"Myiothlypis roraimae": {
+"kind": "rename",
+"to": "Myiothlypis bivittata"
+},
+"Myodes glareolus": {
+"kind": "rename",
+"to": "Clethrionomys glareolus"
+},
+"Myrmecocichla collaris": {
+"kind": "rename",
+"to": "Myrmecocichla arnotti"
+},
+"Myrmoborus berlepschi": {
+"kind": "rename",
+"to": "Myrmoborus lugubris"
+},
+"Myrmoborus stictopterus": {
+"kind": "rename",
+"to": "Myrmoborus lugubris"
+},
+"Myrmotherula heteroptera": {
+"kind": "rename",
+"to": "Myrmotherula iheringi"
+},
+"Myrmotherula luctuosa": {
+"kind": "rename",
+"to": "Myrmotherula axillaris"
+},
+"Myrmotherula obscura": {
+"kind": "rename",
+"to": "Myrmotherula ignota"
+},
+"Myrmotherula oreni": {
+"kind": "rename",
+"to": "Myrmotherula iheringi"
+},
+"Nannochordeiles pusillus": {
+"kind": "rename",
+"to": "Chordeiles pusillus"
+},
+"Neduba diminutiva": {
+"kind": "rename",
+"to": "Aglaothorax diminutivus"
+},
+"Nengetus coronatus": {
+"kind": "rename",
+"to": "Neoxolmis coronatus"
+},
+"Nengetus rufiventris": {
+"kind": "rename",
+"to": "Neoxolmis rufiventris"
+},
+"Neochmia modesta": {
+"kind": "rename",
+"to": "Emblema modestum"
+},
+"Neochmia ruficauda": {
+"kind": "rename",
+"to": "Emblema ruficauda"
+},
+"Neocossyphus finschi": {
+"kind": "rename",
+"to": "Stizorhina finschi"
+},
+"Neocossyphus fraseri": {
+"kind": "rename",
+"to": "Stizorhina fraseri"
+},
+"Neocrex colombiana": {
+"kind": "rename",
+"to": "Mustelirallus colombianus"
+},
+"Neocrex erythrops": {
+"kind": "rename",
+"to": "Mustelirallus erythrops"
+},
+"Neoniphon coruscum": {
+"kind": "rename",
+"to": "Neoniphon coruscus"
+},
+"Neoniphon marianus": {
+"kind": "rename",
+"to": "Flammeo marianus"
+},
+"Neoniphon vexillarium": {
+"kind": "rename",
+"to": "Neoniphon vexillarius"
+},
+"Neopelma chrysolophum": {
+"kind": "rename",
+"to": "Protopelma chrysolophum"
+},
+"Neosuthora davidiana": {
+"kind": "rename",
+"to": "Suthora davidiana"
+},
+"Neotibicen dealbatus": {
+"kind": "rename",
+"to": "Megatibicen dealbatus"
+},
+"Neovison vison": {
+"kind": "rename",
+"to": "Neogale vison"
+},
+"Nesasio solomonensis": {
+"kind": "rename",
+"to": "Asio solomonensis"
+},
+"Nesillas longicaudata": {
+"kind": "rename",
+"to": "Nesillas typica"
+},
+"Nesocharis capistrata": {
+"kind": "rename",
+"to": "Delacourella capistrata"
+},
+"Niceforonia laplacai": {
+"kind": "rename",
+"to": "Microkayla wettsteini"
+},
+"Niceforonia wettsteini": {
+"kind": "rename",
+"to": "Microkayla wettsteini"
+},
+"Nipponosemia fuscoplaga": {
+"kind": "rename",
+"to": "Vagitanus terminalis"
+},
+"Nipponosemia terminalis": {
+"kind": "rename",
+"to": "Vagitanus terminalis"
+},
+"Nipponosemia virecens": {
+"kind": "rename",
+"to": "Vagitanus virescens"
+},
+"Nipponosemia virescens": {
+"kind": "rename",
+"to": "Vagitanus virescens"
+},
+"Notopholia corrusca": {
+"kind": "rename",
+"to": "Notopholia corusca"
+},
+"Nyctibius bracteatus": {
+"kind": "rename",
+"to": "Phyllaemulor bracteatus"
+},
+"Nyctidromus hirundinaceus": {
+"kind": "rename",
+"to": "Nyctipolus hirundinaceus"
+},
+"Nyctidromus nigrescens": {
+"kind": "rename",
+"to": "Nyctipolus nigrescens"
+},
+"Nyctimystes brevipalmatus": {
+"kind": "rename",
+"to": "Sylvagemma brevipalmata"
+},
+"Nyctimystes infrafrenatus": {
+"kind": "rename",
+"to": "Sandyrana infrafrenata"
+},
+"Nyctimystes multicolor": {
+"kind": "rename",
+"to": "Sandyrana multicolor"
+},
+"Nymphargus balionota": {
+"kind": "rename",
+"to": "Nymphargus balionotus"
+},
+"Nystalus striatipectus": {
+"kind": "rename",
+"to": "Nystalus maculatus"
+},
+"Nystalus torridus": {
+"kind": "rename",
+"to": "Nystalus striolatus"
+},
+"Oceanodroma castro": {
+"kind": "rename",
+"to": "Hydrobates castro"
+},
+"Oceanodroma leucorhoa": {
+"kind": "rename",
+"to": "Hydrobates leucorhous"
+},
+"Ochthoeca diadema": {
+"kind": "rename",
+"to": "Silvicultrix diadema"
+},
+"Ochthoeca frontalis": {
+"kind": "rename",
+"to": "Silvicultrix frontalis"
+},
+"Ochthoeca jelskii": {
+"kind": "rename",
+"to": "Silvicultrix jelskii"
+},
+"Ochthoeca pulchella": {
+"kind": "rename",
+"to": "Silvicultrix pulchella"
+},
+"Ocreatus addae": {
+"kind": "rename",
+"to": "Ocreatus underwoodii"
+},
+"Ocreatus peruanus": {
+"kind": "rename",
+"to": "Ocreatus underwoodii"
+},
+"Odontophrynus salvatori": {
+"kind": "rename",
+"to": "Proceratophrys salvatori"
+},
+"Odontura aspericauda": {
+"kind": "rename",
+"to": "Odonturella aspericauda"
+},
+"Oedipoda azteca": {
+"kind": "rename",
+"to": "Lactista aztecus"
+},
+"Oenanthe heuglini": {
+"kind": "rename",
+"to": "Oenanthe heuglinii"
+},
+"Oenanthe warriae": {
+"kind": "rename",
+"to": "Oenanthe lugens"
+},
+"Okanagana arboraria": {
+"kind": "rename",
+"to": "Okanagana napa"
+},
+"Okanagana canadensis": {
+"kind": "rename",
+"to": "Okanagana noveboracensis"
+},
+"Okanagana hesperia": {
+"kind": "rename",
+"to": "Tibicinoides hesperia"
+},
+"Ololygon arduous": {
+"kind": "rename",
+"to": "Ololygon arduoa"
+},
+"Ololygon cruentoma": {
+"kind": "rename",
+"to": "Scinax cruentomma"
+},
+"Ololygon elaeochroa": {
+"kind": "rename",
+"to": "Scinax elaeochroa"
+},
+"Ololygon littoreus": {
+"kind": "rename",
+"to": "Ololygon littorea"
+},
+"Ololygon mirim": {
+"kind": "rename",
+"to": "Ololygon rizibilis"
+},
+"Onychorhynchus mexicanus": {
+"kind": "rename",
+"to": "Onychorhynchus coronatus"
+},
+"Onychorhynchus occidentalis": {
+"kind": "rename",
+"to": "Onychorhynchus coronatus"
+},
+"Orcharis saltator": {
+"kind": "rename",
+"to": "Hapithus saltator"
+},
+"Orchelimum agilis": {
+"kind": "rename",
+"to": "Orchelimum agile"
+},
+"Oreornis chrysogenys": {
+"kind": "rename",
+"to": "Meliphaga chrysogenys"
+},
+"Oressochen jubatus": {
+"kind": "rename",
+"to": "Neochen jubata"
+},
+"Oressochen melanopterus": {
+"kind": "rename",
+"to": "Chloephaga melanoptera"
+},
+"Orientopsaltria musica": {
+"kind": "rename",
+"to": "Orientopsaltria musicus"
+},
+"Ornebius griseus": {
+"kind": "rename",
+"to": "Hoplosphyrum griseum"
+},
+"Ornismya canivetii": {
+"kind": "rename",
+"to": "Cynanthus canivetii"
+},
+"Ornismya heloisa": {
+"kind": "rename",
+"to": "Selasphorus heloisa"
+},
+"Ornismya ricordii": {
+"kind": "rename",
+"to": "Riccordia ricordii"
+},
+"Orocharis luteolira": {
+"kind": "rename",
+"to": "Hapithus luteolira"
+},
+"Orocharis saltator": {
+"kind": "rename",
+"to": "Hapithus saltator"
+},
+"Orocharis vaginalis": {
+"kind": "rename",
+"to": "Carylla vaginalis"
+},
+"Ortalis remota": {
+"kind": "rename",
+"to": "Ortalis guttata"
+},
+"Oryzomys palustris": {
+"kind": "rename",
+"to": "Oryzomys texensis"
+},
+"Otaria byronia": {
+"kind": "rename",
+"to": "Otaria flavescens"
+},
+"Otocichla mupinensis": {
+"kind": "rename",
+"to": "Turdus mupinensis"
+},
+"Otus feae": {
+"kind": "rename",
+"to": "Otus senegalensis"
+},
+"Otus madagascariensis": {
+"kind": "rename",
+"to": "Otus rutilus"
+},
+"Oxypleura repanda": {
+"kind": "rename",
+"to": "Eopycna repanda"
+},
+"Oxyrhopus rusticus": {
+"kind": "rename",
+"to": "Paraphimophis rusticus"
+},
+"Oxyrrhopus rusticus": {
+"kind": "rename",
+"to": "Paraphimophis rusticus"
+},
+"Oxyura ferruginea": {
+"kind": "rename",
+"to": "Oxyura jamaicensis"
+},
+"Pachycephala fuliginosa": {
+"kind": "rename",
+"to": "Pachycephala pectoralis"
+},
+"Pachycephala fulvotincta": {
+"kind": "rename",
+"to": "Pachycephala calliope"
+},
+"Pachycephala johni": {
+"kind": "rename",
+"to": "Pachycephala griseonota"
+},
+"Pachyramphus xanthogenys": {
+"kind": "rename",
+"to": "Pachyramphus viridis"
+},
+"Pampa excellens": {
+"kind": "rename",
+"to": "Pampa curvipennis"
+},
+"Pampa pampa": {
+"kind": "rename",
+"to": "Pampa curvipennis"
+},
+"Pandion cristatus": {
+"kind": "rename",
+"to": "Pandion haliaetus"
+},
+"Pantherophis spiloides": {
+"kind": "rename",
+"to": "Pantherophis alleghaniensis"
+},
+"Papilio anchisiades": {
+"kind": "rename",
+"to": "Heraclides anchisiades"
+},
+"Papilio rumiko": {
+"kind": "rename",
+"to": "Heraclides rumiko"
+},
+"Papurana attigua": {
+"kind": "rename",
+"to": "Hylarana attigua"
+},
+"Papurana celebensis": {
+"kind": "rename",
+"to": "Hylarana celebensis"
+},
+"Papurana daemeli": {
+"kind": "rename",
+"to": "Hylarana daemeli"
+},
+"Papurana elberti": {
+"kind": "rename",
+"to": "Hylarana elberti"
+},
+"Papurana garritor": {
+"kind": "rename",
+"to": "Hylarana garritor"
+},
+"Papurana papua": {
+"kind": "rename",
+"to": "Hylarana papua"
+},
+"Paradisaea rudolphi": {
+"kind": "rename",
+"to": "Paradisornis rudolphi"
+},
+"Paradoxornis webbianus": {
+"kind": "rename",
+"to": "Suthora webbiana"
+},
+"Paradoxurus musangus": {
+"kind": "rename",
+"to": "Paradoxurus musanga"
+},
+"Paratrigonidium chloropodum": {
+"kind": "rename",
+"to": "Abstrigonidium chloropodum"
+},
+"Pardaliparus amabilis": {
+"kind": "rename",
+"to": "Periparus amabilis"
+},
+"Pardaliparus elegans": {
+"kind": "rename",
+"to": "Periparus elegans"
+},
+"Pardaliparus venustulus": {
+"kind": "rename",
+"to": "Periparus venustulus"
+},
+"Paroaria cervicalis": {
+"kind": "rename",
+"to": "Paroaria gularis"
+},
+"Paroaria xinguensis": {
+"kind": "rename",
+"to": "Paroaria baeri"
+},
+"Parophasma galinieri": {
+"kind": "rename",
+"to": "Sylvia galinieri"
+},
+"Parus minor": {
+"kind": "rename",
+"to": "Parus cinereus"
+},
+"Parvipsitta porphyrocephala": {
+"kind": "rename",
+"to": "Psitteuteles porphyrocephalus"
+},
+"Parvipsitta pusilla": {
+"kind": "rename",
+"to": "Psitteuteles pusillus"
+},
+"Passerella megarhyncha": {
+"kind": "rename",
+"to": "Passerella iliaca"
+},
+"Passerella schistacea": {
+"kind": "rename",
+"to": "Passerella iliaca"
+},
+"Passerella unalaschcensis": {
+"kind": "rename",
+"to": "Passerella iliaca"
+},
+"Pauropsalta aquilus": {
+"kind": "rename",
+"to": "Falcatpsalta aquila"
+},
+"Pauropsalta mimica": {
+"kind": "rename",
+"to": "Afromelampsalta mimica"
+},
+"Pauropsalta tibialis": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Pauxi tomentosa": {
+"kind": "rename",
+"to": "Mitu tomentosum"
+},
+"Pauxi tuberosa": {
+"kind": "rename",
+"to": "Mitu tuberosum"
+},
+"Peliperdix albogularis": {
+"kind": "rename",
+"to": "Campocolinus albogularis"
+},
+"Peliperdix coqui": {
+"kind": "rename",
+"to": "Campocolinus coqui"
+},
+"Peliperdix schlegelii": {
+"kind": "rename",
+"to": "Campocolinus schlegelii"
+},
+"Peliperdix sephaena": {
+"kind": "rename",
+"to": "Ortygornis sephaena"
+},
+"Pelodytes hespericus": {
+"kind": "rename",
+"to": "Pelodytes punctatus"
+},
+"Pelophylax bedriagae": {
+"kind": "rename",
+"to": "Pelophylax ridibundus"
+},
+"Pelophylax bergeri": {
+"kind": "rename",
+"to": "Pelophylax lessonae"
+},
+"Pelophylax cypriensis": {
+"kind": "rename",
+"to": "Pelophylax ridibundus"
+},
+"Pelophylax kurtmuelleri": {
+"kind": "rename",
+"to": "Pelophylax ridibundus"
+},
+"Peneoenanthe pulverulenta": {
+"kind": "rename",
+"to": "Melanodryas pulverulenta"
+},
+"Peneothello bimaculata": {
+"kind": "rename",
+"to": "Melanodryas bimaculata"
+},
+"Peneothello cryptoleuca": {
+"kind": "rename",
+"to": "Melanodryas cryptoleuca"
+},
+"Peneothello cyanus": {
+"kind": "rename",
+"to": "Melanodryas cyanus"
+},
+"Peneothello pulverulenta": {
+"kind": "rename",
+"to": "Melanodryas pulverulenta"
+},
+"Peneothello sigillata": {
+"kind": "rename",
+"to": "Melanodryas sigillata"
+},
+"Percnostola fortis": {
+"kind": "rename",
+"to": "Hafferia fortis"
+},
+"Percnostola goeldii": {
+"kind": "rename",
+"to": "Akletos goeldii"
+},
+"Percnostola immaculata": {
+"kind": "rename",
+"to": "Hafferia immaculata"
+},
+"Percnostola melanoceps": {
+"kind": "rename",
+"to": "Akletos melanoceps"
+},
+"Percnostola minor": {
+"kind": "rename",
+"to": "Percnostola rufifrons"
+},
+"Percnostola subcristata": {
+"kind": "rename",
+"to": "Percnostola rufifrons"
+},
+"Percnostola zeledoni": {
+"kind": "rename",
+"to": "Hafferia zeledoni"
+},
+"Pericallia matronula": {
+"kind": "rename",
+"to": "Arctia matronula"
+},
+"Pericrocotus speciosus": {
+"kind": "rename",
+"to": "Pericrocotus flammeus"
+},
+"Petrochelidon fuliginosa": {
+"kind": "rename",
+"to": "Atronanus fuliginosus"
+},
+"Phaeomyias murina": {
+"kind": "rename",
+"to": "Nesotriccus murinus"
+},
+"Phaeomyias tumbezana": {
+"kind": "rename",
+"to": "Nesotriccus tumbezanus"
+},
+"Phaethornis major": {
+"kind": "rename",
+"to": "Phaethornis bourcieri"
+},
+"Phaethornis maranhaoensis": {
+"kind": "rename",
+"to": "Phaethornis nattereri"
+},
+"Phaethornis margarettae": {
+"kind": "rename",
+"to": "Phaethornis malaris"
+},
+"Phalacrocorax auritus": {
+"kind": "rename",
+"to": "Nannopterum auritum"
+},
+"Phalacrocorax brasilianus": {
+"kind": "rename",
+"to": "Nannopterum brasilianum"
+},
+"Phalacrocorax lucidus": {
+"kind": "rename",
+"to": "Phalacrocorax carbo"
+},
+"Phalanger orientalis": {
+"kind": "rename",
+"to": "Phalanger breviceps"
+},
+"Phalcoboenus albogularis": {
+"kind": "rename",
+"to": "Daptrius albogularis"
+},
+"Phalcoboenus australis": {
+"kind": "rename",
+"to": "Daptrius australis"
+},
+"Phalcoboenus carunculatus": {
+"kind": "rename",
+"to": "Daptrius carunculatus"
+},
+"Phalcoboenus megalopterus": {
+"kind": "rename",
+"to": "Daptrius megalopterus"
+},
+"Pheidole noda": {
+"kind": "rename",
+"to": "Pheidole nodus"
+},
+"Phibalura boliviana": {
+"kind": "rename",
+"to": "Phibalura flavirostris"
+},
+"Phigys solitarius": {
+"kind": "rename",
+"to": "Vini solitaria"
+},
+"Philautus sanctisilvaticus": {
+"kind": "rename",
+"to": "Raorchestes sanctisilvaticus"
+},
+"Philemon novaeguineae": {
+"kind": "rename",
+"to": "Philemon buceroides"
+},
+"Philemon yorki": {
+"kind": "rename",
+"to": "Philemon buceroides"
+},
+"Philomachus pugnax": {
+"kind": "rename",
+"to": "Calidris pugnax"
+},
+"Philoria sphagnicolus": {
+"kind": "rename",
+"to": "Philoria sphagnicola"
+},
+"Philydor erythrocercum": {
+"kind": "rename",
+"to": "Neophilydor erythrocercum"
+},
+"Philydor erythropterum": {
+"kind": "rename",
+"to": "Dendroma erythroptera"
+},
+"Philydor fuscipenne": {
+"kind": "rename",
+"to": "Neophilydor fuscipenne"
+},
+"Philydor rufum": {
+"kind": "rename",
+"to": "Dendroma rufa"
+},
+"Phlyctimantis leonardi": {
+"kind": "rename",
+"to": "Hylambates leonardi"
+},
+"Phlyctimantis maculatus": {
+"kind": "rename",
+"to": "Hylambates maculatus"
+},
+"Phlyctimantis verrucosus": {
+"kind": "rename",
+"to": "Hylambates verrucosus"
+},
+"Phodilus prigoginei": {
+"kind": "rename",
+"to": "Tyto prigoginei"
+},
+"Phoeniculus castaneiceps": {
+"kind": "rename",
+"to": "Rhinopomastus castaneiceps"
+},
+"Phoeniculus granti": {
+"kind": "rename",
+"to": "Phoeniculus damarensis"
+},
+"Pholidoptera rhodopensis": {
+"kind": "rename",
+"to": "Pholidoptera aptera"
+},
+"Phrynopus laplacai": {
+"kind": "rename",
+"to": "Microkayla wettsteini"
+},
+"Phrynopus wettsteini": {
+"kind": "rename",
+"to": "Microkayla wettsteini"
+},
+"Phyllastrephus alfredi": {
+"kind": "rename",
+"to": "Phyllastrephus flavostriatus"
+},
+"Phyllastrephus placidus": {
+"kind": "rename",
+"to": "Phyllastrephus cabanisi"
+},
+"Phyllobius albomarginatus": {
+"kind": "rename",
+"to": "Boana albomarginata"
+},
+"Phyllomyias burmeisteri": {
+"kind": "rename",
+"to": "Acrochordopus burmeisteri"
+},
+"Phyllomyias cinereiceps": {
+"kind": "rename",
+"to": "Tyranniscus cinereiceps"
+},
+"Phyllomyias nigrocapillus": {
+"kind": "rename",
+"to": "Tyranniscus nigrocapillus"
+},
+"Phyllomyias uropygialis": {
+"kind": "rename",
+"to": "Tyranniscus uropygialis"
+},
+"Phyllomyias zeledoni": {
+"kind": "rename",
+"to": "Acrochordopus zeledoni"
+},
+"Phylloscartes difficilis": {
+"kind": "rename",
+"to": "Pogonotriccus difficilis"
+},
+"Phylloscartes eximius": {
+"kind": "rename",
+"to": "Pogonotriccus eximius"
+},
+"Phylloscartes lanyoni": {
+"kind": "rename",
+"to": "Pogonotriccus lanyoni"
+},
+"Phylloscartes ophthalmicus": {
+"kind": "rename",
+"to": "Pogonotriccus ophthalmicus"
+},
+"Phylloscartes paulista": {
+"kind": "rename",
+"to": "Pogonotriccus paulista"
+},
+"Phylloscartes poecilotis": {
+"kind": "rename",
+"to": "Pogonotriccus poecilotis"
+},
+"Phylloscopus occisinensis": {
+"kind": "rename",
+"to": "Phylloscopus affinis"
+},
+"Physalaemus cuqui": {
+"kind": "rename",
+"to": "Physalaemus albonotatus"
+},
+"Pica nuttalli": {
+"kind": "rename",
+"to": "Pica nuttallii"
+},
+"Picoides pubescens": {
+"kind": "rename",
+"to": "Dryobates pubescens"
+},
+"Picoides stricklandi": {
+"kind": "rename",
+"to": "Leuconotopicus stricklandi"
+},
+"Picoides villosus": {
+"kind": "rename",
+"to": "Leuconotopicus villosus"
+},
+"Piculus capistratus": {
+"kind": "rename",
+"to": "Piculus chrysochloros"
+},
+"Piculus laemostictus": {
+"kind": "rename",
+"to": "Piculus chrysochloros"
+},
+"Piculus paraensis": {
+"kind": "rename",
+"to": "Piculus chrysochloros"
+},
+"Piculus polyzonus": {
+"kind": "rename",
+"to": "Piculus chrysochloros"
+},
+"Picumnus buffonii": {
+"kind": "rename",
+"to": "Picumnus exilis"
+},
+"Picumnus nigropunctatus": {
+"kind": "rename",
+"to": "Picumnus exilis"
+},
+"Picumnus pernambucensis": {
+"kind": "rename",
+"to": "Picumnus exilis"
+},
+"Picumnus undulatus": {
+"kind": "rename",
+"to": "Picumnus exilis"
+},
+"Picus dedemi": {
+"kind": "rename",
+"to": "Picus canus"
+},
+"Pionus reichenowi": {
+"kind": "rename",
+"to": "Pionus menstruus"
+},
+"Pionus seniloides": {
+"kind": "rename",
+"to": "Pionus tumultuosus"
+},
+"Pipistrellus abramus": {
+"kind": "rename",
+"to": "Alionoctula abramus"
+},
+"Pipistrellus javanicus": {
+"kind": "rename",
+"to": "Alionoctula javanica"
+},
+"Pipistrellus tenuis": {
+"kind": "rename",
+"to": "Alionoctula tenuis"
+},
+"Pipraeidea bonariensis": {
+"kind": "rename",
+"to": "Rauenia bonariensis"
+},
+"Piranga hepatica": {
+"kind": "rename",
+"to": "Piranga flava"
+},
+"Piranga lutea": {
+"kind": "rename",
+"to": "Piranga flava"
+},
+"Pitangus lictor": {
+"kind": "rename",
+"to": "Philohydor lictor"
+},
+"Platycleis grisca": {
+"kind": "rename",
+"to": "Platycleis grisea"
+},
+"Platycleis kraussi": {
+"kind": "rename",
+"to": "Bicolorana kraussi"
+},
+"Platycleis tessellata": {
+"kind": "rename",
+"to": "Tessellana tessellata"
+},
+"Platylactista azteca": {
+"kind": "rename",
+"to": "Lactista aztecus"
+},
+"Platymeris biguttata": {
+"kind": "rename",
+"to": "Platymeris biguttatus"
+},
+"Platypleura arabica": {
+"kind": "rename",
+"to": "Asianopleura arabica"
+},
+"Platypleura basifolia": {
+"kind": "rename",
+"to": "Dyticopycna semiclara"
+},
+"Platypleura congrex": {
+"kind": "rename",
+"to": "Eopycna repanda"
+},
+"Platypleura fulvigera": {
+"kind": "rename",
+"to": "Asianopleura fulvigera"
+},
+"Platypleura hilpa": {
+"kind": "rename",
+"to": "Asianopleura hilpa"
+},
+"Platypleura interna": {
+"kind": "rename",
+"to": "Eopycna repanda"
+},
+"Platypleura kaempferi": {
+"kind": "rename",
+"to": "Planopleura kaempferi"
+},
+"Platypleura kampferi": {
+"kind": "rename",
+"to": "Yezoterpnosia vacua"
+},
+"Platypleura mira": {
+"kind": "rename",
+"to": "Asianopleura mira"
+},
+"Platypleura nepanda": {
+"kind": "rename",
+"to": "Eopycna repanda"
+},
+"Platypleura nobilis": {
+"kind": "rename",
+"to": "Neoplatypleura nobilis"
+},
+"Platypleura octoguttata": {
+"kind": "rename",
+"to": "Asianopleura octoguttata"
+},
+"Platypleura phalaenoides": {
+"kind": "rename",
+"to": "Eopycna repanda"
+},
+"Platypleura repanda": {
+"kind": "rename",
+"to": "Eopycna repanda"
+},
+"Platypleura semiclara": {
+"kind": "rename",
+"to": "Dyticopycna semiclara"
+},
+"Platysteira castanea": {
+"kind": "rename",
+"to": "Dyaphorophyia castanea"
+},
+"Platysteira hormophora": {
+"kind": "rename",
+"to": "Dyaphorophyia hormophora"
+},
+"Platysteira tonsa": {
+"kind": "rename",
+"to": "Dyaphorophyia tonsa"
+},
+"Plecturocebus discolor": {
+"kind": "rename",
+"to": "Plecturocebus leucometopus"
+},
+"Ploceus superciliosus": {
+"kind": "rename",
+"to": "Pachyphantes superciliosus"
+},
+"Pnoepyga mutica": {
+"kind": "rename",
+"to": "Pnoepyga albiventer"
+},
+"Podager nacunda": {
+"kind": "rename",
+"to": "Chordeiles nacunda"
+},
+"Podicephorus major": {
+"kind": "rename",
+"to": "Podiceps major"
+},
+"Poecilodryas brachyura": {
+"kind": "rename",
+"to": "Leucophantes brachyurus"
+},
+"Poecilodryas placens": {
+"kind": "rename",
+"to": "Eopsaltria placens"
+},
+"Poeoptera femoralis": {
+"kind": "rename",
+"to": "Arizelopsar femoralis"
+},
+"Poeoptera sharpii": {
+"kind": "rename",
+"to": "Pholia sharpii"
+},
+"Polihierax insignis": {
+"kind": "rename",
+"to": "Neohierax insignis"
+},
+"Poliolophus urostictus": {
+"kind": "rename",
+"to": "Microtarsus urostictus"
+},
+"Polioptila atricapilla": {
+"kind": "rename",
+"to": "Polioptila plumbea"
+},
+"Polioptila attenboroughi": {
+"kind": "rename",
+"to": "Polioptila paraensis"
+},
+"Polioptila facilis": {
+"kind": "rename",
+"to": "Polioptila paraensis"
+},
+"Polioptila innotata": {
+"kind": "rename",
+"to": "Polioptila plumbea"
+},
+"Polioptila parvirostris": {
+"kind": "rename",
+"to": "Polioptila plumbea"
+},
+"Polioxolmis rufipennis": {
+"kind": "rename",
+"to": "Cnemarchus rufipennis"
+},
+"Polyerata fimbriata": {
+"kind": "rename",
+"to": "Chionomesa fimbriata"
+},
+"Polypedates owstoni": {
+"kind": "rename",
+"to": "Zhangixalus owstoni"
+},
+"Pomponia brevialata": {
+"kind": "rename",
+"to": "Trombonia brevialata"
+},
+"Pomponia cinctimana": {
+"kind": "rename",
+"to": "Trombonia cinctimana"
+},
+"Pomponia curvata": {
+"kind": "rename",
+"to": "Trombonia curvata"
+},
+"Pomponia cyanea": {
+"kind": "rename",
+"to": "Ottugia cyanea"
+},
+"Pomponia dolosa": {
+"kind": "rename",
+"to": "Trombonia dolosa"
+},
+"Pomponia linearis": {
+"kind": "rename",
+"to": "Trombonia linearis"
+},
+"Pomponia namtokola": {
+"kind": "rename",
+"to": "Trombonia namtokola"
+},
+"Pomponia piceata": {
+"kind": "rename",
+"to": "Trombonia piceata"
+},
+"Pomponia ponderosa": {
+"kind": "rename",
+"to": "Trombonia ponderosa"
+},
+"Pomponia pseudolinearis": {
+"kind": "rename",
+"to": "Trombonia pseudolinearis"
+},
+"Pomponia scitula": {
+"kind": "rename",
+"to": "Songga scitula"
+},
+"Pomponia subtilita": {
+"kind": "rename",
+"to": "Trombonia subtilita"
+},
+"Pomponia tricornisa": {
+"kind": "rename",
+"to": "Trombonia tricornisa"
+},
+"Poospizopsis hypochondria": {
+"kind": "rename",
+"to": "Poospizopsis hypocondria"
+},
+"Porphyrio indicus": {
+"kind": "lump",
+"to": "Porphyrio porphyrio"
+},
+"Porphyrio madagascariensis": {
+"kind": "lump",
+"to": "Porphyrio porphyrio"
+},
+"Porphyrio melanotus": {
+"kind": "lump",
+"to": "Porphyrio porphyrio"
+},
+"Porphyrio poliocephalus": {
+"kind": "lump",
+"to": "Porphyrio porphyrio"
+},
+"Porphyrio pulverulentus": {
+"kind": "lump",
+"to": "Porphyrio porphyrio"
+},
+"Porphyrospiza alaudina": {
+"kind": "rename",
+"to": "Rhopospina alaudina"
+},
+"Porphyrospiza caerulescens": {
+"kind": "rename",
+"to": "Rhopospina caerulescens"
+},
+"Porphyrospiza carbonaria": {
+"kind": "rename",
+"to": "Rhopospina carbonaria"
+},
+"Porzana cinerea": {
+"kind": "rename",
+"to": "Poliolimnas cinereus"
+},
+"Porzana fusca": {
+"kind": "rename",
+"to": "Zapornia fusca"
+},
+"Porzana spiloptera": {
+"kind": "rename",
+"to": "Laterallus spiloptera"
+},
+"Prinia melanops": {
+"kind": "rename",
+"to": "Prinia bairdii"
+},
+"Prionochilus olivaceus": {
+"kind": "rename",
+"to": "Pachyglossa olivacea"
+},
+"Pristimantis subsigillatus": {
+"kind": "rename",
+"to": "Pristimantis milpe"
+},
+"Psalmocharias quaerula": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Pselliophorus tibialis": {
+"kind": "rename",
+"to": "Atlapetes tibialis"
+},
+"Psephotus chrysopterygius": {
+"kind": "rename",
+"to": "Psephotellus chrysopterygius"
+},
+"Psephotus varius": {
+"kind": "rename",
+"to": "Psephotellus varius"
+},
+"Pseudacris hypochondriaca": {
+"kind": "rename",
+"to": "Pseudacris regilla"
+},
+"Pseudacris sierra": {
+"kind": "rename",
+"to": "Pseudacris regilla"
+},
+"Pseudeos cardinalis": {
+"kind": "rename",
+"to": "Chalcopsitta cardinalis"
+},
+"Pseudeos fuscata": {
+"kind": "rename",
+"to": "Chalcopsitta fuscata"
+},
+"Pseudoboa rustica": {
+"kind": "rename",
+"to": "Paraphimophis rusticus"
+},
+"Pseudocallulops pullifer": {
+"kind": "rename",
+"to": "Asterophrys pullifer"
+},
+"Pseudophyllus ligatus": {
+"kind": "rename",
+"to": "Rhomboptera ligata"
+},
+"Pseudoscops grammicus": {
+"kind": "rename",
+"to": "Asio grammicus"
+},
+"Psilorhinus morio": {
+"kind": "rename",
+"to": "Cyanocorax morio"
+},
+"Psittacara acuticaudatus": {
+"kind": "rename",
+"to": "Thectocercus acuticaudatus"
+},
+"Psittacara rubritorquis": {
+"kind": "rename",
+"to": "Psittacara holochlorus"
+},
+"Psittaculirostris desmarestii": {
+"kind": "rename",
+"to": "Cyclopsitta desmarestii"
+},
+"Psittaculirostris edwardsii": {
+"kind": "rename",
+"to": "Cyclopsitta edwardsii"
+},
+"Psittaculirostris salvadorii": {
+"kind": "rename",
+"to": "Cyclopsitta salvadorii"
+},
+"Psitteuteles goldiei": {
+"kind": "rename",
+"to": "Glossoptilus goldiei"
+},
+"Psittiparus bakeri": {
+"kind": "rename",
+"to": "Paradoxornis bakeri"
+},
+"Psittiparus gularis": {
+"kind": "rename",
+"to": "Paradoxornis gularis"
+},
+"Psittiparus margaritae": {
+"kind": "rename",
+"to": "Paradoxornis margaritae"
+},
+"Psittiparus ruficeps": {
+"kind": "rename",
+"to": "Paradoxornis ruficeps"
+},
+"Psophia dextralis": {
+"kind": "rename",
+"to": "Psophia viridis"
+},
+"Psophia interjecta": {
+"kind": "rename",
+"to": "Psophia viridis"
+},
+"Psophia obscura": {
+"kind": "rename",
+"to": "Psophia viridis"
+},
+"Psophia ochroptera": {
+"kind": "rename",
+"to": "Psophia crepitans"
+},
+"Psophocichla litsitsirupa": {
+"kind": "rename",
+"to": "Turdus litsitsirupa"
+},
+"Psophodes leucogaster": {
+"kind": "rename",
+"to": "Psophodes nigrogularis"
+},
+"Psychrophrynella wettsteini": {
+"kind": "rename",
+"to": "Microkayla wettsteini"
+},
+"Pternistis atrifrons": {
+"kind": "rename",
+"to": "Pternistis castaneicollis"
+},
+"Pterodichopetala hypsibates": {
+"kind": "rename",
+"to": "Tedcohnia hypsibates"
+},
+"Pterodichopetala padrisima": {
+"kind": "rename",
+"to": "Tedcohnia padrisima"
+},
+"Pterodichopetala pityophila": {
+"kind": "rename",
+"to": "Tedcohnia pityophila"
+},
+"Pteroglossus beauharnaesii": {
+"kind": "rename",
+"to": "Pteroglossus beauharnaisii"
+},
+"Pteroglossus flavirostris": {
+"kind": "rename",
+"to": "Pteroglossus azara"
+},
+"Pteroglossus mariae": {
+"kind": "rename",
+"to": "Pteroglossus azara"
+},
+"Pteroglossus sanguineus": {
+"kind": "rename",
+"to": "Pteroglossus erythropygius"
+},
+"Pteronemobius heydeni": {
+"kind": "rename",
+"to": "Pteronemobius heydenii"
+},
+"Pteronotus psilotis": {
+"kind": "rename",
+"to": "Pteronotus personatus"
+},
+"Pteropus giganteus": {
+"kind": "rename",
+"to": "Pteropus medius"
+},
+"Pteruthius annamensis": {
+"kind": "rename",
+"to": "Pteruthius aeralatus"
+},
+"Pteruthius ripleyi": {
+"kind": "rename",
+"to": "Pteruthius aeralatus"
+},
+"Ptilinopus bernsteinii": {
+"kind": "rename",
+"to": "Megaloprepia formosa"
+},
+"Ptilinopus epius": {
+"kind": "rename",
+"to": "Ramphiculus gularis"
+},
+"Ptilinopus fischeri": {
+"kind": "rename",
+"to": "Ramphiculus fischeri"
+},
+"Ptilinopus gularis": {
+"kind": "rename",
+"to": "Ramphiculus gularis"
+},
+"Ptilinopus holosericea": {
+"kind": "rename",
+"to": "Ptilinopus holosericeus"
+},
+"Ptilinopus jambu": {
+"kind": "rename",
+"to": "Ramphiculus jambu"
+},
+"Ptilinopus leclancheri": {
+"kind": "rename",
+"to": "Ramphiculus leclancheri"
+},
+"Ptilinopus magnificus": {
+"kind": "rename",
+"to": "Megaloprepia magnifica"
+},
+"Ptilinopus mangoliensis": {
+"kind": "rename",
+"to": "Ramphiculus mangoliensis"
+},
+"Ptilinopus marchei": {
+"kind": "rename",
+"to": "Ramphiculus marchei"
+},
+"Ptilinopus merrilli": {
+"kind": "rename",
+"to": "Ramphiculus merrilli"
+},
+"Ptilinopus occipitalis": {
+"kind": "rename",
+"to": "Ramphiculus occipitalis"
+},
+"Ptilinopus subgularis": {
+"kind": "rename",
+"to": "Ramphiculus subgularis"
+},
+"Puffinus creatopus": {
+"kind": "rename",
+"to": "Ardenna creatopus"
+},
+"Puffinus mauretanicus": {
+"kind": "rename",
+"to": "Puffinus yelkouan"
+},
+"Pulchrana baramica": {
+"kind": "rename",
+"to": "Hylarana baramica"
+},
+"Pulchrana glandulosa": {
+"kind": "rename",
+"to": "Hylarana glandulosa"
+},
+"Pulchrana grandocula": {
+"kind": "rename",
+"to": "Hylarana grandocula"
+},
+"Pulchrana laterimaculata": {
+"kind": "rename",
+"to": "Hylarana laterimaculata"
+},
+"Pulchrana mangyanum": {
+"kind": "rename",
+"to": "Hylarana mangyanum"
+},
+"Pulchrana picturata": {
+"kind": "rename",
+"to": "Hylarana picturata"
+},
+"Pulchrana rawa": {
+"kind": "rename",
+"to": "Hylarana rawa"
+},
+"Pulchrana signata": {
+"kind": "rename",
+"to": "Hylarana signata"
+},
+"Pulchrana similis": {
+"kind": "rename",
+"to": "Hylarana similis"
+},
+"Purana apicalis": {
+"kind": "rename",
+"to": "Formosemia apicalis"
+},
+"Pycna concinna": {
+"kind": "rename",
+"to": "Eopycna concinna"
+},
+"Pycna repanda": {
+"kind": "rename",
+"to": "Eopycna repanda"
+},
+"Pycna semiclara": {
+"kind": "rename",
+"to": "Dyticopycna semiclara"
+},
+"Pycnogaster cucullatus": {
+"kind": "rename",
+"to": "Pycnogaster cucullata"
+},
+"Pycnoides semiclara": {
+"kind": "rename",
+"to": "Dyticopycna semiclara"
+},
+"Pycnonotus atriceps": {
+"kind": "rename",
+"to": "Microtarsus melanocephalos"
+},
+"Pycnonotus cyaniventris": {
+"kind": "rename",
+"to": "Rubigula cyaniventris"
+},
+"Pycnonotus dodsoni": {
+"kind": "rename",
+"to": "Pycnonotus barbatus"
+},
+"Pycnonotus erythropthalmos": {
+"kind": "rename",
+"to": "Rubigula erythropthalmos"
+},
+"Pycnonotus eutilotus": {
+"kind": "rename",
+"to": "Microtarsus eutilotus"
+},
+"Pycnonotus fuscoflavescens": {
+"kind": "rename",
+"to": "Microtarsus fuscoflavescens"
+},
+"Pycnonotus leucogrammicus": {
+"kind": "rename",
+"to": "Ixos leucogrammicus"
+},
+"Pycnonotus priocephalus": {
+"kind": "rename",
+"to": "Microtarsus priocephalus"
+},
+"Pycnonotus somaliensis": {
+"kind": "rename",
+"to": "Pycnonotus barbatus"
+},
+"Pycnonotus squamatus": {
+"kind": "rename",
+"to": "Rubigula squamata"
+},
+"Pycnonotus striatus": {
+"kind": "rename",
+"to": "Alcurus striatus"
+},
+"Pycnonotus tricolor": {
+"kind": "rename",
+"to": "Pycnonotus barbatus"
+},
+"Pycnonotus urostictus": {
+"kind": "rename",
+"to": "Microtarsus urostictus"
+},
+"Pycnopygius cinereus": {
+"kind": "rename",
+"to": "Pinarostola cinerea"
+},
+"Pycnopygius ixoides": {
+"kind": "rename",
+"to": "Pinarostola ixoides"
+},
+"Pyriglena pernambucensis": {
+"kind": "rename",
+"to": "Pyriglena leuconota"
+},
+"Pyrocephalus obscurus": {
+"kind": "rename",
+"to": "Pyrocephalus rubinus"
+},
+"Pyrrhura anerythra": {
+"kind": "rename",
+"to": "Pyrrhura lepida"
+},
+"Pyrrhura coerulescens": {
+"kind": "rename",
+"to": "Pyrrhura lepida"
+},
+"Pyrrhura pallescens": {
+"kind": "rename",
+"to": "Pyrrhura amazonum"
+},
+"Pyrroglaux podargina": {
+"kind": "rename",
+"to": "Otus podarginus"
+},
+"Pyxicephalus rufescens": {
+"kind": "rename",
+"to": "Minervarya rufescens"
+},
+"Quoyornis georgianus": {
+"kind": "rename",
+"to": "Eopsaltria georgiana"
+},
+"Rallinus fasciata": {
+"kind": "rename",
+"to": "Rallina fasciata"
+},
+"Rallinus tricolor": {
+"kind": "rename",
+"to": "Rallina tricolor"
+},
+"Ramphastos citreolaemus": {
+"kind": "rename",
+"to": "Ramphastos vitellinus"
+},
+"Ramphastos swainsonii": {
+"kind": "rename",
+"to": "Ramphastos ambiguus"
+},
+"Ramphocelus bresilius": {
+"kind": "rename",
+"to": "Ramphocelus bresilia"
+},
+"Ramphocelus icteronotus": {
+"kind": "rename",
+"to": "Ramphocelus flammigerus"
+},
+"Rana aurea": {
+"kind": "rename",
+"to": "Ranoidea aurea"
+},
+"Rana brevipalmata": {
+"kind": "rename",
+"to": "Minervarya brevipalmata"
+},
+"Rana esculenta": {
+"kind": "rename",
+"to": "Pelophylax esculentus"
+},
+"Rana perezi": {
+"kind": "rename",
+"to": "Pelophylax perezi"
+},
+"Rana rufescens": {
+"kind": "rename",
+"to": "Minervarya rufescens"
+},
+"Rana syhadrensis": {
+"kind": "rename",
+"to": "Minervarya syhadrensis"
+},
+"Ranhyla aurea": {
+"kind": "rename",
+"to": "Ranoidea aurea"
+},
+"Ranoidea alboguttata": {
+"kind": "rename",
+"to": "Cyclorana alboguttata"
+},
+"Ranoidea australis": {
+"kind": "rename",
+"to": "Cyclorana australis"
+},
+"Ranoidea barringtonensis": {
+"kind": "rename",
+"to": "Dryopsophus barringtonensis"
+},
+"Ranoidea bella": {
+"kind": "rename",
+"to": "Chlorohyla bella"
+},
+"Ranoidea booroolongensis": {
+"kind": "rename",
+"to": "Rhyaconastes booroolongensis"
+},
+"Ranoidea brevipes": {
+"kind": "rename",
+"to": "Cyclorana brevipes"
+},
+"Ranoidea caerulea": {
+"kind": "rename",
+"to": "Pelodryas caerulea"
+},
+"Ranoidea chloris": {
+"kind": "rename",
+"to": "Chlorohyla chloris"
+},
+"Ranoidea citropa": {
+"kind": "rename",
+"to": "Dryopsophus citropa"
+},
+"Ranoidea cryptotis": {
+"kind": "rename",
+"to": "Cyclorana cryptotis"
+},
+"Ranoidea cultripes": {
+"kind": "rename",
+"to": "Cyclorana cultripes"
+},
+"Ranoidea daviesae": {
+"kind": "rename",
+"to": "Dryopsophus daviesae"
+},
+"Ranoidea elkeae": {
+"kind": "rename",
+"to": "Chlorohyla elkeae"
+},
+"Ranoidea eucnemis": {
+"kind": "rename",
+"to": "Spicicalyx eucnemis"
+},
+"Ranoidea genimaculata": {
+"kind": "rename",
+"to": "Spicicalyx genimaculata"
+},
+"Ranoidea gracilenta": {
+"kind": "rename",
+"to": "Chlorohyla gracilenta"
+},
+"Ranoidea jacksoniensis": {
+"kind": "rename",
+"to": "Ranoidea aurea"
+},
+"Ranoidea jungguy": {
+"kind": "rename",
+"to": "Rhyaconastes jungguy"
+},
+"Ranoidea lesueuri": {
+"kind": "rename",
+"to": "Rhyaconastes lesueuri"
+},
+"Ranoidea longipes": {
+"kind": "rename",
+"to": "Cyclorana longipes"
+},
+"Ranoidea maculosa": {
+"kind": "rename",
+"to": "Cyclorana maculosa"
+},
+"Ranoidea major": {
+"kind": "rename",
+"to": "Ranoidea raniformis"
+},
+"Ranoidea manya": {
+"kind": "rename",
+"to": "Cyclorana manya"
+},
+"Ranoidea myola": {
+"kind": "rename",
+"to": "Spicicalyx myola"
+},
+"Ranoidea nudidigita": {
+"kind": "rename",
+"to": "Dryopsophus nudidigitus"
+},
+"Ranoidea pearsoniana": {
+"kind": "rename",
+"to": "Dryopsophus pearsonianus"
+},
+"Ranoidea phyllochroa": {
+"kind": "rename",
+"to": "Dryopsophus phyllochrous"
+},
+"Ranoidea platycephala": {
+"kind": "rename",
+"to": "Cyclorana platycephala"
+},
+"Ranoidea resplendens": {
+"kind": "rename",
+"to": "Ranoidea aurea"
+},
+"Ranoidea rheocola": {
+"kind": "rename",
+"to": "Mosleyia rheocola"
+},
+"Ranoidea serrata": {
+"kind": "rename",
+"to": "Spicicalyx serrata"
+},
+"Ranoidea splendida": {
+"kind": "rename",
+"to": "Pelodryas splendida"
+},
+"Ranoidea subglandulosa": {
+"kind": "rename",
+"to": "Dryopsophus subglandulosus"
+},
+"Ranoidea thesaurensis": {
+"kind": "rename",
+"to": "Leptobatrachus thesaurensis"
+},
+"Ranoidea ulongae": {
+"kind": "rename",
+"to": "Ranoidea aurea"
+},
+"Ranoidea wilcoxii": {
+"kind": "rename",
+"to": "Rhyaconastes wilcoxii"
+},
+"Ranoidea xanthomera": {
+"kind": "rename",
+"to": "Chlorohyla xanthomera"
+},
+"Raorchestes gryllus": {
+"kind": "rename",
+"to": "Kurixalus gryllus"
+},
+"Regulus calendula": {
+"kind": "rename",
+"to": "Corthylio calendula"
+},
+"Reinwardtipicus validus": {
+"kind": "rename",
+"to": "Chrysocolaptes validus"
+},
+"Rhacochilus vacca": {
+"kind": "rename",
+"to": "Phanerodon vacca"
+},
+"Rhacophorus angulirostris": {
+"kind": "rename",
+"to": "Leptomantis angulirostris"
+},
+"Rhacophorus chiropterus": {
+"kind": "rename",
+"to": "Zhangixalus dulitensis"
+},
+"Rhacophorus cyanopunctatus": {
+"kind": "rename",
+"to": "Leptomantis cyanopunctatus"
+},
+"Rhacophorus dulitensis": {
+"kind": "rename",
+"to": "Zhangixalus dulitensis"
+},
+"Rhacophorus harrissoni": {
+"kind": "rename",
+"to": "Leptomantis harrissoni"
+},
+"Rhacophorus moltrechti": {
+"kind": "rename",
+"to": "Zhangixalus moltrechti"
+},
+"Rhacophorus owstoni": {
+"kind": "rename",
+"to": "Zhangixalus owstoni"
+},
+"Rhacophorus prominanus": {
+"kind": "rename",
+"to": "Zhangixalus prominanus"
+},
+"Rhacophorus taipeianus": {
+"kind": "rename",
+"to": "Zhangixalus taipeianus"
+},
+"Rhacophorus tunkui": {
+"kind": "rename",
+"to": "Zhangixalus prominanus"
+},
+"Rhamphocharis crassirostris": {
+"kind": "rename",
+"to": "Melanocharis crassirostris"
+},
+"Rhamphocharis piperata": {
+"kind": "rename",
+"to": "Melanocharis piperata"
+},
+"Rhamphomantis megarhynchus": {
+"kind": "rename",
+"to": "Chalcites megarhynchus"
+},
+"Rhinella ceratophrys": {
+"kind": "rename",
+"to": "Adhaerobufo ceratophrys"
+},
+"Rhinella fernandezae": {
+"kind": "rename",
+"to": "Rhinella dorbignyi"
+},
+"Rhinella schneideri": {
+"kind": "rename",
+"to": "Rhinella diptycha"
+},
+"Rhinoptilus africanus": {
+"kind": "rename",
+"to": "Smutsornis africanus"
+},
+"Rhipidura hypoxantha": {
+"kind": "rename",
+"to": "Chelidorhynx hypoxanthus"
+},
+"Rhipidura kordensis": {
+"kind": "rename",
+"to": "Rhipidura rufiventris"
+},
+"Rhodopechys alienus": {
+"kind": "rename",
+"to": "Rhodopechys sanguineus"
+},
+"Rhodothraupis celaeno": {
+"kind": "rename",
+"to": "Periporphyrus celaeno"
+},
+"Rhopocichla atriceps": {
+"kind": "rename",
+"to": "Dumetia atriceps"
+},
+"Rihana seminiger": {
+"kind": "rename",
+"to": "Chremistica seminigra"
+},
+"Rubigula melanicterus": {
+"kind": "rename",
+"to": "Rubigula melanictera"
+},
+"Rubigula squamatus": {
+"kind": "rename",
+"to": "Rubigula squamata"
+},
+"Rufirallus castaneiceps": {
+"kind": "rename",
+"to": "Anurolimnas castaneiceps"
+},
+"Sagmatias obliquidens": {
+"kind": "rename",
+"to": "Aethalodelphis obliquidens"
+},
+"Sagmatias obscurus": {
+"kind": "rename",
+"to": "Aethalodelphis obscurus"
+},
+"Sakesphorus cristatus": {
+"kind": "rename",
+"to": "Sakesphoroides cristatus"
+},
+"Sargocentron coruscum": {
+"kind": "rename",
+"to": "Neoniphon coruscus"
+},
+"Sargocentron furcatum": {
+"kind": "rename",
+"to": "Holocentrus adscensionis"
+},
+"Saroglossa spiloptera": {
+"kind": "rename",
+"to": "Saroglossa spilopterus"
+},
+"Sasia africana": {
+"kind": "rename",
+"to": "Verreauxia africana"
+},
+"Saudareos flavoviridis": {
+"kind": "rename",
+"to": "Trichoglossus flavoviridis"
+},
+"Saudareos iris": {
+"kind": "rename",
+"to": "Trichoglossus iris"
+},
+"Saudareos johnstoniae": {
+"kind": "rename",
+"to": "Trichoglossus johnstoniae"
+},
+"Saudareos meyeri": {
+"kind": "rename",
+"to": "Trichoglossus meyeri"
+},
+"Saudareos ornata": {
+"kind": "rename",
+"to": "Trichoglossus ornatus"
+},
+"Saudareos ornatus": {
+"kind": "rename",
+"to": "Trichoglossus ornatus"
+},
+"Saxicola sibilla": {
+"kind": "rename",
+"to": "Saxicola torquatus"
+},
+"Saxicola stejnegeri": {
+"kind": "rename",
+"to": "Saxicola maurus"
+},
+"Scapteriscus agassizii": {
+"kind": "rename",
+"to": "Neoscapteriscus vicinus"
+},
+"Scapteriscus borellii": {
+"kind": "rename",
+"to": "Neoscapteriscus borellii"
+},
+"Scapteriscus vicinus": {
+"kind": "rename",
+"to": "Neoscapteriscus vicinus"
+},
+"Scepomycter rubehoensis": {
+"kind": "rename",
+"to": "Scepomycter winifredae"
+},
+"Schiffornis amazonum": {
+"kind": "rename",
+"to": "Schiffornis turdina"
+},
+"Schoenicola brevirostris": {
+"kind": "rename",
+"to": "Catriscus brevirostris"
+},
+"Sciaphylax pallens": {
+"kind": "rename",
+"to": "Sciaphylax hemimelaena"
+},
+"Scinax arduous": {
+"kind": "rename",
+"to": "Ololygon arduoa"
+},
+"Scinax aromothyella": {
+"kind": "rename",
+"to": "Ololygon aromothyella"
+},
+"Scinax berthae": {
+"kind": "rename",
+"to": "Ololygon berthae"
+},
+"Scinax cardosoi": {
+"kind": "rename",
+"to": "Ololygon cardosoi"
+},
+"Scinax elaeochraoa": {
+"kind": "rename",
+"to": "Scinax elaeochroa"
+},
+"Scinax elaeochrous": {
+"kind": "rename",
+"to": "Scinax elaeochroa"
+},
+"Scinax hiemalis": {
+"kind": "rename",
+"to": "Ololygon hiemalis"
+},
+"Scinax littoralis": {
+"kind": "rename",
+"to": "Ololygon littoralis"
+},
+"Scinax littorea": {
+"kind": "rename",
+"to": "Ololygon littorea"
+},
+"Scinax luizotavioi": {
+"kind": "rename",
+"to": "Ololygon luizotavioi"
+},
+"Scinax muriciensis": {
+"kind": "rename",
+"to": "Ololygon muriciensis"
+},
+"Scinax perpusillus": {
+"kind": "rename",
+"to": "Ololygon perpusilla"
+},
+"Scinax rizibilis": {
+"kind": "rename",
+"to": "Ololygon rizibilis"
+},
+"Scinax skaios": {
+"kind": "rename",
+"to": "Ololygon skaios"
+},
+"Scinax uruguayus": {
+"kind": "rename",
+"to": "Julianus uruguayus"
+},
+"Sclerurus cearensis": {
+"kind": "rename",
+"to": "Sclerurus scansor"
+},
+"Sclerurus macconnelli": {
+"kind": "rename",
+"to": "Sclerurus obscurior"
+},
+"Scotomyias roraimae": {
+"kind": "rename",
+"to": "Myiophobus roraimae"
+},
+"Sena quaerula": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Sena querula": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Sepiana kraussi": {
+"kind": "rename",
+"to": "Bicolorana kraussi"
+},
+"Sericornis citreogularis": {
+"kind": "rename",
+"to": "Neosericornis citreogularis"
+},
+"Sericornis papuensis": {
+"kind": "rename",
+"to": "Aethomyias papuensis"
+},
+"Sericornis virgatus": {
+"kind": "rename",
+"to": "Sericornis nouhuysi"
+},
+"Serpophaga munda": {
+"kind": "rename",
+"to": "Serpophaga subcristata"
+},
+"Setopagis whitelyi": {
+"kind": "rename",
+"to": "Tepuiornis whitelyi"
+},
+"Setophaga auduboni": {
+"kind": "rename",
+"to": "Setophaga coronata"
+},
+"Setophaga goldmani": {
+"kind": "rename",
+"to": "Setophaga coronata"
+},
+"Sicalis uropigyalis": {
+"kind": "rename",
+"to": "Sicalis uropygialis"
+},
+"Silvicultrix spodionota": {
+"kind": "rename",
+"to": "Silvicultrix frontalis"
+},
+"Sinosuthora alphonsiana": {
+"kind": "rename",
+"to": "Suthora alphonsiana"
+},
+"Sinosuthora brunnea": {
+"kind": "rename",
+"to": "Suthora brunnea"
+},
+"Sinosuthora conspicillata": {
+"kind": "rename",
+"to": "Suthora conspicillata"
+},
+"Sinosuthora przewalskii": {
+"kind": "rename",
+"to": "Suthora przewalskii"
+},
+"Sinosuthora webbiana": {
+"kind": "rename",
+"to": "Suthora webbiana"
+},
+"Sinosuthora zappeyi": {
+"kind": "rename",
+"to": "Suthora zappeyi"
+},
+"Spermestes nigriceps": {
+"kind": "rename",
+"to": "Spermestes bicolor"
+},
+"Spermophilus alashanicus": {
+"kind": "rename",
+"to": "Spermophilus alaschanicus"
+},
+"Spermophilus armatus": {
+"kind": "rename",
+"to": "Urocitellus armatus"
+},
+"Spermophilus beecheyi": {
+"kind": "rename",
+"to": "Otospermophilus beecheyi"
+},
+"Spermophilus columbianus": {
+"kind": "rename",
+"to": "Urocitellus columbianus"
+},
+"Spermophilus franklinii": {
+"kind": "rename",
+"to": "Poliocitellus franklinii"
+},
+"Spermophilus parryii": {
+"kind": "rename",
+"to": "Urocitellus parryii"
+},
+"Spermophilus richardsonii": {
+"kind": "rename",
+"to": "Urocitellus richardsonii"
+},
+"Spermophilus variegatus": {
+"kind": "rename",
+"to": "Otospermophilus variegatus"
+},
+"Sphaerotheca rufescens": {
+"kind": "rename",
+"to": "Minervarya rufescens"
+},
+"Spodiornis rusticus": {
+"kind": "rename",
+"to": "Haplospiza rustica"
+},
+"Sporophila digiacomoi": {
+"kind": "rename",
+"to": "Sporophila iberaensis"
+},
+"Sporophila murallae": {
+"kind": "rename",
+"to": "Sporophila americana"
+},
+"Stactolaema olivacea": {
+"kind": "rename",
+"to": "Cryptolybia olivacea"
+},
+"Stenobothrus rubicundus": {
+"kind": "rename",
+"to": "Stenobothrus rubicundulus"
+},
+"Stiltia isabella": {
+"kind": "rename",
+"to": "Glareola isabella"
+},
+"Stiphrornis xanthogaster": {
+"kind": "rename",
+"to": "Stiphrornis erythrothorax"
+},
+"Streptopelia chinensis": {
+"kind": "rename",
+"to": "Spilopelia chinensis"
+},
+"Streptopelia risoria": {
+"kind": "rename",
+"to": "Streptopelia roseogrisea"
+},
+"Streptopelia senegalensis": {
+"kind": "rename",
+"to": "Spilopelia senegalensis"
+},
+"Strigops habroptila": {
+"kind": "rename",
+"to": "Strigops habroptilus"
+},
+"Stringops habroptilus": {
+"kind": "rename",
+"to": "Strigops habroptilus"
+},
+"Strix davidi": {
+"kind": "rename",
+"to": "Strix uralensis"
+},
+"Sturnia blythii": {
+"kind": "rename",
+"to": "Sturnia malabarica"
+},
+"Sugomel lombokium": {
+"kind": "rename",
+"to": "Lichmera lombokia"
+},
+"Sugomel niger": {
+"kind": "rename",
+"to": "Sugomel nigrum"
+},
+"Suiriri affinis": {
+"kind": "rename",
+"to": "Guyramemua affine"
+},
+"Sus domesticus": {
+"kind": "rename",
+"to": "Sus scrofa"
+},
+"Sylvia balearica": {
+"kind": "rename",
+"to": "Curruca balearica"
+},
+"Sylvia boehmi": {
+"kind": "rename",
+"to": "Curruca boehmi"
+},
+"Sylvia cantillans": {
+"kind": "rename",
+"to": "Curruca cantillans"
+},
+"Sylvia communis": {
+"kind": "rename",
+"to": "Curruca communis"
+},
+"Sylvia conspicillata": {
+"kind": "rename",
+"to": "Curruca conspicillata"
+},
+"Sylvia crassirostris": {
+"kind": "rename",
+"to": "Curruca crassirostris"
+},
+"Sylvia curruca": {
+"kind": "rename",
+"to": "Curruca curruca"
+},
+"Sylvia deserticola": {
+"kind": "rename",
+"to": "Curruca deserticola"
+},
+"Sylvia hortensis": {
+"kind": "rename",
+"to": "Curruca hortensis"
+},
+"Sylvia layardi": {
+"kind": "rename",
+"to": "Curruca layardi"
+},
+"Sylvia leucomelaena": {
+"kind": "rename",
+"to": "Curruca leucomelaena"
+},
+"Sylvia melanocephala": {
+"kind": "rename",
+"to": "Curruca melanocephala"
+},
+"Sylvia melanothorax": {
+"kind": "rename",
+"to": "Curruca melanothorax"
+},
+"Sylvia mystacea": {
+"kind": "rename",
+"to": "Curruca mystacea"
+},
+"Sylvia nana": {
+"kind": "rename",
+"to": "Curruca nana"
+},
+"Sylvia nisoria": {
+"kind": "rename",
+"to": "Curruca nisoria"
+},
+"Sylvia rueppelli": {
+"kind": "rename",
+"to": "Curruca ruppeli"
+},
+"Sylvia ruppeli": {
+"kind": "rename",
+"to": "Curruca ruppeli"
+},
+"Sylvia sarda": {
+"kind": "rename",
+"to": "Curruca sarda"
+},
+"Sylvia subalpina": {
+"kind": "rename",
+"to": "Curruca subalpina"
+},
+"Sylvia subcaerulea": {
+"kind": "rename",
+"to": "Curruca subcoerulea"
+},
+"Sylvia subcoerulea": {
+"kind": "rename",
+"to": "Curruca subcoerulea"
+},
+"Sylvia undata": {
+"kind": "rename",
+"to": "Curruca undata"
+},
+"Sylviorthorhynchus desmursii": {
+"kind": "rename",
+"to": "Sylviorthorhynchus desmurii"
+},
+"Sylvirana guentheri": {
+"kind": "rename",
+"to": "Hylarana guentheri"
+},
+"Sylvirana malayana": {
+"kind": "rename",
+"to": "Hylarana malayana"
+},
+"Sylvirana mortenseni": {
+"kind": "rename",
+"to": "Hylarana mortenseni"
+},
+"Sylvirana nigrovittata": {
+"kind": "rename",
+"to": "Hylarana nigrovittata"
+},
+"Syntechna divisa": {
+"kind": "rename",
+"to": "Turpilia plana"
+},
+"Syrrhophus campi": {
+"kind": "rename",
+"to": "Eleutherodactylus campi"
+},
+"Syrrhophus laplacai": {
+"kind": "rename",
+"to": "Microkayla wettsteini"
+},
+"Syrrophus laplacai": {
+"kind": "rename",
+"to": "Microkayla wettsteini"
+},
+"Systellura decussata": {
+"kind": "rename",
+"to": "Quechuavis decussata"
+},
+"Tachybaptus tricolor": {
+"kind": "rename",
+"to": "Tachybaptus ruficollis"
+},
+"Tachyphonus cristatus": {
+"kind": "rename",
+"to": "Loriotus cristatus"
+},
+"Tachyphonus luctuosus": {
+"kind": "rename",
+"to": "Loriotus luctuosus"
+},
+"Tachyphonus rufiventer": {
+"kind": "rename",
+"to": "Loriotus rufiventer"
+},
+"Tachyphonus tibialis": {
+"kind": "rename",
+"to": "Atlapetes tibialis"
+},
+"Tachyspiza haplochrous": {
+"kind": "rename",
+"to": "Tachyspiza haplochroa"
+},
+"Tadarida australis": {
+"kind": "rename",
+"to": "Austronomus australis"
+},
+"Tadorna radjah": {
+"kind": "rename",
+"to": "Radjah radjah"
+},
+"Taeniopygia bichenovii": {
+"kind": "rename",
+"to": "Stizoptera bichenovii"
+},
+"Tamatia tamatia": {
+"kind": "rename",
+"to": "Bucco tamatia"
+},
+"Tana apicalis": {
+"kind": "rename",
+"to": "Galgoria herzbergi"
+},
+"Tanagra peruviana": {
+"kind": "rename",
+"to": "Stilpnia peruviana"
+},
+"Tanagra rufiventer": {
+"kind": "rename",
+"to": "Loriotus rufiventer"
+},
+"Tangara argentea": {
+"kind": "rename",
+"to": "Stilpnia cyanoptera"
+},
+"Tangara argyrofenges": {
+"kind": "rename",
+"to": "Stilpnia argyrofenges"
+},
+"Tangara cabanisi": {
+"kind": "rename",
+"to": "Poecilostreptus cabanisi"
+},
+"Tangara cayana": {
+"kind": "rename",
+"to": "Stilpnia cayana"
+},
+"Tangara cucullata": {
+"kind": "rename",
+"to": "Stilpnia cucullata"
+},
+"Tangara cyanicollis": {
+"kind": "rename",
+"to": "Stilpnia cyanicollis"
+},
+"Tangara cyanomelas": {
+"kind": "rename",
+"to": "Tangara velia"
+},
+"Tangara cyanoptera": {
+"kind": "rename",
+"to": "Stilpnia cyanoptera"
+},
+"Tangara meyerdeschauenseei": {
+"kind": "rename",
+"to": "Stilpnia meyerdeschauenseei"
+},
+"Tangara nigrocincta": {
+"kind": "rename",
+"to": "Stilpnia nigrocincta"
+},
+"Tangara palmeri": {
+"kind": "rename",
+"to": "Poecilostreptus palmeri"
+},
+"Tangara peruviana": {
+"kind": "rename",
+"to": "Stilpnia peruviana"
+},
+"Tangara phillipsi": {
+"kind": "rename",
+"to": "Stilpnia phillipsi"
+},
+"Tangara preciosa": {
+"kind": "rename",
+"to": "Stilpnia preciosa"
+},
+"Tangara viridicollis": {
+"kind": "rename",
+"to": "Stilpnia viridicollis"
+},
+"Tangara vitriolina": {
+"kind": "rename",
+"to": "Stilpnia vitriolina"
+},
+"Tanna apicalis": {
+"kind": "rename",
+"to": "Galgoria herzbergi"
+},
+"Tanna herrbergi": {
+"kind": "rename",
+"to": "Galgoria herzbergi"
+},
+"Tanna herzbergi": {
+"kind": "rename",
+"to": "Galgoria herzbergi"
+},
+"Tanna pseudocalis": {
+"kind": "rename",
+"to": "Galgoria herzbergi"
+},
+"Tauraco leucotis": {
+"kind": "rename",
+"to": "Menelikornis leucotis"
+},
+"Tauraco porphyreolophus": {
+"kind": "rename",
+"to": "Gallirex porphyreolophus"
+},
+"Taurotragus oryx": {
+"kind": "rename",
+"to": "Tragelaphus oryx"
+},
+"Telophorus bocagei": {
+"kind": "rename",
+"to": "Chlorophoneus bocagei"
+},
+"Telophorus cruentus": {
+"kind": "rename",
+"to": "Rhodophoneus cruentus"
+},
+"Telophorus nigrifrons": {
+"kind": "rename",
+"to": "Chlorophoneus nigrifrons"
+},
+"Telophorus olivaceus": {
+"kind": "rename",
+"to": "Chlorophoneus olivaceus"
+},
+"Telophorus quadricolor": {
+"kind": "rename",
+"to": "Telophorus viridis"
+},
+"Telophorus sulfureopectus": {
+"kind": "rename",
+"to": "Chlorophoneus sulfureopectus"
+},
+"Terpnosia fuscoapicalis": {
+"kind": "rename",
+"to": "Yezoterpnosia fuscoapicalis"
+},
+"Terpnosia kawamurae": {
+"kind": "rename",
+"to": "Yezoterpnosia vacua"
+},
+"Terpnosia knramensis": {
+"kind": "rename",
+"to": "Yezoterpnosia vacua"
+},
+"Terpnosia kuramensis": {
+"kind": "rename",
+"to": "Yezoterpnosia vacua"
+},
+"Terpnosia nacua": {
+"kind": "rename",
+"to": "Yezoterpnosia vacua"
+},
+"Terpnosia nigricosta": {
+"kind": "rename",
+"to": "Yezoterpnosia nigricosta"
+},
+"Terpnosia nigrocosta": {
+"kind": "rename",
+"to": "Yezoterpnosia nigricosta"
+},
+"Terpnosia obscula": {
+"kind": "rename",
+"to": "Yezoterpnosia obscura"
+},
+"Terpnosia obscura": {
+"kind": "rename",
+"to": "Yezoterpnosia obscura"
+},
+"Terpnosia pryeri": {
+"kind": "rename",
+"to": "Yezoterpnosia vacua"
+},
+"Terpnosia vacau": {
+"kind": "rename",
+"to": "Yezoterpnosia vacua"
+},
+"Terpnosia vacua": {
+"kind": "rename",
+"to": "Yezoterpnosia vacua"
+},
+"Terpnosia vacva": {
+"kind": "rename",
+"to": "Yezoterpnosia vacua"
+},
+"Terpsiphone smithii": {
+"kind": "rename",
+"to": "Terpsiphone rufiventer"
+},
+"Tetrao tetrix": {
+"kind": "rename",
+"to": "Lyrurus tetrix"
+},
+"Tettigetta tibialis": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Tettigia querula": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Tettigonia querula": {
+"kind": "rename",
+"to": "Psalmocharias querulus"
+},
+"Tettigonia repanda": {
+"kind": "rename",
+"to": "Eopycna repanda"
+},
+"Tettigonia tibialis": {
+"kind": "rename",
+"to": "Oligoglena tibialis"
+},
+"Thalamita crenata": {
+"kind": "rename",
+"to": "Thranita crenata"
+},
+"Thalaphorus chlorocercus": {
+"kind": "rename",
+"to": "Talaphorus chlorocercus"
+},
+"Thalasseus acuflavidus": {
+"kind": "rename",
+"to": "Thalasseus sandvicensis"
+},
+"Thalurania ridgwayi": {
+"kind": "rename",
+"to": "Eupherusa ridgwayi"
+},
+"Thamnolaea coronata": {
+"kind": "rename",
+"to": "Thamnolaea cinnamomeiventris"
+},
+"Thamnophilus capistratus": {
+"kind": "rename",
+"to": "Thamnophilus doliatus"
+},
+"Thasus neocalifornicus": {
+"kind": "rename",
+"to": "Pachylis neocalifornicus"
+},
+"Thetella tarnis": {
+"kind": "rename",
+"to": "Burcus tarnis"
+},
+"Thliboscelus hypericifolius": {
+"kind": "rename",
+"to": "Chlorocoelus hypericifolius"
+},
+"Thorybes pylades": {
+"kind": "rename",
+"to": "Cecropterus pylades"
+},
+"Thraupis bonariensis": {
+"kind": "rename",
+"to": "Rauenia bonariensis"
+},
+"Thraupis cyanocephala": {
+"kind": "rename",
+"to": "Sporathraupis cyanocephala"
+},
+"Thripophaga berlepschi": {
+"kind": "rename",
+"to": "Cranioleuca berlepschi"
+},
+"Throx sulcatus": {
+"kind": "rename",
+"to": "Phoberus sulcatus"
+},
+"Thryorchilus browni": {
+"kind": "rename",
+"to": "Troglodytes browni"
+},
+"Tiaris canorus": {
+"kind": "rename",
+"to": "Phonipara canora"
+},
+"Tibicen chloromera": {
+"kind": "rename",
+"to": "Neotibicen tibicen"
+},
+"Tibicen davisi": {
+"kind": "rename",
+"to": "Neotibicen davisi"
+},
+"Tibicen dealbatus": {
+"kind": "rename",
+"to": "Megatibicen dealbatus"
+},
+"Tibicen figurata": {
+"kind": "rename",
+"to": "Megatibicen figuratus"
+},
+"Tibicen marginalis": {
+"kind": "rename",
+"to": "Megatibicen pronotalis"
+},
+"Tibicen pruinosa": {
+"kind": "rename",
+"to": "Neotibicen pruinosus"
+},
+"Tibicen resonans": {
+"kind": "rename",
+"to": "Megatibicen resonans"
+},
+"Tijuca atra": {
+"kind": "rename",
+"to": "Lipaugus ater"
+},
+"Tockus alboterminatus": {
+"kind": "rename",
+"to": "Lophoceros alboterminatus"
+},
+"Tockus nasutus": {
+"kind": "rename",
+"to": "Lophoceros nasutus"
+},
+"Tolmomyias sucunduri": {
+"kind": "rename",
+"to": "Tolmomyias assimilis"
+},
+"Tomonotus azteca": {
+"kind": "rename",
+"to": "Lactista aztecus"
+},
+"Tomopterna rufescens": {
+"kind": "rename",
+"to": "Minervarya rufescens"
+},
+"Tosena paviei": {
+"kind": "rename",
+"to": "Vittagaeana paviei"
+},
+"Trachycephalus vermiculatus": {
+"kind": "rename",
+"to": "Trachycephalus typhonius"
+},
+"Trachyphonus purpuratus": {
+"kind": "rename",
+"to": "Trachylaemus goffinii"
+},
+"Trachyphonus usambiro": {
+"kind": "rename",
+"to": "Trachyphonus darnaudii"
+},
+"Tregellasia capito": {
+"kind": "rename",
+"to": "Eopsaltria capito"
+},
+"Tregellasia leucops": {
+"kind": "rename",
+"to": "Eopsaltria leucops"
+},
+"Trellius helverseni": {
+"kind": "rename",
+"to": "Protrellius helverseni"
+},
+"Trepnosia vacuna": {
+"kind": "rename",
+"to": "Yezoterpnosia vacua"
+},
+"Treron permagnus": {
+"kind": "rename",
+"to": "Treron formosae"
+},
+"Trigonidium kau": {
+"kind": "rename",
+"to": "Zudella kau"
+},
+"Trochilus bicolor": {
+"kind": "rename",
+"to": "Riccordia bicolor"
+},
+"Trochilus candidus": {
+"kind": "rename",
+"to": "Chlorestes candida"
+},
+"Trochilus chionogaster": {
+"kind": "rename",
+"to": "Elliotomyia chionogaster"
+},
+"Trochilus curvipennis": {
+"kind": "rename",
+"to": "Pampa curvipennis"
+},
+"Trochilus fimbriatus": {
+"kind": "rename",
+"to": "Chionomesa fimbriata"
+},
+"Trochilus humboldtii": {
+"kind": "rename",
+"to": "Chrysuronia humboldtii"
+},
+"Trochilus leucogaster": {
+"kind": "rename",
+"to": "Chrysuronia leucogaster"
+},
+"Trochilus maugaeus": {
+"kind": "rename",
+"to": "Riccordia maugaeus"
+},
+"Trochilus versicolor": {
+"kind": "rename",
+"to": "Chrysuronia versicolor"
+},
+"Troglodytes hiemalis": {
+"kind": "rename",
+"to": "Nannus hiemalis"
+},
+"Troglodytes pacificus": {
+"kind": "rename",
+"to": "Nannus pacificus"
+},
+"Troglodytes troglodytes": {
+"kind": "rename",
+"to": "Nannus troglodytes"
+},
+"Trogon muriciensis": {
+"kind": "rename",
+"to": "Trogon chrysochloros"
+},
+"Tropicranus albocristatus": {
+"kind": "rename",
+"to": "Horizocerus albocristatus"
+},
+"Tropizaspis ovata": {
+"kind": "rename",
+"to": "Aglaothorax ovatus"
+},
+"Trox instabilis": {
+"kind": "rename",
+"to": "Phoberus sulcatus"
+},
+"Tumbezia salvini": {
+"kind": "rename",
+"to": "Ochthoeca salvini"
+},
+"Turdinus abbotti": {
+"kind": "rename",
+"to": "Malacocincla abbotti"
+},
+"Turdinus brevicaudatus": {
+"kind": "rename",
+"to": "Gypsophila brevicaudata"
+},
+"Turdinus crassus": {
+"kind": "rename",
+"to": "Gypsophila crassa"
+},
+"Turdinus crispifrons": {
+"kind": "rename",
+"to": "Gypsophila crispifrons"
+},
+"Turdinus rufipectus": {
+"kind": "rename",
+"to": "Gypsophila rufipectus"
+},
+"Turdinus sepiarius": {
+"kind": "rename",
+"to": "Malacocincla sepiaria"
+},
+"Turdoides affinis": {
+"kind": "rename",
+"to": "Argya affinis"
+},
+"Turdoides caudata": {
+"kind": "rename",
+"to": "Argya caudata"
+},
+"Turdoides earlei": {
+"kind": "rename",
+"to": "Argya earlei"
+},
+"Turdoides huttoni": {
+"kind": "rename",
+"to": "Argya huttoni"
+},
+"Turdoides longirostris": {
+"kind": "rename",
+"to": "Argya longirostris"
+},
+"Turdoides malcolmi": {
+"kind": "rename",
+"to": "Argya malcolmi"
+},
+"Turdoides rubiginosa": {
+"kind": "rename",
+"to": "Argya rubiginosa"
+},
+"Turdoides rufescens": {
+"kind": "rename",
+"to": "Argya rufescens"
+},
+"Turdoides striata": {
+"kind": "rename",
+"to": "Argya striata"
+},
+"Turdoides subrufa": {
+"kind": "rename",
+"to": "Argya subrufa"
+},
+"Turdus debilis": {
+"kind": "rename",
+"to": "Turdus ignobilis"
+},
+"Tyranniscus burmeisteri": {
+"kind": "rename",
+"to": "Acrochordopus burmeisteri"
+},
+"Tyrannus monachus": {
+"kind": "rename",
+"to": "Tyrannus savana"
+},
+"Tyto multipunctata": {
+"kind": "rename",
+"to": "Tyto tenebricosa"
+},
+"Tyto nigrobrunnea": {
+"kind": "rename",
+"to": "Tyto javanica"
+},
+"Tyto rosenbergii": {
+"kind": "rename",
+"to": "Tyto javanica"
+},
+"Tyto sororcula": {
+"kind": "rename",
+"to": "Tyto novaehollandiae"
+},
+"Uncia uncia": {
+"kind": "rename",
+"to": "Panthera uncia"
+},
+"Upupa africana": {
+"kind": "rename",
+"to": "Upupa epops"
+},
+"Urabunana festiva": {
+"kind": "rename",
+"to": "Xeropsalta festiva"
+},
+"Uragus sibiricus": {
+"kind": "rename",
+"to": "Carpodacus sibiricus"
+},
+"Uromenus bonnetti": {
+"kind": "rename",
+"to": "Uromenus bonneti"
+},
+"Urosphena neumanni": {
+"kind": "rename",
+"to": "Hemitesia neumanni"
+},
+"Urosphena pallidipes": {
+"kind": "rename",
+"to": "Hemitesia pallidipes"
+},
+"Urubitinga coronata": {
+"kind": "rename",
+"to": "Stephanoaetus coronatus"
+},
+"Urubitinga urubitinga": {
+"kind": "rename",
+"to": "Buteogallus urubitinga"
+},
+"Vanellus cayanus": {
+"kind": "rename",
+"to": "Hoploxypterus cayanus"
+},
+"Vicugna vicugna": {
+"kind": "rename",
+"to": "Lama vicugna"
+},
+"Vireo approximans": {
+"kind": "rename",
+"to": "Vireo pallens"
+},
+"Vitalius roseus": {
+"kind": "rename",
+"to": "Pterinopelma roseum"
+},
+"Vitreorana uranoscopa": {
+"kind": "rename",
+"to": "Vitreorana parvula"
+},
+"Woodfordia superciliosa": {
+"kind": "rename",
+"to": "Zosterops superciliosus"
+},
+"Xanthomixis tenebrosa": {
+"kind": "rename",
+"to": "Crossleyia tenebrosa"
+},
+"Xenoperdix obscuratus": {
+"kind": "rename",
+"to": "Xenoperdix udzungwensis"
+},
+"Xiphocolaptes carajaensis": {
+"kind": "rename",
+"to": "Xiphocolaptes promeropirhynchus"
+},
+"Xiphorhynchus beauperthuysii": {
+"kind": "rename",
+"to": "Xiphorhynchus ocellatus"
+},
+"Xiphorhynchus chunchotambo": {
+"kind": "rename",
+"to": "Xiphorhynchus ocellatus"
+},
+"Xiphorhynchus guttatoides": {
+"kind": "rename",
+"to": "Xiphorhynchus guttatus"
+},
+"Xiphorynchus flavigaster": {
+"kind": "rename",
+"to": "Xiphorhynchus flavigaster"
+},
+"Xolmis cinereus": {
+"kind": "rename",
+"to": "Nengetus cinereus"
+},
+"Xolmis coronatus": {
+"kind": "rename",
+"to": "Neoxolmis coronatus"
+},
+"Xolmis pyrope": {
+"kind": "rename",
+"to": "Pyrope pyrope"
+},
+"Xolmis rubetra": {
+"kind": "rename",
+"to": "Neoxolmis rubetra"
+},
+"Yezoterpnosia sapporensis": {
+"kind": "rename",
+"to": "Yezoterpnosia nigricosta"
+},
+"Yuhina castaniceps": {
+"kind": "rename",
+"to": "Staphida castaniceps"
+},
+"Yuhina everetti": {
+"kind": "rename",
+"to": "Staphida everetti"
+},
+"Yuhina torqueola": {
+"kind": "rename",
+"to": "Staphida torqueola"
+},
+"Zakerana brevipalmata": {
+"kind": "rename",
+"to": "Minervarya brevipalmata"
+},
+"Zakerana rufescens": {
+"kind": "rename",
+"to": "Minervarya rufescens"
+},
+"Zakerana syhadrensis": {
+"kind": "rename",
+"to": "Minervarya syhadrensis"
+},
+"Zimmerius flavidifrons": {
+"kind": "rename",
+"to": "Zimmerius viridiflavus"
+},
+"Zimmerius minimus": {
+"kind": "rename",
+"to": "Zimmerius chrysops"
+},
+"Zoothera gurneyi": {
+"kind": "rename",
+"to": "Geokichla gurneyi"
+},
+"Zosterops aldabrensis": {
+"kind": "rename",
+"to": "Zosterops maderaspatanus"
+},
+"Zosterops anjuanensis": {
+"kind": "rename",
+"to": "Zosterops maderaspatanus"
+},
+"Zosterops chrysolaemus": {
+"kind": "rename",
+"to": "Zosterops minor"
+},
+"Zosterops crookshanki": {
+"kind": "rename",
+"to": "Zosterops fuscicapilla"
+}
+},
+"owner": {},
+"source": "BirdNET+_Taxonomy_v0.5-Nov2026.csv (BirdNET+ Taxonomy, CC BY-SA 4.0, AviList v2026); eBird/Clements 2024 codes",
+"taxonomy": "avilist-2026",
+"undecided": {
+"Alophoixus longirostris": [
+"Sla Golden-Bulbul",
+"Sula Golden-Bulbul",
+"Thapsinillas longirostris",
+"Оливник північний",
+"بلبل ذهبي شمالي"
+],
+"Amphilais seebohmi": [
+"Amphilaïs tachetée",
+"Bradypterus seebohmi",
+"Camperol de Madagascar",
+"Gay Emutail",
+"Gray Emutail",
+"Madagaskar-Grassänger",
+"Madagaskargrasvogel",
+"Madagaskargräsfågel",
+"Seebohm-bozótposzáta",
+"Куцокрил гірський"
+],
+"Arborophila chloropus": [
+"Groenpootbospatrijs",
+"Grönfotshöna",
+"Grønbenet skovhøne",
+"Gà so ngực vảy",
+"Perdiu boscana camaverda",
+"Saly-breasted Partridge",
+"Scaly-breasted Partridge",
+"Torquéole des bois",
+"Куріпка зеленонога",
+"حجل أخضر الساقين",
+"นกกระทาดงแข้งเขียว"
+],
+"Buthraupis wetmorei": [
+"Masked Mountain-Tanager",
+"Maskerbergtangare",
+"Msked Mountain-Tanager",
+"Svartmaskad bergtangara",
+"Tangara de Wetmore",
+"Tephrophilus wetmorei",
+"Tàngara de Wetmore",
+"Танагра-короткодзьоб маскова"
+],
+"Campylopterus excellens": [
+"Campyloptère de Wetmore",
+"Kilstjärtad sabelvinge",
+"Langschwanz-Degenflügel",
+"Langstaartsabelvleugel",
+"Lng-tailed Sabrewing",
+"Long-tailed Sabrewing",
+"Pampa curvipennis",
+"Pampa curvipennis excellens",
+"Колібрі-шаблекрил довгохвостий"
+],
+"Chlorospingus flavovirens": [
+"Bangsia flavovirens",
+"Chlorospin jaune-vert",
+"Gulgrön tangara",
+"Gusjetanagarspurv",
+"Sárgászöld hegyitangara",
+"Tàngara verd-i-groga",
+"Yellow-green Chlorospingus",
+"Yllow-green Chlorospingus",
+"Zwartvoorhoofdtangare",
+"Зеленник еквадорський"
+],
+"Cincloramphus mariei": [
+"New Caledonian Grassbird",
+"Nw Caledonian Grassbird",
+"Nyakaledoniengräsfågel"
+],
+"Corvus caurinus": [
+"Amerikai varjú",
+"Bairds kraai",
+"Corneille d'Alaska",
+"Cornella nord-americana",
+"Corvus brachyrhynchos caurinus",
+"Northwestern Crow",
+"Nrthwestern Crow",
+"Wrona alaskańska",
+"Ворона аляскинська",
+"زاغ شمالي غربي"
+],
+"Francolinus pondicerianus": [
+"Ferancolim-cinzento",
+"Ferankolín křepelčí",
+"Ferankolín sivý",
+"Francolin gris",
+"Francolino grigio",
+"Francolí gris",
+"Francolín gris",
+"Frankolin indyjski",
+"Gray Francolin",
+"Grijze Frankolijn",
+"Grå Frankolin",
+"Grå frankolin",
+"Gråfrankolin",
+"Harmaafrankoliini",
+"Heallfrankoliin (hall-frankoliinkana)",
+"Peelēkais frankolins",
+"Peilkasis frankolinas",
+"Seiva jarebica",
+"Sezürke fogolyfürj",
+"Wachtelfrankolin",
+"Серый турач",
+"турач сірий",
+"シマシャコ",
+"灰鹧鸪"
+],
+"Hemispingus auricularis": [
+"Kleinothraupis auricularis",
+"Svartkronad tangara",
+"Tangara oreillard",
+"Tàngara cellablanca",
+"White-browed Hemispingus",
+"Witbrauwthraupis",
+"Wite-browed Hemispingus",
+"Зеленяр широкобровий"
+],
+"Ianthocincla caerulata": [
+"Gay-sided Laughingthrush",
+"Gray-sided Laughingthrush",
+"Gråsidig fnittertrast",
+"Тимельовець білочеревий"
+],
+"Ianthocincla davidi": [
+"Nordlig fnittertrast",
+"Pere David's Laughingthrush",
+"Pre David's Laughingthrush",
+"Чагарниця монгольська"
+],
+"Locustella fasciolata": [
+"Boscaler de Gray",
+"Gay's Grasshopper-Warbler",
+"Gray's Grasshopper-Warbler",
+"Grote krekelzanger",
+"Locustelle fasciée",
+"Nässelsmygsångare",
+"Óriás tücsökmadár",
+"Кобилочка тайгова",
+"Таёжный сверчок"
+],
+"Locustella pleskei": [
+"Boscaler de Pleske",
+"Helopsaltes pleskei",
+"Koreaanse sprinkhaanzanger",
+"Koreasmygsångare",
+"Peske's Grasshopper-Warbler",
+"Pleske's Grasshopper-Warbler",
+"Pleske-tücsökmadár",
+"Кобилочка японська"
+],
+"Megapomatorhinus erythrogenys": [
+"Rostkindad sabeltimalia",
+"Rsty-cheeked Scimitar-Babbler",
+"Rusty-cheeked Scimitar-Babbler",
+"Тимелія-криводзьоб рудощока"
+],
+"Megapomatorhinus hypoleucos": [
+"Large Scimitar-Babbler",
+"Lrge Scimitar-Babbler",
+"Större sabeltimalia",
+"Тимелія-криводзьоб велика"
+],
+"Ninox jacquinoti": [
+"Gufastore delle Salomone",
+"Keuvik šalamúnsky",
+"Ninoxe de Jacquinot",
+"Nínox de Jacquinot",
+"Nínox de las Salomón occidentales",
+"Pójdźka melanezyjska",
+"Salomonenkauz",
+"Salomonfalkugle",
+"Salomonhøgeugle",
+"Salomoninpöllö",
+"Salomonspökuggla",
+"Salomonsvalkuil",
+"Seaalomonisaarte haugaskakk",
+"Sealamon-szigeteki héjabagoly",
+"Sealiamoninė aštrianagė pelėda",
+"Seolomonska ćukuša",
+"Seovka šalomounská",
+"Solomons Boobook",
+"Соломонская иглоногая сова",
+"сова-голконіг меланезійська",
+"ソロモンアオバズク",
+"所罗门鹰鸮"
+],
+"Pachycephala occidentalis": [
+"Darlingplystrer",
+"Fletówka eukaliptusowa",
+"Helaváčik západný",
+"Pachycephala fuliginosa",
+"Ramsaydickkopf",
+"Siffleur occidental",
+"Västaustralisk visslare",
+"Westelijke Fluiter",
+"Western Whistler",
+"Wstern Whistler",
+"西方啸鹟"
+],
+"Philydor novaesi": [
+"Aelagoaška listarica",
+"Aelaguavinis filidoras",
+"Aelaogasi liánjáró",
+"Alagoas Foliage-gleaner",
+"Alagoasblattspäher",
+"Alagoaslövletare",
+"Alagoasløvgransker",
+"Alagoasløvkæmmer",
+"Anabate d’Alagoas",
+"Hernčiřík alagoaský",
+"Latvusorneero",
+"Leimpa-folha-do-nordeste",
+"Leístiar muricijský",
+"Limpa-folha-do-nordeste",
+"Liściowiec leśny",
+"Novaes' Bladspeurder",
+"Plegafulles d'Alagoas",
+"Spigolafoglie di Alagoas",
+"Ticotico de Alagoas",
+"філідор лісовий",
+"アラゴアスマユカマドドリ",
+"诺氏拾叶雀"
+],
+"Picumnus fulvescens": [
+"Pica-pau-anão-canela",
+"Picotet canyella",
+"Picumne ocré",
+"Picumnus flavescens",
+"Tawny Piculet",
+"Twny Piculet",
+"Vale dwergspecht"
+],
+"Sporaeginthus subflavus": [
+"Amandava subflava",
+"Aranymellű asztrild",
+"Goldbrüstchen",
+"Gulbrystastrild",
+"Guldbröstad tigerfink",
+"Múnia zebrat",
+"Rooiassie",
+"Zbra Waxbill",
+"Zebra Waxbill",
+"Бенгалик золотогрудий"
+],
+"Streptopelia picturata": [
+"Madagascar Turtle-Dove",
+"Madagaskarduva",
+"Madagaskartaube",
+"Madagaskartortel",
+"Mdagascar Turtle-Dove",
+"Nesoenas picturata",
+"Nesoenas picturatus",
+"Pigeon de Madagascar",
+"Tórtora de Madagascar",
+"Umbradue",
+"Мадагаскарская горлица"
+],
+"Stymphalornis acutirostris": [
+"Beicudinho-do-brejo",
+"Formigueret d'aiguamoll",
+"Grisin des marais",
+"Hormiguerito del Paraná",
+"Luhtamuura",
+"Marskmaursmett",
+"Meočvarna mravarica",
+"Meravenčík mokřadní",
+"Mrówkodławik bagienny",
+"Parana Antwren",
+"Paranámiervogel",
+"Paranámyresmutte",
+"Paranámyrsmyg",
+"Peelkinė skruzdlesė",
+"Peralesníček hodinár",
+"Schilfameisenfänger",
+"Scricciolo formichiero del Paranà",
+"Паранская муравьеловка",
+"рестинга паранайська",
+"ハシナガアリサザイ",
+"巴拉那蚁鹩"
+],
+"Sylvia althaea": [
+"Hme's Whitethroat",
+"Hume's Whitethroat",
+"Humes braamsluiper",
+"Tallarol de Hume",
+"Ärtsångare",
+"Горная славка",
+"Кропив'янка гірська"
+],
+"Turdoides fulva": [
+"Bruingele babbelaar",
+"Cratérope fauve",
+"Flvous Chatterer",
+"Fulvous Chatterer",
+"Saharaskriktrast",
+"Tordenc lleonat",
+"Tymalczyk saharyjski",
+"Vörhenyes rigótimália",
+"Кратеропа сахарська",
+"ثرثارة الشجر"
+],
+"Turdus poliocephalus": [
+"",
+"Ada Ardıcı",
+"Anis gunung",
+"Derozd indopacifický",
+"Eilandmerel",
+"Island Thrush",
+"Kalninis strazdas",
+"Merla insular",
+"Merle des îles",
+"Oetočni kos",
+"Pacifički ostrvski drozd",
+"Sezigeti rigó",
+"Südseedrossel",
+"Tasman Sea Island-Thrush",
+"Tasman sea island-thrush",
+"Tordo insulare",
+"Tyynenmerenrastas",
+"Zorzal Insular",
+"drozd ostrovný",
+"drozd wyspowy",
+"Ötrast",
+"Ødrossel",
+"øytrost",
+"Дрізд мінливоперий",
+"Изменчивый дрозд",
+"ハイガシラツグミ",
+"岛鸫"
+]
+}
+}

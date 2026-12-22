@@ -1,0 +1,26 @@
+v0.31.3 - BirdSuite: Latest and Review without Review buttons, Now coloured by confidence, review player fixes
+
+Everything since v0.31.2. Hard release: no test campaign; the review player (US-30) was tested against its story
+on the pilot (66 OK, 0 FAIL after the fixes, read-only).
+
+Changes
+- Latest and Review: no Review buttons. A click on a species name (or a Latest row) opens the review player, the card
+  icon opens the species page; a two-line note under each table says so. Latest keeps the species card column on a
+  phone. Review's coloured group rows use black text at the regular weight.
+- Review player: the answer belongs to the detection (its data-verdict attribute), not to a button, so the progress
+  marks, "k reviewed" and Skip reviewed see earlier answers in every list.
+- Now: each card is coloured by the confidence of its last detection (dark blue 80-100 %, light blue 60-80, yellow
+  40-60, orange 20-40, red 20 or less), a 3 px frame in Pictures only, a legend at the foot.
+- Species pages: for a species detected whose identification is not confirmed yet, its xeno-canto sonogram and picture
+  are kept in the background at the detection (one at a time, lowest priority, at most once every 6 hours per species).
+- Sonogram: the live sound always starts by itself, without a short noise in Silent mode.
+
+Fixes
+- Model comparison > Records: the review player opened without sound or sonogram.
+- Detection page: the review player showed the scientific name with underscores, empty cells and an empty species card.
+- Review player: Contrast takes 0.5-2 as the sonogram settings (it took 0.2-3); the phone's long labels wrap instead
+  of being cut.
+
+Docs
+- README, user guide and screenshots (Now, Latest, Review) brought up to date; the stories follow the current page
+  names.
