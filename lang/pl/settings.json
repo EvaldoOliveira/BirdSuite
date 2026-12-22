@@ -746,5 +746,9 @@
   "str_rec_bits_setting_help": "Głębia próbki nagrań, 24 lub 16 bitów; 24 zachowuje cały zakres mikrofonu.",
   "str_audio_loss_discard_setting_help": "1 = wykrycie, którego sekundy straciły więcej dźwięku niż poniższy limit, jest odrzucane; 0 = każde wykrycie zostaje, a jego strata jest zapisana.",
   "str_audio_loss_max_ms_setting_help": "Dźwięk utracony w wykryciu, w milisekundach, powyżej którego jest ono odrzucane (od 1 do 1000).",
-  "str_ui_level_setting_help": "Ile ze stacji pokazuje menu: essential, birder lub expert; puste = expert."
+  "str_ui_level_setting_help": "Ile ze stacji pokazuje menu: essential, birder lub expert; puste = expert.",
+  "str_the_station_asks_for_its_login_help": "Stacja prosi o logowanie web. Nazwa użytkownika: {user}; hasło to hasło ustawione w Stacja › Dostęp.",
+  "str_the_station_asks_for_its_login_remote_help": "Stacja prosi o logowanie web. Zapomniane hasło resetuje się z własnej sieci stacji.",
+  "str_type_the_password_again_help": "Wpisz hasło ponownie: odrzucony zapis nigdy go nie zachowuje.",
+  "str_required": "Wymagane"
 }

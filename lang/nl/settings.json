@@ -746,5 +746,9 @@
   "str_rec_bits_setting_help": "De bitdiepte van de opnamen, 24 of 16 bits; 24 behoudt het hele bereik van de microfoon.",
   "str_audio_loss_discard_setting_help": "1 = een detectie waarvan de eigen seconden meer audio verloren dan de grens hieronder wordt weggegooid; 0 = elke detectie blijft, met het verlies vastgelegd.",
   "str_audio_loss_max_ms_setting_help": "De verloren audio binnen een detectie, in milliseconden, waarboven die wordt weggegooid (1 tot 1000).",
-  "str_ui_level_setting_help": "Hoeveel van het station het menu toont: essential, birder of expert; leeg = expert."
+  "str_ui_level_setting_help": "Hoeveel van het station het menu toont: essential, birder of expert; leeg = expert.",
+  "str_the_station_asks_for_its_login_help": "Het station vraagt om zijn webaanmelding. Gebruikersnaam: {user}; het wachtwoord is het wachtwoord dat in Station › Toegang is ingesteld.",
+  "str_the_station_asks_for_its_login_remote_help": "Het station vraagt om zijn webaanmelding. Een vergeten wachtwoord wordt hersteld vanuit het eigen netwerk van het station.",
+  "str_type_the_password_again_help": "Typ het wachtwoord opnieuw: een geweigerde opslag bewaart het nooit.",
+  "str_required": "Verplicht"
 }

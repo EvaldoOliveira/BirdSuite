@@ -746,5 +746,9 @@
   "str_rec_bits_setting_help": "录音的采样位深，24 或 16 位；24 保留麦克风的完整范围。",
   "str_audio_loss_discard_setting_help": "1 = 自身秒数内丢失音频超过下方上限的检测会被丢弃；0 = 保留每个检测并记录其丢失量。",
   "str_audio_loss_max_ms_setting_help": "检测内丢失的音频（毫秒），超过此值即丢弃该检测（1 到 1000）。",
-  "str_ui_level_setting_help": "菜单显示站点内容的多少：essential、birder 或 expert；留空 = expert。"
+  "str_ui_level_setting_help": "菜单显示站点内容的多少：essential、birder 或 expert；留空 = expert。",
+  "str_the_station_asks_for_its_login_help": "站点要求网页登录。用户名：{user}；密码为在 站点 › 访问 中设置的密码。",
+  "str_the_station_asks_for_its_login_remote_help": "站点要求网页登录。忘记的密码需从站点自身的网络重置。",
+  "str_type_the_password_again_help": "请再次输入密码：被拒绝的保存从不保留密码。",
+  "str_required": "必填"
 }

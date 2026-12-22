@@ -746,5 +746,9 @@
   "str_rec_bits_setting_help": "La profundidad de muestra de las grabaciones, 24 o 16 bits; 24 conserva todo el rango del micrófono.",
   "str_audio_loss_discard_setting_help": "1 = se descarta una detección cuyos propios segundos perdieron más audio que el límite de abajo; 0 = se conserva cada detección con su pérdida registrada.",
   "str_audio_loss_max_ms_setting_help": "El audio perdido dentro de una detección, en milisegundos, por encima del cual se descarta (1 a 1000).",
-  "str_ui_level_setting_help": "Cuánto de la estación muestra el menú: essential, birder o expert; vacío = expert."
+  "str_ui_level_setting_help": "Cuánto de la estación muestra el menú: essential, birder o expert; vacío = expert.",
+  "str_the_station_asks_for_its_login_help": "La estación pide su acceso web. Usuario: {user}; la contraseña es la definida en Estación › Acceso.",
+  "str_the_station_asks_for_its_login_remote_help": "La estación pide su acceso web. Una contraseña olvidada se restablece desde la propia red de la estación.",
+  "str_type_the_password_again_help": "Escribe la contraseña de nuevo: un guardado rechazado nunca la conserva.",
+  "str_required": "Obligatorio"
 }

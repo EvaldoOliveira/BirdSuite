@@ -746,5 +746,9 @@
   "str_rec_bits_setting_help": "La profondeur d'échantillonnage des enregistrements, 24 ou 16 bits ; 24 garde toute la plage du microphone.",
   "str_audio_loss_discard_setting_help": "1 = une détection dont les secondes ont perdu plus d'audio que la limite ci-dessous est écartée ; 0 = chaque détection est gardée avec sa perte enregistrée.",
   "str_audio_loss_max_ms_setting_help": "L'audio perdu dans une détection, en millisecondes, au-delà duquel elle est écartée (1 à 1000).",
-  "str_ui_level_setting_help": "Quelle part de la station le menu montre : essential, birder ou expert ; vide = expert."
+  "str_ui_level_setting_help": "Quelle part de la station le menu montre : essential, birder ou expert ; vide = expert.",
+  "str_the_station_asks_for_its_login_help": "La station demande sa connexion web. Nom d'utilisateur : {user} ; le mot de passe est celui défini dans Station › Accès.",
+  "str_the_station_asks_for_its_login_remote_help": "La station demande sa connexion web. Un mot de passe oublié se réinitialise depuis le réseau de la station.",
+  "str_type_the_password_again_help": "Saisissez à nouveau le mot de passe : un enregistrement refusé ne le garde jamais.",
+  "str_required": "Obligatoire"
 }

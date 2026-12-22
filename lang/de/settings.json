@@ -746,5 +746,9 @@
   "str_rec_bits_setting_help": "Die Bittiefe der Aufnahmen, 24 oder 16 Bit; 24 behält den ganzen Bereich des Mikrofons.",
   "str_audio_loss_discard_setting_help": "1 = eine Erkennung, deren eigene Sekunden mehr Audio verloren haben als die Grenze unten, wird verworfen; 0 = jede Erkennung bleibt, ihr Verlust wird vermerkt.",
   "str_audio_loss_max_ms_setting_help": "Das innerhalb einer Erkennung verlorene Audio in Millisekunden, ab dem sie verworfen wird (1 bis 1000).",
-  "str_ui_level_setting_help": "Wie viel von der Station das Menü zeigt: essential, birder oder expert; leer = expert."
+  "str_ui_level_setting_help": "Wie viel von der Station das Menü zeigt: essential, birder oder expert; leer = expert.",
+  "str_the_station_asks_for_its_login_help": "Die Station verlangt ihre Web-Anmeldung. Benutzername: {user}; das Passwort ist das in Station › Zugang festgelegte.",
+  "str_the_station_asks_for_its_login_remote_help": "Die Station verlangt ihre Web-Anmeldung. Ein vergessenes Passwort wird aus dem eigenen Netzwerk der Station zurückgesetzt.",
+  "str_type_the_password_again_help": "Gib das Passwort erneut ein: ein abgelehntes Speichern behält es nie.",
+  "str_required": "Pflichtfeld"
 }

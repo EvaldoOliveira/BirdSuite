@@ -746,5 +746,9 @@
   "str_rec_bits_setting_help": "録音のビット深度、24 または 16 ビット。24 はマイクの全範囲を保ちます。",
   "str_audio_loss_discard_setting_help": "1 = 自分の秒数で下の上限より多くの音声を失った検出は破棄、0 = すべての検出を残し、損失を記録。",
   "str_audio_loss_max_ms_setting_help": "検出内で失われた音声（ミリ秒）で、これを超えると破棄されます（1〜1000）。",
-  "str_ui_level_setting_help": "メニューに表示するステーションの範囲：essential、birder または expert。空 = expert。"
+  "str_ui_level_setting_help": "メニューに表示するステーションの範囲：essential、birder または expert。空 = expert。",
+  "str_the_station_asks_for_its_login_help": "ステーションがWebログインを求めています。ユーザー名: {user}。パスワードはステーション › アクセスで設定したものです。",
+  "str_the_station_asks_for_its_login_remote_help": "ステーションがWebログインを求めています。忘れたパスワードはステーション自身のネットワークからリセットします。",
+  "str_type_the_password_again_help": "パスワードをもう一度入力してください。拒否された保存ではパスワードは保持されません。",
+  "str_required": "必須"
 }
