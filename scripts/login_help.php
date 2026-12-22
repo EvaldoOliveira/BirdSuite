@@ -5,7 +5,7 @@
 # PURPOSE:
 #   What the browser shows when its login dialog is cancelled or the password is refused (owner 2026-12-22: the
 #   dialog itself takes no text, and the page behind it was empty). The web server sends every 401 of its login here
-#   (scripts/update_caddyfile.sh, handle_errors 401). The answer stays 401 with the same login request, so the browser
+#   (scripts/update_caddyfile.sh, handle_errors 401). The answer stays 401 with the web server's login request, so the browser
 #   can ask again. From a private network (the LAN, the station WiFi, the VPN) it names the user name and links the
 #   forgotten-password page (scripts/password_reset.php, which opens there without the login); from elsewhere it only
 #   says a login is needed. No file of the station's pages is loaded: they all need the login.
@@ -18,8 +18,7 @@
 #   Referenced by scripts/update_caddyfile.sh
 ################################################################################
 require_once __DIR__ . '/common.php';
-http_response_code(401);
-header('WWW-Authenticate: Basic realm="restricted"');
+http_response_code(401);  // the login request (WWW-Authenticate) is the web server's own, kept on this answer
 header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
 $h = function ($s) { return htmlspecialchars((string)$s, ENT_QUOTES); };
