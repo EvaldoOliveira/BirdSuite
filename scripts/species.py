@@ -45,7 +45,7 @@ if __name__ == '__main__':
     geo_name = location_model_name(conf['MODEL'])
     if geo_name in V3_MODELS:
         # The V3 model filters by location with its own geo model: list exactly what the analysis uses
-        print(f'Getting species list for {lat}/{lon}, Week {week}, {conf['MODEL']} geo model, '
+        print(f'Getting species list for {lat}/{lon}, Week {week}, {conf["MODEL"]} geo model, '
               f'threshold {threshold}...', flush=True)
         names = get_language(conf['DATABASE_LANG'])
         if not os.path.exists(os.path.join(MODEL_PATH, f'{geo_name}_Geo_Labels.txt')):
