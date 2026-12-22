@@ -748,5 +748,6 @@
   "str_audio_loss_max_ms_setting_help": "The audio lost inside a detection, in milliseconds, above which it is dropped (1 to 1000).",
   "str_ui_level_setting_help": "How much of the station the menu shows: essential, birder or expert; empty = expert.",
   "str_the_station_asks_for_its_login_help": "The station asks for its web login. User name: {user}; the password is the one set in Station › Access.",
-  "str_the_station_asks_for_its_login_remote_help": "The station asks for its web login. A forgotten password is reset from the station's own network."
+  "str_the_station_asks_for_its_login_remote_help": "The station asks for its web login. A forgotten password is reset from the station's own network.",
+  "str_type_the_password_again_help": "Type the password again: a refused save never keeps it."
 }

@@ -94,7 +94,12 @@ if(isset($_GET['submit'])) try {
 	settings_redirect('Access', 'success');
 } catch (RuntimeException $e) {
 	$adv_error = $e->getMessage();
+	// the page never shows a password back (SEC-15): a refused save says to type it again (owner 2026-12-22: it was lost
+	// without a word, and the next save, with the recovery chosen, was refused as "no password")
+	if (is_string($typed_pwd ?? null) && $typed_pwd !== '') $adv_error .= ' ' . t('str_type_the_password_again_help');
 }
+// a refused save shows the choices just made, not the saved ones (Web login, the network, the recovery)
+$posted = $adv_error !== '' ? $_GET : array();
 
 
 $newconfig = get_config();
@@ -121,7 +126,8 @@ $newconfig = get_config();
 			</style>
 			<div class="acc">
 			<?php // Web login On / Off (owner 2026-11-04, US-53): off = an open station, no login and no dialog anywhere
-			$wl = web_login_off() ? 'off' : 'on'; $lt = (string)($newconfig['LAN_TRUST'] ?? 'everyone'); ?>
+			$wl = in_array($posted['web_login'] ?? '', array('on', 'off'), true) ? $posted['web_login'] : (web_login_off() ? 'off' : 'on');
+			$lt = in_array($posted['lan_trust'] ?? '', array('everyone', 'household'), true) ? $posted['lan_trust'] : (string)($newconfig['LAN_TRUST'] ?? 'everyone'); ?>
 			<div class="knownnet"><b><?php echo t('str_web_login'); ?></b>
 				<label><input type="radio" name="web_login" value="on"<?php echo $wl === 'on' ? ' checked' : ''; ?>> <?php echo t('str_web_login_on'); ?></label>
 				<label><input type="radio" name="web_login" value="off"<?php echo $wl === 'off' ? ' checked' : ''; ?>> <?php echo t('str_off_open_station'); ?></label>
@@ -140,7 +146,8 @@ $newconfig = get_config();
 				<label for="caddy_pwd"><?php echo t('str_new_password'); ?></label>
 				<input name="caddy_pwd" id="caddy_pwd" type="password" pattern="<?php echo htmlspecialchars(web_password_pattern(), ENT_QUOTES); ?>" title="<?php echo htmlspecialchars(t('str_letters_digits_and_pct_and_plus'), ENT_QUOTES); ?>" value="" autocomplete="new-password" placeholder="<?php echo htmlspecialchars(t('str_empty_keep_it'), ENT_QUOTES); ?>" /></div>
 			<div class="small"><?php echo t('str_every_page_asks_for_this_login_help'); ?></div>
-			<?php $rc = (string)($newconfig['PWD_RECOVERY'] ?? ''); ?>
+			<?php $rc_saved = trim((string)($newconfig['PWD_RECOVERY'] ?? ''), "\"' ");
+			$rc = in_array($posted['pwd_recovery'] ?? '', array('email', 'telegram', 'sdcard'), true) ? $posted['pwd_recovery'] : $rc_saved; ?>
 			<div class="knownnet"><b><?php echo t('str_how_will_you_recover_it'); ?></b><br>
 				<?php foreach (array('email' => 'str_recovery_email', 'telegram' => 'str_recovery_telegram', 'sdcard' => 'str_recovery_sdcard') as $rk => $rl) { ?>
 				<label><input type="radio" name="pwd_recovery" value="<?php echo $rk; ?>"<?php echo $rc === $rk ? ' checked' : ''; ?>> <?php echo t($rl); ?></label><br>
@@ -210,5 +217,32 @@ echo '<tr data-name=""><td><input type="text" data-u="name" maxlength="32" patte
 			<input type="hidden" name="view" value="Access">
 			<input type="hidden" name="advanced_form" value="1">
 <?php settings_notice($adv_error); ?>
+			<script>
+			// checked before sending (owner 2026-12-22): a refused save loses the password typed, so what the station would
+			// refuse is said here, with everything typed kept; the station checks again on its side
+			(function () {
+				var f = document.getElementById('advancedform');
+				if (!f) return;
+				var factory = <?php echo json_encode($factory); ?>, saved = <?php echo json_encode($rc_saved); ?>;
+				var refuse = <?php echo json_encode(array(
+					'recover' => t('str_choose_how_to_recover_help'),
+					'needpw' => t('str_web_login_on_needs_a_password_help'),
+					'email' => notify_channel_confirmed('email') ? '' : t('str_set_up_and_test_channel_first_help', array('channel' => t('str_e_mail'), 'menu' => menu_path('E-mail'))),
+					'telegram' => notify_channel_confirmed('telegram') ? '' : t('str_set_up_and_test_channel_first_help', array('channel' => t('str_telegram'), 'menu' => menu_path('Telegram'))),
+				), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE); ?>;
+				f.addEventListener('submit', function (e) {
+					var pw = (f.querySelector('[name=caddy_pwd]') || {}).value || '';
+					var on = f.querySelector('[name=web_login][value=on]'), rec = f.querySelector('[name=pwd_recovery]:checked');
+					var r = rec ? rec.value : '', msg = '';
+					if (pw !== '' && r === '' && saved === '') msg = refuse.recover;
+					else if (on && on.checked && pw === '' && factory) msg = refuse.needpw;
+					else if (r && r !== saved && refuse[r]) msg = refuse[r];
+					if (!msg) return;
+					e.preventDefault();
+					f.querySelectorAll('button.advsave').forEach(function (b) { b.textContent = t('str_save'); b.classList.remove('disabled'); });
+					bsNotice(msg);
+				});
+			})();
+			</script>
 			</form>
 </div>
