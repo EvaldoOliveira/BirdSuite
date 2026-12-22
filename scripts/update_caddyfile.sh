@@ -286,6 +286,12 @@ ${NOPWD}${AUTH}  @streamread {
   php_fastcgi unix//run/php/php-fpm.sock {
     try_files {path} {path}/index.php =404
   }
+  # a login dialog cancelled or refused shows the way back (owner 2026-12-22; it was an empty page): the user name, the
+  # forgotten-password page and the other ways (scripts/login_help.php, still a 401 that asks again)
+  handle_errors 401 {
+    rewrite * /scripts/login_help.php
+    php_fastcgi unix//run/php/php-fpm.sock
+  }
   @bslog path /log /log/*
   reverse_proxy @bslog localhost:${BS_PORT_LOG}
   @bsterminal path /terminal /terminal/*
