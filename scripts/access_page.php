@@ -133,7 +133,8 @@ $newconfig = get_config();
 				<label><input type="radio" name="web_login" value="on"<?php echo $wl === 'on' ? ' checked' : ''; ?>> <?php echo t('str_web_login_on'); ?></label>
 				<label><input type="radio" name="web_login" value="off"<?php echo $wl === 'off' ? ' checked' : ''; ?>> <?php echo t('str_off_open_station'); ?></label>
 				<div class="small"><?php echo t('str_web_login_off_help'); ?></div>
-				<?php if ($wl === 'off') { ?><div class="small" style="color:#c62828;font-weight:600"><?php echo t('str_open_station_warning'); ?></div><?php } ?>
+				<?php // the warning follows the choice on the page, not only the saved one ?>
+				<div class="small" id="openwarn" style="color:#c62828;font-weight:600<?php echo $wl === 'off' ? '' : ';display:none'; ?>"><?php echo t('str_open_station_warning'); ?></div>
 			</div>
 			<div class="knownnet"><label><b><?php echo t('str_on_your_network'); ?></b> <select name="lan_trust">
 				<option value="everyone"<?php echo $lt !== 'household' ? ' selected' : ''; ?>><?php echo t('str_lan_trust_everyone'); ?></option>
@@ -240,6 +241,7 @@ echo '<tr data-name=""><td><input type="text" data-u="name" maxlength="32" patte
 				var pwi = f.querySelector('[name=caddy_pwd]'), mark = f.querySelector('#recblock .reqmark');
 				var showMark = function () { if (mark) mark.style.display = (pwi && pwi.value !== '' && saved === '') ? '' : 'none'; };
 				if (pwi) pwi.addEventListener('input', showMark); showMark();
+				f.querySelectorAll('[name=web_login]').forEach(function (r) { r.addEventListener('change', function () { var w = document.getElementById('openwarn'); if (w) w.style.display = r.value === 'off' && r.checked ? '' : 'none'; }); });
 				f.addEventListener('change', function (e) { var b = e.target.closest('.bsmissing'); if (b) b.classList.remove('bsmissing'); if (e.target === pwi) pwi.classList.remove('bsmissing'); });
 				// a save the station refused marks the same place (what it refused is said in the notice)
 				var served = <?php echo json_encode($adv_error, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE); ?>;
