@@ -122,6 +122,7 @@ $newconfig = get_config();
 				.acc .knownnet { margin: 6px 0 10px; } .acc .kn, .acc .kp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .acc .kp { margin: 4px 0 0 22px; }
 				.acc .netform { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 10px; align-items: center; margin: 8px 0 4px; max-width: 32em; }
 				.acc .netform input { width: 100%; box-sizing: border-box; }
+				.acc .bsmissing { outline: 2px solid #c62828; outline-offset: 3px; border-radius: 6px; } .acc .bsmissing b, .acc .reqmark { color: #c62828; font-weight: 700; }
 				.acc .netbtn { width: auto; padding: 1px 9px; font-size: 12px; border-radius: 12px; border: 1px solid var(--accent,#2b5e22); background: #fff; color: var(--accent,#2b5e22); cursor: pointer; }
 			</style>
 			<div class="acc">
@@ -142,20 +143,27 @@ $newconfig = get_config();
 			<?php $factory = web_password_is_factory(); ?>
 			<div class="knownnet"><div class="kn">&#128274; <b><?php echo htmlspecialchars(web_user()); ?></b> <?php echo $factory ? '<b style="color:#c62828">' . t('str_factory_password_change_it') . '</b>' : ''; ?></div></div>
 			<div class="netform"><label for="caddy_user"><?php echo t('str_user_name'); ?></label>
-				<input name="caddy_user" id="caddy_user" type="text" pattern="[A-Za-z0-9]+" required value="<?php echo htmlspecialchars(web_user(), ENT_QUOTES); ?>" autocomplete="username" />
+				<input name="caddy_user" id="caddy_user" type="text" pattern="[A-Za-z0-9]+" required value="<?php echo htmlspecialchars(preg_match('/^[A-Za-z0-9]+$/', (string)($posted['caddy_user'] ?? '')) ? $posted['caddy_user'] : web_user(), ENT_QUOTES); ?>" autocomplete="username" />
 				<label for="caddy_pwd"><?php echo t('str_new_password'); ?></label>
 				<input name="caddy_pwd" id="caddy_pwd" type="password" pattern="<?php echo htmlspecialchars(web_password_pattern(), ENT_QUOTES); ?>" title="<?php echo htmlspecialchars(t('str_letters_digits_and_pct_and_plus'), ENT_QUOTES); ?>" value="" autocomplete="new-password" placeholder="<?php echo htmlspecialchars(t('str_empty_keep_it'), ENT_QUOTES); ?>" /></div>
 			<div class="small"><?php echo t('str_every_page_asks_for_this_login_help'); ?></div>
 			<?php $rc_saved = trim((string)($newconfig['PWD_RECOVERY'] ?? ''), "\"' ");
 			$rc = in_array($posted['pwd_recovery'] ?? '', array('email', 'telegram', 'sdcard'), true) ? $posted['pwd_recovery'] : $rc_saved; ?>
-			<div class="knownnet"><b><?php echo t('str_how_will_you_recover_it'); ?></b><br>
+			<div class="knownnet" id="recblock"><b><?php echo t('str_how_will_you_recover_it'); ?></b> <span class="reqmark" title="<?php echo htmlspecialchars(t('str_required'), ENT_QUOTES); ?>">*</span><br>
 				<?php foreach (array('email' => 'str_recovery_email', 'telegram' => 'str_recovery_telegram', 'sdcard' => 'str_recovery_sdcard') as $rk => $rl) { ?>
 				<label><input type="radio" name="pwd_recovery" value="<?php echo $rk; ?>"<?php echo $rc === $rk ? ' checked' : ''; ?>> <?php echo t($rl); ?></label><br>
 				<?php } ?>
 				<?php if ($rc === 'sdcard') { ?><div class="small"><?php echo t('str_recovery_sdcard_only_help'); ?></div><?php } ?>
 				<div class="small"><?php echo t('str_other_ways_back_help'); ?></div></div>
+			</div>
+			<?php $adv_save_btn(); ?>
+			</td></tr></table><br>
+			<?php // the named users (US-56) in a section of their own (owner 2026-12-22: another matter than the web password;
+			// each row saves by itself, the section has no Save of the page) ?>
+			<table class="settingstable"><tr><td>
+			<h2><?php echo t('str_users'); ?></h2>
 			<?php // the named users (US-56): each with a role and a level of its own; the first row is the login above ?>
-			<div class="knownnet"><b><?php echo t('str_users'); ?></b> <small><?php echo t('str_users_help'); ?></small>
+			<div class="acc"><div class="knownnet"><p><?php echo t('str_users_help'); ?></p>
 			<table class="stdtable" id="usertable" style="margin-top:6px"><tr><th><?php echo t('str_user_name'); ?></th><th><?php echo t('str_role'); ?></th><th><?php echo t('str_level'); ?></th><th><?php echo t('str_new_password'); ?></th><th></th></tr>
 <?php
 $role_opts = array('viewer' => 'str_role_viewer', 'operator' => 'str_role_operator', 'admin' => 'str_role_admin');
@@ -178,7 +186,7 @@ echo '<tr data-name=""><td><input type="text" data-u="name" maxlength="32" patte
 	. '<td><input type="password" data-u="password" autocomplete="new-password" pattern="' . htmlspecialchars(web_password_pattern(), ENT_QUOTES) . '" style="width:9em"></td>'
 	. '<td><button type="button" class="netbtn" onclick="userSave(this, \'add\')">' . t('str_add') . '</button></td></tr>';
 ?>
-			</table><span id="usermsg" style="font-weight:600"></span></div>
+			</table><span id="usermsg" style="font-weight:600"></span></div></div>
 			<script>
 			function userSave(b, action) {
 				var tr = b.closest('tr'), v = function (k) { var e = tr.querySelector('[data-u=' + k + ']'); return e ? e.value : ''; };
@@ -192,8 +200,6 @@ echo '<tr data-name=""><td><input type="text" data-u="name" maxlength="32" patte
 				if (action === 'delete') bsAsk(t('str_remove_this_user', {user: body.name}), true).then(function (ok) { if (ok) go(); }); else go();
 			}
 			</script>
-			</div>
-			<?php $adv_save_btn(); ?>
 			</td></tr></table><br>
 			<table class="settingstable"><tr><td>
 			<h2><?php echo t('str_custom_url'); ?></h2>
@@ -230,6 +236,15 @@ echo '<tr data-name=""><td><input type="text" data-u="name" maxlength="32" patte
 					'email' => notify_channel_confirmed('email') ? '' : t('str_set_up_and_test_channel_first_help', array('channel' => t('str_e_mail'), 'menu' => menu_path('E-mail'))),
 					'telegram' => notify_channel_confirmed('telegram') ? '' : t('str_set_up_and_test_channel_first_help', array('channel' => t('str_telegram'), 'menu' => menu_path('Telegram'))),
 				), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE); ?>;
+				// the recovery is required once a password is typed: its mark shows then
+				var pwi = f.querySelector('[name=caddy_pwd]'), mark = f.querySelector('#recblock .reqmark');
+				var showMark = function () { if (mark) mark.style.display = (pwi && pwi.value !== '' && saved === '') ? '' : 'none'; };
+				if (pwi) pwi.addEventListener('input', showMark); showMark();
+				f.addEventListener('change', function (e) { var b = e.target.closest('.bsmissing'); if (b) b.classList.remove('bsmissing'); if (e.target === pwi) pwi.classList.remove('bsmissing'); });
+				// a save the station refused marks the same place (what it refused is said in the notice)
+				var served = <?php echo json_encode($adv_error, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE); ?>;
+				if (served && served.indexOf(refuse.recover) === 0) document.getElementById('recblock').classList.add('bsmissing');
+				else if (served && served.indexOf(refuse.needpw) === 0 && pwi) pwi.classList.add('bsmissing');
 				f.addEventListener('submit', function (e) {
 					var pw = (f.querySelector('[name=caddy_pwd]') || {}).value || '';
 					var on = f.querySelector('[name=web_login][value=on]'), rec = f.querySelector('[name=pwd_recovery]:checked');
@@ -237,8 +252,11 @@ echo '<tr data-name=""><td><input type="text" data-u="name" maxlength="32" patte
 					if (pw !== '' && r === '' && saved === '') msg = refuse.recover;
 					else if (on && on.checked && pw === '' && factory) msg = refuse.needpw;
 					else if (r && r !== saved && refuse[r]) msg = refuse[r];
+					f.querySelectorAll('.bsmissing').forEach(function (x) { x.classList.remove('bsmissing'); });
 					if (!msg) return;
 					e.preventDefault();
+					var miss = msg === refuse.needpw ? f.querySelector('[name=caddy_pwd]') : document.getElementById('recblock');
+					if (miss) { miss.classList.add('bsmissing'); miss.scrollIntoView({block: 'center'}); }
 					f.querySelectorAll('button.advsave').forEach(function (b) { b.textContent = t('str_save'); b.classList.remove('disabled'); });
 					bsNotice(msg);
 				});
