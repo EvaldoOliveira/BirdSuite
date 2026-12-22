@@ -54,7 +54,7 @@ if(isset($_GET['submit'])) try {
 	if(isset($_GET["caddy_pwd"]) && $_GET["caddy_pwd"] !== '') {
 		if (!web_password_ok($_GET["caddy_pwd"])) $fail(t('str_the_password_may_contain_help'));
 		// the factory password is public: never the station's own (bug #60)
-		if (hash_equals(BS_WEB_PASSWORD_DEFAULT, (string)$_GET["caddy_pwd"])) $fail(t('str_web_login_on_needs_a_password_help'));
+		if (hash_equals(BS_WEB_PASSWORD_DEFAULT, (string)$_GET["caddy_pwd"])) $fail(t('str_the_factory_password_is_public_help'));
 		// kept only as its hash (SEC-15)
 		if(!web_password_matches((string)$_GET["caddy_pwd"])) $changed('CADDY_PWD', web_password_hash((string)$_GET["caddy_pwd"]), 'caddy');
 	}
@@ -149,7 +149,8 @@ $newconfig = get_config();
 				<input name="caddy_pwd" id="caddy_pwd" type="password" pattern="<?php echo htmlspecialchars(web_password_pattern(), ENT_QUOTES); ?>" title="<?php echo htmlspecialchars(t('str_letters_digits_and_pct_and_plus'), ENT_QUOTES); ?>" value="" autocomplete="new-password" placeholder="<?php echo htmlspecialchars(t('str_empty_keep_it'), ENT_QUOTES); ?>" /></div>
 			<div class="small"><?php echo t('str_every_page_asks_for_this_login_help'); ?></div>
 			<?php $rc_saved = trim((string)($newconfig['PWD_RECOVERY'] ?? ''), "\"' ");
-			$rc = in_array($posted['pwd_recovery'] ?? '', array('email', 'telegram', 'sdcard'), true) ? $posted['pwd_recovery'] : $rc_saved; ?>
+			// one is always chosen, E-mail by default (owner 2026-12-22)
+			$rc = in_array($posted['pwd_recovery'] ?? '', array('email', 'telegram', 'sdcard'), true) ? $posted['pwd_recovery'] : ($rc_saved !== '' ? $rc_saved : 'email'); ?>
 			<div class="knownnet" id="recblock"><b><?php echo t('str_how_will_you_recover_it'); ?></b> <span class="reqmark" title="<?php echo htmlspecialchars(t('str_required'), ENT_QUOTES); ?>">*</span><br>
 				<?php foreach (array('email' => 'str_recovery_email', 'telegram' => 'str_recovery_telegram', 'sdcard' => 'str_recovery_sdcard') as $rk => $rl) { ?>
 				<label><input type="radio" name="pwd_recovery" value="<?php echo $rk; ?>"<?php echo $rc === $rk ? ' checked' : ''; ?>> <?php echo t($rl); ?></label><br>
@@ -234,6 +235,7 @@ echo '<tr data-name=""><td><input type="text" data-u="name" maxlength="32" patte
 				var refuse = <?php echo json_encode(array(
 					'recover' => t('str_choose_how_to_recover_help'),
 					'needpw' => t('str_web_login_on_needs_a_password_help'),
+					'factory' => t('str_the_factory_password_is_public_help'),
 					'email' => notify_channel_confirmed('email') ? '' : t('str_set_up_and_test_channel_first_help', array('channel' => t('str_e_mail'), 'menu' => menu_path('E-mail'))),
 					'telegram' => notify_channel_confirmed('telegram') ? '' : t('str_set_up_and_test_channel_first_help', array('channel' => t('str_telegram'), 'menu' => menu_path('Telegram'))),
 				), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE); ?>;
@@ -246,18 +248,19 @@ echo '<tr data-name=""><td><input type="text" data-u="name" maxlength="32" patte
 				// a save the station refused marks the same place (what it refused is said in the notice)
 				var served = <?php echo json_encode($adv_error, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE); ?>;
 				if (served && served.indexOf(refuse.recover) === 0) document.getElementById('recblock').classList.add('bsmissing');
-				else if (served && served.indexOf(refuse.needpw) === 0 && pwi) pwi.classList.add('bsmissing');
+				else if (served && (served.indexOf(refuse.needpw) === 0 || served.indexOf(refuse.factory) === 0) && pwi) pwi.classList.add('bsmissing');
 				f.addEventListener('submit', function (e) {
 					var pw = (f.querySelector('[name=caddy_pwd]') || {}).value || '';
 					var on = f.querySelector('[name=web_login][value=on]'), rec = f.querySelector('[name=pwd_recovery]:checked');
 					var r = rec ? rec.value : '', msg = '';
-					if (pw !== '' && r === '' && saved === '') msg = refuse.recover;
+					if (pw !== '' && pw === <?php echo json_encode(BS_WEB_PASSWORD_DEFAULT); ?>) msg = refuse.factory;
+					else if (pw !== '' && r === '' && saved === '') msg = refuse.recover;
 					else if (on && on.checked && pw === '' && factory) msg = refuse.needpw;
 					else if (r && r !== saved && refuse[r]) msg = refuse[r];
 					f.querySelectorAll('.bsmissing').forEach(function (x) { x.classList.remove('bsmissing'); });
 					if (!msg) return;
 					e.preventDefault();
-					var miss = msg === refuse.needpw ? f.querySelector('[name=caddy_pwd]') : document.getElementById('recblock');
+					var miss = (msg === refuse.needpw || msg === refuse.factory) ? f.querySelector('[name=caddy_pwd]') : document.getElementById('recblock');
 					if (miss) { miss.classList.add('bsmissing'); miss.scrollIntoView({block: 'center'}); }
 					f.querySelectorAll('button.advsave').forEach(function (b) { b.textContent = t('str_save'); b.classList.remove('disabled'); });
 					bsNotice(msg);
