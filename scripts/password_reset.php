@@ -25,7 +25,10 @@
 
 require_once __DIR__ . '/common.php';
 header('Cache-Control: no-store');
-header('Referrer-Policy: no-referrer');
+// same-origin, never no-referrer (2026-12-25, owner's phone over the VPN): with no-referrer Chrome sends "Origin: null" on
+// the page's own POST, and over http it sends no Sec-Fetch-Site either, so the same-origin check refused "Send the reset
+// link" as coming from another web site; same-origin still gives other sites nothing (the reset token is in the address)
+header('Referrer-Policy: same-origin');
 
 $state = BS_STATE . '/pwreset.json';
 $read = function () use ($state) {
