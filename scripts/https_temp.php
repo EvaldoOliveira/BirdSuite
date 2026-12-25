@@ -9,7 +9,7 @@
 #     POST https_temp.php?on=1     https on for 10 minutes at most (state/https_temp = the time it ends); answers at once,
 #                                  the web server is rewritten and restarted in the background
 #     POST https_temp.php?state=1  {ok: true} once https answers (the page asks every second, up to 30 s)
-#     POST https_temp.php?off=1    https off (nothing changes with HTTPS_ALWAYS = 1)
+#     POST https_temp.php?off=1    https off (nothing changes with HTTPS_ALWAYS = 1 or 2: https always answers)
 #   With HTTPS_ALWAYS off the web server listens on https only during that moment (owner 2026-12-11: the phone's question
 #   about the station's own certificate confuses a new user), so on and off rewrite its configuration
 #   (birdsuite-root caddyfile, run detached: its restart would cut this very request). The field service
@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') { echo json_encode(array('ok' => fals
 ensure_authenticated_or_firstrun('str_you_must_change_the_settings_help');
 session_write_close();  // the window's other requests are not held while the web server restarts
 $flag = BS_HTTPS_TEMP;
-$always = station_scheme() === 'https';
+$always = station_https_always();
 // the web server's configuration written again and Caddy restarted, detached from this request
 $apply = function () { exec('setsid nohup sh -c ' . escapeshellarg('sleep 1; sudo -n ' . BS_ROOT_HELPER . ' caddyfile') . ' > /dev/null 2>&1 &'); };
 $answers = function () { $s = @stream_socket_client('tcp://127.0.0.1:443', $en, $es, 1); if ($s) { fclose($s); return true; } return false; };

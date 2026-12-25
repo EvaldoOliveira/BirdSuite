@@ -115,15 +115,15 @@ A device that cannot use names finds the IP address on *Station › Network*, on
 The station starts on **Now**, the pictures of the birds singing.
 The first detections appear within a few minutes.
 
-### http, and https only for a moment
+### http and https
 
-The station answers on plain **http**, so no certificate warning gets in the way.
-Browsers give a page the device's GPS position, Share and the phone companion's Bluetooth only over https, so the station switches https on for a few minutes when you tap one of those (the GPS icon of the location map in *Station › Locations* and *First Run*, Share in the review player, the phone companion on the Field page), and off again afterwards.
-Before it does, the page says what the browser will show: the station makes its own certificate, because no public authority can certify a device inside your home network, so the first time on each device the browser warns about it.
-Click **Advanced** and **Proceed** (Chrome, Edge), **Accept the Risk and Continue** (Firefox) or **Show Details › visit this website** (Safari), then allow the location.
-The rest of the time the station does not listen on https at all: a browser that tries https by itself falls back to http without a question.
+The station answers on plain **http** and on **https**, at every address; neither sends the browser to the other, so a browser that insists on https (Chrome's *Always use secure connections*) opens the station too.
+Its links and notifications use http.
+On https the station shows its own certificate, because no public authority can certify a device inside your home network, so the first time on each device the browser warns about it.
+Click **Advanced** and **Proceed** (Chrome, Edge), **Accept the Risk and Continue** (Firefox) or **Show Details › visit this website** (Safari).
+Browsers give a page the device's GPS position, Share and the phone companion's Bluetooth only over https; the page says what the browser will show before it opens them.
 
-To send every http visit to https, set **`HTTPS_ALWAYS`** to 1 in *System › All settings* (section *Web access*).
+**`HTTPS_ALWAYS`** in *System › All settings* (section *Web access*) chooses this: **2** = http and https (the default), **1** = https only (every http visit is sent to https), **0** = http only (https then comes on for a few minutes only while the GPS, Share or the companion need it, and a browser that tries https by itself is refused or falls back to http).
 
 ---
 

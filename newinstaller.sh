@@ -243,12 +243,12 @@ After the restart, open the station in a web browser on the same network:
   http://${station_host}   or   http://${station_ip}
 No login is asked yet: the first page is First Run, where you set up the station and choose its password.
 
-The GPS button of the map (Settings > Locations) switches https on for a moment, because
-browsers give the device's position only to https pages. The browser then warns once per
-device that the station's own certificate is not trusted ("Your connection is not private" /
+The station answers on http and on https. On https (and for the GPS button of the map, because
+browsers give the device's position only to https pages) the browser warns once per device
+that the station's own certificate is not trusted ("Your connection is not private" /
 "Warning: Potential Security Risk"): click "Advanced" and "Proceed" / "Accept the risk and
-continue". https goes off again as soon as the position is read. To use https all the time,
-set HTTPS_ALWAYS to 1 in Settings > Defaults.
+continue". HTTPS_ALWAYS in System > All settings: 2 = both (default), 1 = https only,
+0 = http only (https then comes on only for a moment for the GPS).
 EOF
 	# the result last and plain to see, right before the restart (owner 2026-12-13: a friend's install ended with it lost in
 	# the middle of the text)

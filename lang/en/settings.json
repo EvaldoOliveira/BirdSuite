@@ -17,7 +17,7 @@
   "str_1_species_the_location_model_help": "1 = species the location model does not expect here go to the Rare channel.",
   "str_1_the_live_audio_goes_through_a_help": "1 = the live audio goes through a dynamics compressor; 0 = off.",
   "str_1_the_live_spectrogram_starts_help": "1 = the live sonogram starts without sound until the viewer unticks Silent (each browser keeps its choice).",
-  "str_1_the_pages_only_over_https_the_help": "1 = the pages only over https (the browser warns once per device about the station's own certificate); 0 = http, https only for a moment to read the GPS of a location.",
+  "str_1_the_pages_only_over_https_the_help": "2 = http and https both, always (the browser warns once per device about the station's own certificate on https); 1 = the pages only over https; 0 = http only, https only for a moment to read the GPS of a location.",
   "str_1_the_raw_recording_schedule_is_help": "1 = the Raw Recording schedule is on (long unprocessed WAV files beside the analysis).",
   "str_1_the_station_updates_itself_on_help": "1 = the station updates itself on the days and at the time below; 0 = only by hand.",
   "str_1_this_stations_clips_are_help": "1 = this station's clips are contributed to BirdSuiteNest; 0 = off.",
@@ -750,5 +750,8 @@
   "str_the_station_asks_for_its_login_help": "The station asks for its web login. User name: {user}; the password is the one set in Station › Access.",
   "str_the_station_asks_for_its_login_remote_help": "The station asks for its web login. A forgotten password is reset from the station's own network.",
   "str_type_the_password_again_help": "Type the password again: a refused save never keeps it.",
-  "str_required": "Required"
+  "str_required": "Required",
+  "str_0_http_only": "0 = http only",
+  "str_1_https_only": "1 = https only",
+  "str_2_http_and_https": "2 = http and https"
 }

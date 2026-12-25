@@ -17,7 +17,7 @@
   "str_1_species_the_location_model_help": "1 = espécies que o modelo de localização não espera aqui vão para o canal Raro.",
   "str_1_the_live_audio_goes_through_a_help": "1 = o áudio ao vivo passa por um compressor dinâmico; 0 = desligado.",
   "str_1_the_live_spectrogram_starts_help": "1 = o sonograma ao vivo começa sem som até o usuário desmarcar Silencioso (cada navegador guarda sua escolha).",
-  "str_1_the_pages_only_over_https_the_help": "1 = as páginas só por https (o navegador avisa uma vez por aparelho sobre o certificado próprio da estação); 0 = http, https só por um instante para ler o GPS de uma localidade.",
+  "str_1_the_pages_only_over_https_the_help": "2 = http e https, sempre (no https o navegador avisa uma vez por aparelho sobre o certificado próprio da estação); 1 = as páginas só por https; 0 = só http, https só por um instante para ler o GPS de uma localidade.",
   "str_1_the_raw_recording_schedule_is_help": "1 = o agendamento de Gravação bruta está ativo (arquivos WAV longos não processados, além da análise).",
   "str_1_the_station_updates_itself_on_help": "1 = a estação se atualiza nos dias e no horário abaixo; 0 = só manualmente.",
   "str_1_this_stations_clips_are_help": "1 = os clipes desta estação são contribuídos ao BirdSuiteNest; 0 = desligado.",
@@ -750,5 +750,8 @@
   "str_the_station_asks_for_its_login_help": "A estação pede o login da web. Usuário: {user}; a senha é a definida em Estação › Acesso.",
   "str_the_station_asks_for_its_login_remote_help": "A estação pede o login da web. Uma senha esquecida é redefinida pela rede da própria estação.",
   "str_type_the_password_again_help": "Digite a senha de novo: um salvamento recusado nunca a guarda.",
-  "str_required": "Obrigatório"
+  "str_required": "Obrigatório",
+  "str_0_http_only": "0 = só http",
+  "str_1_https_only": "1 = só https",
+  "str_2_http_and_https": "2 = http e https"
 }

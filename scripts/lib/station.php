@@ -203,3 +203,5 @@ function multi_station() { return (string)(get_config()['MULTI_STATION'] ?? '0')
 // the scheme of the station's own links (owner 2026-10-29, US-126): http unless HTTPS_ALWAYS = 1 (System › All settings); the
 // https side is only switched on for a moment to read the device's GPS (scripts/https_temp.php)
 function station_scheme() { return (string)(get_config()['HTTPS_ALWAYS'] ?? '0') === '1' ? 'https' : 'http'; }
+// https answers all the time (HTTPS_ALWAYS = 1 https only, 2 http and https both, owner 2026-12-25): no temporary https needed
+function station_https_always() { return in_array((string)(get_config()['HTTPS_ALWAYS'] ?? '0'), array('1', '2'), true); }

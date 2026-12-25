@@ -354,12 +354,13 @@ foreach ($defs as $k => $d) if (isset($mine[$k]) && !same_value($mine[$k], $d['v
 		$choices = array_fill_keys(array('APPRISE_NOTIFY_REGION_RARE', 'AVOID_DUPLICITY', 'SHADOW_ENABLED', 'BIRDWEATHER_ENABLED', 'RTSP_STREAM_TO_LIVESTREAM',
 			'APPRISE_NOTIFY_EACH_DETECTION', 'APPRISE_NOTIFY_NEW_SPECIES', 'APPRISE_NOTIFY_NEW_SPECIES_EACH_DAY', 'BIRDSUITENEST_ENABLED', 'SPECTROGRAM_SILENT',
 			'SPECTROGRAM_COMPRESSION', 'LOCATION_CHECK', 'SILENCE_UPDATE_INDICATOR', 'AUTOMATIC_UPDATE', 'RAW_SPECTROGRAM', 'RAW_REC_ENABLED',
-			'RAW_REC_RECURRENT', 'EBIRD_REPORT_ENABLED', 'EBIRD_EXPORT_ENABLED', 'EBIRD_EXPORT_UPLOAD', 'EBIRD_EXPORT_SOUNDS', 'HTTPS_ALWAYS', 'MULTI_LOCATION', 'MULTI_STATION',
+			'RAW_REC_RECURRENT', 'EBIRD_REPORT_ENABLED', 'EBIRD_EXPORT_ENABLED', 'EBIRD_EXPORT_UPLOAD', 'EBIRD_EXPORT_SOUNDS', 'MULTI_LOCATION', 'MULTI_STATION',
 			'NOW_DRAWINGS', 'AUDIO_LOSS_DISCARD', 'BIRDWEATHER_PER_LOCATION'), $onoff);
 		$plain = function ($list) { return array_combine($list, $list); };
 		$choices += array(
 			'ACTIVATE_BIRDSUITENEST' => $plain(array('false', 'true')),
 			'ACTIVATE_KIOSK' => $plain(array('false', 'true')),
+			'HTTPS_ALWAYS' => array('0' => t('str_0_http_only'), '1' => t('str_1_https_only'), '2' => t('str_2_http_and_https')),
 			'MODEL' => $plain(array_merge(array('BirdNET-Plus_V3.0_Global_10K', 'BirdNET-Plus_V3.0-preview3.1_Global_10K', 'BirdNET_GLOBAL_6K_V2.4_Model_FP16', 'BirdNET_6K_GLOBAL_MODEL'), module_models())),
 			'SHADOW_MODEL_NAME' => array('' => t('str_none_lc_paren')) + $plain(array_merge(array('BirdNET-Plus_V3.0_Global_10K', 'BirdNET-Plus_V3.0-preview3.1_Global_10K', 'BirdNET_GLOBAL_6K_V2.4_Model_FP16', 'BirdNET_6K_GLOBAL_MODEL'), module_models())),
 			'NOTIFICATION_DEFAULT_TIER' => $plain(array('muted', 'normal', 'rare')),

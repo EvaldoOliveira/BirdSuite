@@ -301,7 +301,9 @@ ${NOPWD}${AUTH}  @streamread {
 EOF
 # http by default (owner 2026-10-29, US-126): the pages, the links and the installer use http, no certificate warning.
 # HTTPS_ALWAYS=1 (System › All settings): the site over https only, http sends the browser there (a temporary redirect).
-# Else http only; https comes on for the few minutes of the temporary https (scripts/https_temp.php, state/https_temp)
+# HTTPS_ALWAYS=2 (the factory default, owner 2026-12-25): http and https both, always, neither sends to the other; a
+# browser that insists on https (Chrome "Always use secure connections") opens the page instead of "connection refused".
+# 0: http only; https comes on for the few minutes of the temporary https (scripts/https_temp.php, state/https_temp)
 # and goes off again (owner 2026-12-11, below).
 # The https side has a certificate of the station's own (Caddy's local CA, tls internal), made at the first visit for the
 # name or address the browser used (birdsuite-xx.local, 192.168.x.y, 10.42.N.1 in the field); the browser warns once per
@@ -310,6 +312,8 @@ EOF
 HTTPS_MODE=off
 if [ "${HTTPS_ALWAYS:-0}" = 1 ]; then
 	HTTPS_MODE=always
+elif [ "${HTTPS_ALWAYS:-0}" = 2 ]; then
+	HTTPS_MODE=both
 else
 	until=$(cat "$BS_STATE/https_temp" 2>/dev/null)
 	[[ "$until" =~ ^[0-9]+$ ]] && [ "$until" -gt "$(date +%s)" ] && HTTPS_MODE=temp

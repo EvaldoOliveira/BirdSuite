@@ -67,8 +67,8 @@ A Pi has no battery clock: without internet it keeps the time of its last shutdo
 **Use this device's time** (on *Latest*, *Station › Network* and *First Run*) takes the time from your phone or computer.
 
 **The browser warns that the connection is not private.**
-That is the station's own certificate, used only for a moment to read the GPS or to share a detection.
-Click **Advanced** and **Proceed** once per device. See [http, and https only for a moment](installation.md#http-and-https-only-for-a-moment).
+That is the station's own certificate on https (the station answers on http and https; the GPS, Share and the phone companion need https).
+Click **Advanced** and **Proceed** once per device. See [http and https](installation.md#http-and-https).
 
 **I cannot reach the station in the field.**
 Plan A: unplug the network cable (with it connected the station WiFi stays off) and wait 1 minute; join the station's own WiFi `BirdSuite-<last 4 digits of the MAC>` (scan the QR label) and open `http://10.42.N.1` or `http://birdsuite-<MAC>.local` (both on *Station › Network*); any site name typed opens the station too.
